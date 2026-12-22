@@ -53,7 +53,7 @@ npm run preview
 
 - **Website Plan**: `$59 CAD` a month from sign-up, 6-month minimum (see `/terms`). `POST /api/checkout` creates the hosted Stripe Checkout session.
 - **Custom work**: not paid through this site. Send a Stripe Invoice or Payment Link from the Dashboard.
-- **Billing management**: Stripe's customer portal login link. Keep *Cancellations* switched off there, because of the minimum term.
+- **Billing management**: Stripe's customer portal login link. Customers can cancel there (at period end). Stripe does not enforce the 6-month minimum, so follow up on early cancellations.
 - **`POST /api/webhook`**: verifies Stripe signatures and logs events. It does not notify anyone; turn on payment emails in Stripe.
 
 ## Project structure
@@ -70,7 +70,7 @@ src/
     site.ts                # Central plan pricing and contact details
   pages/
     Home.tsx               # Main landing page (/)
-    Clients.tsx            # Client billing page (/clients, /pay)
+    Clients.tsx            # Existing Clients page (/clients, /pay)
     Terms.tsx              # Website Plan terms (/terms)
     NotFound.tsx           # 404 fallback
     Root.tsx               # App shell + scroll restoration + reveal observer

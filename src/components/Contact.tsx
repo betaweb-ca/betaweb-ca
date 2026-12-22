@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from 'react'
-import { EMAIL, PLAN, WHATSAPP_DISPLAY, whatsappLink } from '../lib/site'
+import { DRAFTS, EMAIL, PLAN, WHATSAPP_DISPLAY, whatsappLink } from '../lib/site'
 import { Container, Eyebrow, Logo, Reveal, SmartLink, StatusDot, WhatsApp } from './ui'
 
 const needs = ['A new website', 'A redesign', 'An online store', 'A bigger project', 'Just a question']
@@ -11,7 +11,7 @@ const footerLinks = [
   { href: '#pricing', label: 'Pricing' },
   { href: '#faq', label: 'FAQ' },
   { href: '#contact', label: 'Contact' },
-  { href: '/clients', label: 'Client billing' },
+  { href: '/clients', label: 'Existing Clients' },
   { href: '/terms', label: 'Terms' },
 ]
 
@@ -29,7 +29,7 @@ export default function Contact() {
     const name = String(data.get('name') || '').trim()
     const business = String(data.get('business') || '').trim()
     const message = String(data.get('message') || '').trim()
-    const text = `Hi Betaweb, I'm ${name}${business ? ` from ${business}` : ''}.\n\nI need help with: ${need}\n\n${message}`
+    const text = `Hi Betaweb! I'm ${name}${business ? ` from ${business}` : ''}, writing from your website.\n\nI need help with: ${need}\n\nDetails: ${message}\n\nLooking forward to hearing from you.`
     const url = whatsappLink(text)
     const win = window.open(url, '_blank')
     if (win) win.opener = null
@@ -65,7 +65,7 @@ export default function Contact() {
                   <dt className={label}>WhatsApp</dt>
                   <dd className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-3">
                     <a
-                      href={whatsappLink('Hi Betaweb!')}
+                      href={whatsappLink(DRAFTS.general)}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="text-[clamp(1.5rem,2.4vw,2rem)] font-medium tracking-[-0.035em] transition-colors hover:text-signal"
@@ -108,7 +108,7 @@ export default function Contact() {
                   </h3>
                   <p className="mt-4 max-w-[38ch] text-[16px] leading-relaxed text-paper/60">
                     WhatsApp should be open with your message ready to go. Nothing opened? Message us at{' '}
-                    <a href={whatsappLink('Hi Betaweb!')} target="_blank" rel="noopener noreferrer" className="text-signal underline underline-offset-4">
+                    <a href={whatsappLink(DRAFTS.general)} target="_blank" rel="noopener noreferrer" className="text-signal underline underline-offset-4">
                       {WHATSAPP_DISPLAY}
                     </a>{' '}
                     or email {EMAIL}.
@@ -210,7 +210,7 @@ export default function Contact() {
               <p className={label}>Contact</p>
               <ul className="mt-4 space-y-2.5 text-[15px] text-paper/70">
                 <li>
-                  <a href={whatsappLink('Hi Betaweb!')} target="_blank" rel="noopener noreferrer" className="transition-colors hover:text-paper">
+                  <a href={whatsappLink(DRAFTS.general)} target="_blank" rel="noopener noreferrer" className="transition-colors hover:text-paper">
                     WhatsApp {WHATSAPP_DISPLAY}
                   </a>
                 </li>

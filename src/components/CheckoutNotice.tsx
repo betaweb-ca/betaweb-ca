@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { BILLING_PORTAL_URL, whatsappLink } from '../lib/site'
+import { DRAFTS, whatsappLink } from '../lib/site'
 import { Check, Plus } from './ui'
 
 type Result = 'success' | 'cancelled'
@@ -39,7 +39,7 @@ export default function CheckoutNotice() {
               ? 'Payment received. We’ll message you within one business day to book your discovery call.'
               : 'Have a question before signing up? We’re happy to help.'}{' '}
             <a
-              href={whatsappLink(success ? 'Hi Betaweb! I just signed up.' : 'Hi Betaweb! I have a question about signing up.')}
+              href={whatsappLink(success ? DRAFTS.justSignedUp : DRAFTS.signupCancelled)}
               target="_blank"
               rel="noopener noreferrer"
               className="text-signal underline underline-offset-4"
@@ -47,16 +47,6 @@ export default function CheckoutNotice() {
               {success ? 'Say hi on WhatsApp' : 'Chat on WhatsApp'}
             </a>
           </p>
-          {success && (
-            <a
-              href={BILLING_PORTAL_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="mt-3 inline-flex items-center gap-2 rounded-full bg-paper/10 px-3.5 py-1.5 text-[13.5px] font-medium text-paper transition-colors hover:bg-paper/20"
-            >
-              Manage billing & invoices ↗
-            </a>
-          )}
         </div>
         <button
           type="button"

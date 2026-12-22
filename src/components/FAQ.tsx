@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { EMAIL, PLAN, whatsappLink } from '../lib/site'
+import { DRAFTS, EMAIL, PLAN, whatsappLink } from '../lib/site'
 import { Container, Eyebrow, Plus, Reveal } from './ui'
 
 const faqs = [
@@ -13,7 +13,7 @@ const faqs = [
   },
   {
     q: 'What happens after the first 6 months?',
-    a: `Your plan continues at $${PLAN.monthly} a month, billed automatically, and you can cancel anytime by messaging or emailing us.`,
+    a: `Your plan continues at $${PLAN.monthly} a month, billed automatically, and you can cancel anytime.`,
   },
   {
     q: 'How long until my website is live?',
@@ -52,7 +52,7 @@ export default function FAQ() {
             <p className="mt-6 max-w-[34ch] text-[17px] leading-relaxed text-ink/60">
               Something we didn’t cover?{' '}
               <a
-                href={whatsappLink('Hi Betaweb! I have a question.')}
+                href={whatsappLink(DRAFTS.general)}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-ink underline decoration-ink/30 underline-offset-4 hover:decoration-ink"

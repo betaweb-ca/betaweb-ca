@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { PLAN, whatsappLink } from '../lib/site'
+import { DRAFTS, PLAN, whatsappLink } from '../lib/site'
 import { ArrowRight, ButtonLink, Container, Logo, SmartLink, StatusDot, WhatsApp } from './ui'
 
 const links = [
@@ -8,7 +8,7 @@ const links = [
   { href: '#process', label: 'Process' },
   { href: '#pricing', label: 'Pricing' },
   { href: '#faq', label: 'FAQ' },
-  { href: '/clients', label: 'Billing' },
+  { href: '/clients', label: 'Existing Clients' },
 ]
 
 export default function Nav() {
@@ -118,7 +118,7 @@ export default function Nav() {
               Get started · ${PLAN.monthly}/mo <ArrowRight className="size-4 text-signal" />
             </a>
             <a
-              href={whatsappLink('Hi Betaweb! I have a question about a website.')}
+              href={whatsappLink(DRAFTS.general)}
               target="_blank"
               rel="noopener noreferrer"
               className="mt-2 flex items-center justify-between rounded-2xl border border-ink/15 px-6 py-5 text-[18px] font-medium"

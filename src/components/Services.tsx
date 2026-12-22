@@ -1,5 +1,5 @@
 import { useRef, useState, type KeyboardEvent, type ReactNode } from 'react'
-import { PLAN, whatsappLink } from '../lib/site'
+import { DRAFTS, PLAN, whatsappLink } from '../lib/site'
 import { ButtonLink, Container, Eyebrow, Reveal } from './ui'
 
 type Audience = {
@@ -58,7 +58,7 @@ const audiences: Audience[] = [
     ],
     cta: {
       label: 'Talk about your store',
-      href: whatsappLink("Hi Betaweb! I'd like to talk about building an online store."),
+      href: whatsappLink(DRAFTS.onlineStore),
       external: true,
     },
     items: [
@@ -86,7 +86,7 @@ const audiences: Audience[] = [
     ],
     cta: {
       label: 'Talk about a bigger project',
-      href: whatsappLink("Hi Betaweb! I'd like to talk about a bigger project."),
+      href: whatsappLink(DRAFTS.biggerProject),
       external: true,
     },
     items: [

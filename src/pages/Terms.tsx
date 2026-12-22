@@ -18,7 +18,7 @@ const sections: [string, string][] = [
   ],
   [
     'Cancelling',
-    `After the first ${PLAN.minimumMonths} months the plan continues month to month. To cancel, email ${EMAIL} or message us on WhatsApp at ${WHATSAPP_DISPLAY}. Cancellation takes effect at the end of the month you have already paid for.`,
+    `After the first ${PLAN.minimumMonths} months the plan continues month to month. To cancel, use Stripe’s billing page (linked from our Existing Clients page), email ${EMAIL} or message us on WhatsApp at ${WHATSAPP_DISPLAY}. Cancellation takes effect at the end of the month you have already paid for.`,
   ],
   [
     'Failed payments',

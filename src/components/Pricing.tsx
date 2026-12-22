@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router'
 import { startCheckout } from '../lib/checkout'
-import { INCLUDED, PLAN, whatsappLink } from '../lib/site'
+import { DRAFTS, INCLUDED, PLAN, whatsappLink } from '../lib/site'
 import { ArrowUpRight, Check, Container, Eyebrow, Lock, Reveal, StatusDot, WhatsApp } from './ui'
 
 const upfrontCosts: [string, string][] = [
@@ -126,7 +126,7 @@ export default function Pricing() {
                 <div className="mt-4 flex flex-wrap items-center justify-between gap-3 font-mono text-[11px] uppercase tracking-[0.12em] text-paper/40">
                   <span>Secure checkout by Stripe · Prices in CAD</span>
                   <a
-                    href={whatsappLink(`Hi Betaweb! I have a question about the $${PLAN.monthly}/month website plan.`)}
+                    href={whatsappLink(DRAFTS.planQuestion)}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-2 text-paper/70 transition-colors hover:text-paper"
@@ -138,7 +138,7 @@ export default function Pricing() {
                   <p role="alert" className="mt-5 rounded-xl bg-paper/[0.07] p-4 text-[14.5px] leading-relaxed text-paper/80">
                     Online sign-up isn’t available right now.{' '}
                     <a
-                      href={whatsappLink(`Hi Betaweb! I'd like to sign up for the $${PLAN.monthly}/month website plan.`)}
+                      href={whatsappLink(DRAFTS.planSignup)}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="text-signal underline underline-offset-4"

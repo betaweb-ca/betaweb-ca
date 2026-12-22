@@ -20,12 +20,12 @@ export default function NotFound() {
           This page is <span className="font-serif font-normal italic tracking-[-0.02em]">still in beta.</span>
         </h1>
         <p className="mt-6 max-w-[40ch] text-[17px] leading-relaxed text-ink/60">
-          We couldn’t find what you were looking for. Head back home, or visit the client billing page.
+          We couldn’t find what you were looking for. Head back home, or visit the existing clients page.
         </p>
         <div className="mt-10 flex flex-wrap items-center gap-x-7 gap-y-4">
           <ButtonLink href="/">Back to home</ButtonLink>
           <Link to="/clients" className="text-[15px] font-medium underline decoration-ink/30 underline-offset-4">
-            Client billing
+            Existing Clients
           </Link>
         </div>
       </Container>
