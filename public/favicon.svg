@@ -1,4 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none">
-  <rect width="32" height="32" rx="6" fill="#0A0A0A"/>
-  <rect x="10" y="10" width="12" height="12" rx="2" fill="#4F7CFF"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="16" fill="#0e0e0c"/>
+  <text x="31" y="45" text-anchor="middle" font-family="'Instrument Serif', Georgia, 'Times New Roman', serif" font-style="italic" font-size="44" fill="#f2f0eb">b</text>
+  <circle cx="51" cy="13" r="7" fill="#d4f84c"/>
 </svg>
