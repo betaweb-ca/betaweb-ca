@@ -1,6 +1,7 @@
 import { PLAN } from '../lib/site'
 import ReleaseCard from './ReleaseCard'
-import { ButtonLink, Container, Reveal, StatusDot, TextLink } from './ui'
+import { Container, Reveal, StatusDot, TextLink } from './ui'
+import SignUpButton from './SignUpButton'
 
 const facts = [
   { k: `$${PLAN.monthly}/mo`, v: 'Design, hosting, domain and edits included' },
@@ -21,28 +22,20 @@ export default function Hero() {
           <span className="hidden sm:inline">Built in Canada</span>
         </Reveal>
 
-        <h1 className="mt-9 text-[clamp(2.9rem,10.4vw,10.75rem)] font-medium leading-[0.9] tracking-[-0.055em] sm:mt-14">
-          <Reveal delay={80}>
-            <span className="block">Premium websites,</span>
-          </Reveal>
-          <Reveal delay={200}>
-            <span className="block font-serif font-normal italic tracking-[-0.03em]">
-              <span className="marker pr-[0.04em]">${PLAN.monthly}</span> a month.
-            </span>
-          </Reveal>
-        </h1>
-
-        <div className="mt-10 grid gap-14 pb-6 lg:mt-16 lg:grid-cols-12 lg:gap-10">
-          <Reveal delay={320} className="lg:col-span-5 lg:pt-2">
-            <p className="max-w-[38ch] text-[clamp(1.075rem,1.45vw,1.3rem)] leading-[1.5] tracking-[-0.01em] text-ink/70">
+        <div className="grid gap-12 pt-10 lg:grid-cols-12 lg:items-center lg:gap-10 lg:pt-16">
+          <Reveal delay={80} className="lg:col-span-6">
+            <h1 className="max-w-[16ch] text-[clamp(2.25rem,4.4vw,3.75rem)] font-medium leading-[1.05] tracking-[-0.035em]">
+              Premium websites for <span className="whitespace-nowrap">${PLAN.monthly} a month.</span>
+            </h1>
+            <p className="mt-6 max-w-[46ch] text-[17px] leading-[1.6] text-ink/70">
               Betaweb designs, builds, hosts and looks after custom websites for small businesses. Your domain,
               hosting, security and ongoing changes are all included. No hidden charges, ever.
             </p>
-            <div className="mt-9 flex flex-wrap items-center gap-x-7 gap-y-4">
-              <ButtonLink href="#pricing">Get started</ButtonLink>
+            <div className="mt-8 flex flex-wrap items-center gap-x-7 gap-y-4">
+              <SignUpButton>Sign up · ${PLAN.monthly}/month</SignUpButton>
               <TextLink href="#work">See our work</TextLink>
             </div>
-            <p className="mt-8 hidden text-[14.5px] text-ink/55 sm:block">
+            <p className="mt-6 hidden text-[14.5px] text-ink/55 sm:block">
               Bigger project?{' '}
               <a href="#services" className="text-ink underline decoration-ink/25 underline-offset-4 hover:decoration-ink">
                 We build online stores and custom software too.
@@ -50,7 +43,7 @@ export default function Hero() {
             </p>
           </Reveal>
 
-          <Reveal delay={440} className="hidden md:block lg:col-span-6 lg:col-start-7 xl:col-span-5 xl:col-start-8">
+          <Reveal delay={200} className="hidden md:block lg:col-span-5 lg:col-start-8">
             <ReleaseCard />
           </Reveal>
         </div>

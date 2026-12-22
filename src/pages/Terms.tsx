@@ -43,7 +43,7 @@ export default function Terms() {
       <main id="main">
         <Container className="pt-16">
           <div className="max-w-[68ch]">
-            <h1 className="text-[clamp(2.6rem,5vw,4.5rem)] font-medium leading-[0.95] tracking-[-0.05em]">
+            <h1 className="text-[clamp(2rem,3.6vw,3.125rem)] font-medium leading-[0.95] tracking-[-0.05em]">
               Website Plan <span className="font-serif font-normal italic">terms.</span>
             </h1>
             {sections.map(([title, body]) => (

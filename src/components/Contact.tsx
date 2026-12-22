@@ -46,7 +46,7 @@ export default function Contact() {
               <Eyebrow index="07" tone="light">
                 Contact
               </Eyebrow>
-              <h2 className="mt-6 text-[clamp(2.7rem,6.4vw,6.25rem)] font-medium leading-[0.93] tracking-[-0.055em]">
+              <h2 className="mt-6 text-[clamp(2rem,3.6vw,3.125rem)] font-medium leading-[0.93] tracking-[-0.055em]">
                 Bring us the problem.{' '}
                 <span className="font-serif font-normal italic tracking-[-0.02em]">
                   We’ll bring the plan.

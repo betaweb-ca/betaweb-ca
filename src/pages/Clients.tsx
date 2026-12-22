@@ -28,7 +28,7 @@ export default function Clients() {
           <p className="flex items-center gap-2.5 font-mono text-[11.5px] uppercase tracking-[0.16em] text-ink/60">
             <StatusDot /> Existing clients
           </p>
-          <h1 className="mt-6 text-[clamp(2.7rem,5.6vw,5.25rem)] font-medium leading-[0.93] tracking-[-0.055em]">
+          <h1 className="mt-6 text-[clamp(2rem,3.6vw,3.125rem)] font-medium leading-[0.93] tracking-[-0.055em]">
             Welcome <span className="font-serif font-normal italic tracking-[-0.02em]">back.</span>
           </h1>
 

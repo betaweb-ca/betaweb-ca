@@ -46,7 +46,7 @@ export default function FAQ() {
         <div className="lg:col-span-4">
           <Reveal className="lg:sticky lg:top-32">
             <Eyebrow index="06">FAQ</Eyebrow>
-            <h2 className="mt-6 text-[clamp(2.6rem,5vw,4.75rem)] font-medium leading-[0.95] tracking-[-0.05em]">
+            <h2 className="mt-6 text-[clamp(2rem,3.6vw,3.125rem)] font-medium leading-[0.95] tracking-[-0.05em]">
               Straight <span className="font-serif font-normal italic tracking-[-0.02em]">answers.</span>
             </h2>
             <p className="mt-6 max-w-[34ch] text-[17px] leading-relaxed text-ink/60">

@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { DRAFTS, PLAN, whatsappLink } from '../lib/site'
-import { ArrowRight, ButtonLink, Container, Logo, SmartLink, StatusDot, WhatsApp } from './ui'
+import { Container, Logo, SmartLink, StatusDot, WhatsApp } from './ui'
+import SignUpButton from './SignUpButton'
 
 const links = [
   { href: '#work', label: 'Work' },
@@ -41,7 +42,7 @@ export default function Nav() {
           solid ? 'border-ink/10 bg-paper/80 backdrop-blur-xl' : 'border-transparent bg-transparent'
         }`}
       >
-        <Container className="flex h-[72px] items-center justify-between gap-6">
+        <Container className="flex h-[72px] items-center justify-between gap-3 sm:gap-6">
           <a href="#top" aria-label="Betaweb, back to top" onClick={() => setOpen(false)}>
             <Logo />
           </a>
@@ -61,13 +62,10 @@ export default function Nav() {
             </ul>
           </nav>
 
-          <div className="flex items-center gap-5">
-            <span className="hidden items-center gap-2.5 font-mono text-[11.5px] uppercase tracking-[0.12em] text-ink/55 xl:inline-flex">
-              <StatusDot /> Taking new clients
-            </span>
-            <div className="hidden sm:block">
-              <ButtonLink href="#pricing">Get started</ButtonLink>
-            </div>
+          <div className="flex items-center gap-2 sm:gap-5">
+            <SignUpButton>
+              <span>Sign up<span className="hidden sm:inline"> · ${PLAN.monthly}/mo</span></span>
+            </SignUpButton>
             <button
               type="button"
               onClick={() => setOpen((o) => !o)}
@@ -83,7 +81,7 @@ export default function Nav() {
                   className={`absolute left-0 h-px w-full bg-current transition-transform duration-300 ${open ? 'top-1/2 -rotate-45' : 'bottom-0'}`}
                 />
               </span>
-              {open ? 'Close' : 'Menu'}
+              <span className="sr-only sm:not-sr-only">{open ? 'Close' : 'Menu'}</span>
             </button>
           </div>
         </Container>
@@ -110,13 +108,9 @@ export default function Nav() {
             ))}
           </ul>
           <div className="mt-auto pt-10">
-            <a
-              href="#pricing"
-              onClick={() => setOpen(false)}
-              className="flex items-center justify-between rounded-2xl bg-ink px-6 py-5 text-[18px] font-medium text-paper"
-            >
-              Get started · ${PLAN.monthly}/mo <ArrowRight className="size-4 text-signal" />
-            </a>
+            <SignUpButton className="w-full justify-between !py-3 !pl-6 !pr-3 !text-[18px]">
+              Sign up · ${PLAN.monthly}/mo
+            </SignUpButton>
             <a
               href={whatsappLink(DRAFTS.general)}
               target="_blank"

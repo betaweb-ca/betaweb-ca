@@ -40,7 +40,7 @@ export default function Pricing() {
         <div className="grid gap-8 lg:grid-cols-12 lg:items-end">
           <Reveal className="lg:col-span-7">
             <Eyebrow index="05">Pricing</Eyebrow>
-            <h2 className="mt-6 text-[clamp(2.6rem,6vw,5.75rem)] font-medium leading-[0.95] tracking-[-0.05em]">
+            <h2 className="mt-6 text-[clamp(2rem,3.6vw,3.125rem)] font-medium leading-[0.95] tracking-[-0.05em]">
               One plan.{' '}
               <span className="font-serif font-normal italic tracking-[-0.02em]">Everything included.</span>
             </h2>

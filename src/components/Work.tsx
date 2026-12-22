@@ -3,7 +3,8 @@ import alphanixMobile from '../assets/work/alphanix-mobile.webp'
 import ravgunDesktop from '../assets/work/ravgun-desktop.webp'
 import ravgunMobile from '../assets/work/ravgun-mobile.webp'
 import { PLAN } from '../lib/site'
-import { ArrowUpRight, ButtonLink, Container, Eyebrow, Lock, Reveal, TextLink } from './ui'
+import { ArrowUpRight, Container, Eyebrow, Lock, Reveal, TextLink } from './ui'
+import SignUpButton from './SignUpButton'
 
 type Project = {
   name: string
@@ -97,7 +98,7 @@ export default function Work() {
             <Eyebrow index="01" tone="light">
               Recent work
             </Eyebrow>
-            <h2 className="mt-6 text-[clamp(2.6rem,6vw,5.75rem)] font-medium leading-[0.95] tracking-[-0.05em]">
+            <h2 className="mt-6 text-[clamp(2rem,3.6vw,3.125rem)] font-medium leading-[0.95] tracking-[-0.05em]">
               Real sites.{' '}
               <span className="whitespace-nowrap font-serif font-normal italic tracking-[-0.02em]">Real clients.</span>
             </h2>
@@ -157,9 +158,9 @@ export default function Work() {
               Custom design, hosting and edits. ${PLAN.monthly} a month, everything included.
             </p>
           </div>
-          <ButtonLink href="#pricing" variant="signal" className="shrink-0">
-            Get started
-          </ButtonLink>
+          <SignUpButton variant="signal" className="shrink-0">
+            Sign up · ${PLAN.monthly}/month
+          </SignUpButton>
         </Reveal>
       </Container>
     </section>
