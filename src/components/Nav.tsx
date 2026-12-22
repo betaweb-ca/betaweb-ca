@@ -63,7 +63,7 @@ export default function Nav() {
           </nav>
 
           <div className="flex items-center gap-2 sm:gap-5">
-            <SignUpButton>
+            <SignUpButton className="max-sm:h-10 max-sm:px-4 max-sm:text-[14px] max-sm:[&>span:last-child]:hidden">
               <span>Sign up<span className="hidden sm:inline"> · ${PLAN.monthly}/mo</span></span>
             </SignUpButton>
             <button
