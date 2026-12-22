@@ -1,5 +1,5 @@
 import type Stripe from 'stripe'
-import { getSiteOrigin, getStripeClient, getStripeConfig, type StripeServerConfig } from '../src/server/stripe.ts'
+import { getSiteOrigin, getStripeClient, getStripeConfig, type StripeServerConfig } from '../src/server/stripe.js'
 
 /**
  * POST /api/portal — creates a Stripe Customer Portal session for a verified completed

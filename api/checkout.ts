@@ -8,7 +8,7 @@ import {
   getStripeConfig,
   pickTaxCodeForPayment,
   type StripeServerConfig,
-} from '../src/server/stripe.ts'
+} from '../src/server/stripe.js'
 
 /**
  * POST /api/checkout — creates a hosted Stripe Checkout Session. Card details are

@@ -1,5 +1,5 @@
 import type Stripe from 'stripe'
-import { getStripeClient, getStripeConfig, type StripeServerConfig } from '../src/server/stripe.ts'
+import { getStripeClient, getStripeConfig, type StripeServerConfig } from '../src/server/stripe.js'
 
 /**
  * POST /api/webhook — signature-verified Stripe webhook endpoint.
