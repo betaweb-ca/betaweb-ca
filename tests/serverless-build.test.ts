@@ -11,13 +11,13 @@ it('every api function loads after being compiled to JavaScript', () => {
   const out = mkdtempSync(path.join(tmpdir(), 'betaweb-build-'))
   try {
     execFileSync('npx', [
-      'tsc', 'api/checkout.ts', 'api/webhook.ts', 'api/portal.ts',
+      'tsc', 'api/checkout.ts', 'api/webhook.ts',
       '--outDir', out, '--rootDir', '.', '--module', 'nodenext', '--moduleResolution', 'nodenext',
       '--target', 'es2022', '--skipLibCheck', '--types', 'node',
     ], { stdio: 'pipe' })
     copyFileSync('package.json', path.join(out, 'package.json'))
     symlinkSync(path.resolve('node_modules'), path.join(out, 'node_modules'))
-    for (const name of ['checkout', 'webhook', 'portal']) {
+    for (const name of ['checkout', 'webhook']) {
       execFileSync('node', ['-e', `import(${JSON.stringify(path.join(out, 'api', `${name}.js`))})`], { stdio: 'pipe' })
     }
   } finally {

@@ -8,7 +8,7 @@ const links = [
   { href: '#process', label: 'Process' },
   { href: '#pricing', label: 'Pricing' },
   { href: '#faq', label: 'FAQ' },
-  { href: '/clients', label: 'Clients' },
+  { href: '/clients', label: 'Billing' },
 ]
 
 export default function Nav() {

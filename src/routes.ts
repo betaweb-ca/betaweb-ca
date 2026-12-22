@@ -3,6 +3,7 @@ import Clients from './pages/Clients'
 import Home from './pages/Home'
 import NotFound from './pages/NotFound'
 import Root from './pages/Root'
+import Terms from './pages/Terms'
 
 const basename = import.meta.env.BASE_URL.replace(/\/+$/, '') || '/'
 
@@ -13,9 +14,10 @@ export const router = createBrowserRouter(
       Component: Root,
       children: [
         { index: true, Component: Home },
-        // Shareable client payment page. /pay is a shorter alias for sending links.
+        // Client billing page. /pay is a shorter alias.
         { path: 'clients', Component: Clients },
         { path: 'pay', Component: Clients },
+        { path: 'terms', Component: Terms },
         { path: '*', Component: NotFound },
       ],
     },

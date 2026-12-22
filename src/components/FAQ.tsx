@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { EMAIL, PLAN, UPFRONT, whatsappLink } from '../lib/site'
+import { EMAIL, PLAN, whatsappLink } from '../lib/site'
 import { Container, Eyebrow, Plus, Reveal } from './ui'
 
 const faqs = [
@@ -8,12 +8,12 @@ const faqs = [
     a: 'Everything your website needs: a custom design, the build, hosting, SSL security, your domain name, ongoing edits and updates, an SEO-ready setup and real human support. No setup fees and no hidden charges.',
   },
   {
-    q: `Why is there a ${PLAN.prepaidMonths}-month minimum?`,
-    a: `Your domain and hosting are paid for a year at a time, and a designer, developer and support team start working on your site from day one. The first six months ($${UPFRONT}, paid at sign-up) cover those upfront costs, which is how we keep the monthly price at $${PLAN.monthly}.`,
+    q: `Why is there a ${PLAN.minimumMonths}-month minimum?`,
+    a: `Your domain and hosting are paid for a year at a time, and a designer, developer and support team start working on your site from day one. A ${PLAN.minimumMonths}-month minimum lets us spread those costs out, so there is nothing big to pay upfront.`,
   },
   {
     q: 'What happens after the first 6 months?',
-    a: `Your plan simply continues at $${PLAN.monthly} a month, billed automatically. It’s month-to-month from then on, so you can cancel anytime.`,
+    a: `Your plan continues at $${PLAN.monthly} a month, billed automatically, and you can cancel anytime by messaging or emailing us.`,
   },
   {
     q: 'How long until my website is live?',
@@ -33,7 +33,7 @@ const faqs = [
   },
   {
     q: 'How do I pay?',
-    a: `Securely by card through Stripe. You pay $${UPFRONT} at sign-up for your first six months, then $${PLAN.monthly} a month from month seven. All prices are in Canadian dollars.`,
+    a: `Securely through Stripe. The plan is $${PLAN.monthly} a month, starting the day you sign up. For custom work we send you an invoice or payment link. All prices are in Canadian dollars.`,
   },
 ]
 

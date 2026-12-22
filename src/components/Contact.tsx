@@ -11,7 +11,8 @@ const footerLinks = [
   { href: '#pricing', label: 'Pricing' },
   { href: '#faq', label: 'FAQ' },
   { href: '#contact', label: 'Contact' },
-  { href: '/clients', label: 'Client payments' },
+  { href: '/clients', label: 'Client billing' },
+  { href: '/terms', label: 'Terms' },
 ]
 
 const field =

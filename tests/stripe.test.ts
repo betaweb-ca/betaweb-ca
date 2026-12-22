@@ -2,14 +2,10 @@ import assert from 'node:assert/strict'
 import { describe, it } from 'node:test'
 import Stripe from 'stripe'
 import { handleCheckout } from '../api/checkout.ts'
-import { handlePortal } from '../api/portal.ts'
 import { handleWebhook } from '../api/webhook.ts'
 import {
-  TAX_CODE_CONSULTING,
   TAX_CODE_WEBSITE,
-  addMonths,
   getStripeConfig,
-  pickTaxCodeForPayment,
   type StripeServerConfig,
 } from '../src/server/stripe.ts'
 
@@ -24,7 +20,6 @@ function makeConfig(overrides: Partial<StripeServerConfig> = {}): StripeServerCo
     automaticTax: false,
     taxBehavior: 'exclusive',
     websitePlanPriceId: null,
-    portalConfigurationId: null,
     ...overrides,
   }
 }
@@ -83,20 +78,6 @@ function silentLogger() {
 }
 
 describe('src/server/stripe helpers', () => {
-  it('clamps addMonths cleanly across month-end dates', () => {
-    const aug31 = new Date(2026, 7, 31, 12, 0, 0)
-    const feb = addMonths(aug31, 6)
-    assert.equal(feb.getFullYear(), 2027)
-    assert.equal(feb.getMonth(), 1)
-    assert.equal(feb.getDate(), 28)
-  })
-
-  it('maps tax codes accurately for website vs consulting payments', () => {
-    assert.equal(pickTaxCodeForPayment('Online store deposit'), TAX_CODE_WEBSITE)
-    assert.equal(pickTaxCodeForPayment('Website redesign'), TAX_CODE_WEBSITE)
-    assert.equal(pickTaxCodeForPayment('Custom API integration milestone'), TAX_CODE_CONSULTING)
-  })
-
   it('parses environment configuration safely', () => {
     const cfg = getStripeConfig({
       STRIPE_SECRET_KEY: '  sk_test_abc  ',
@@ -104,171 +85,55 @@ describe('src/server/stripe helpers', () => {
       STRIPE_AUTOMATIC_TAX: 'TRUE',
       STRIPE_TAX_BEHAVIOR: 'inclusive',
       STRIPE_WEBSITE_PLAN_PRICE_ID: 'price_123',
-      STRIPE_PORTAL_CONFIGURATION_ID: 'bpc_123',
     })
     assert.equal(cfg.secretKey, 'sk_test_abc')
     assert.equal(cfg.webhookSecret, 'whsec_xyz')
     assert.equal(cfg.automaticTax, true)
     assert.equal(cfg.taxBehavior, 'inclusive')
     assert.equal(cfg.websitePlanPriceId, 'price_123')
-    assert.equal(cfg.portalConfigurationId, 'bpc_123')
   })
 })
 
 describe('POST /api/checkout', () => {
+  const request = () => new Request(`${ORIGIN}/api/checkout`, { method: 'POST', headers: { Origin: ORIGIN } })
+
   it('returns 503 when Stripe is not configured', async () => {
-    const req = new Request(`${ORIGIN}/api/checkout`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', Origin: ORIGIN },
-      body: JSON.stringify({ kind: 'plan' }),
-    })
-    const res = await handleCheckout(req, { config: makeConfig({ secretKey: null }), stripe: undefined })
+    const res = await handleCheckout(request(), { config: makeConfig({ secretKey: null }), stripe: undefined })
     assert.equal(res.status, 503)
-    assert.deepEqual(await res.json(), { error: 'not_configured' })
   })
 
-  it('rejects invalid payment amounts and handles malformed JSON safely', async () => {
-    const stripe = makeMockStripe({})
-    const config = makeConfig()
-
-    for (const amount of [0, 0.5, -10, 50_001, 'abc', null]) {
-      const req = new Request(`${ORIGIN}/api/checkout`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', Origin: ORIGIN },
-        body: JSON.stringify({ kind: 'payment', amount }),
-      })
-      const res = await handleCheckout(req, { stripe, config })
-      assert.equal(res.status, 400)
-      assert.deepEqual(await res.json(), { error: 'invalid_amount' })
-    }
-
-    // Non-object JSON falls back safely to plan session instead of throwing.
-    let capturedParams: Stripe.Checkout.SessionCreateParams | undefined
-    const mock = makeMockStripe({
-      createSession: async (params) => {
-        capturedParams = params as Stripe.Checkout.SessionCreateParams
-        return { id: 'cs_test_plan', url: 'https://checkout.stripe.com/c/pay/cs_test_plan' }
-      },
-    })
-    const primitiveReq = new Request(`${ORIGIN}/api/checkout`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', Origin: ORIGIN },
-      body: 'null',
-    })
-    const res = await handleCheckout(primitiveReq, { stripe: mock, config })
-    assert.equal(res.status, 200)
-    assert.equal(capturedParams?.mode, 'subscription')
-  })
-
-  it('creates a Website Plan subscription session with tax config, integration_identifier, and idempotency key', async () => {
-    const calls: { params: Stripe.Checkout.SessionCreateParams; opts?: Stripe.RequestOptions }[] = []
+  it('starts a plain $59 CAD monthly subscription with no trial and the terms shown', async () => {
+    let params: Stripe.Checkout.SessionCreateParams | undefined
     const stripe = makeMockStripe({
-      createSession: async (params, opts) => {
-        calls.push({ params: params as Stripe.Checkout.SessionCreateParams, opts: opts as Stripe.RequestOptions })
-        return { id: 'cs_test_plan_1', url: 'https://checkout.stripe.com/c/pay/cs_test_plan_1' }
+      createSession: async (p) => {
+        params = p as Stripe.Checkout.SessionCreateParams
+        return { url: 'https://checkout.stripe.com/c/pay/cs_test_x' }
       },
     })
-    const config = makeConfig({ automaticTax: true, taxBehavior: 'exclusive' })
-
-    const makeReq = () =>
-      new Request(`${ORIGIN}/api/checkout`, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          Origin: ORIGIN,
-          'Idempotency-Key': 'idem-plan-123',
-        },
-        body: JSON.stringify({ kind: 'plan', returnTo: 'home' }),
-      })
-
-    // Simulate initial attempt + retry with identical Idempotency-Key
-    const res1 = await handleCheckout(makeReq(), { stripe, config })
-    const res2 = await handleCheckout(makeReq(), { stripe, config })
-    assert.equal(res1.status, 200)
-    assert.equal(res2.status, 200)
-    assert.equal(calls.length, 2)
-
-    const first = calls[0]
-    const second = calls[1]
-    assert.equal(first.opts?.idempotencyKey, 'idem-plan-123')
-    assert.equal(first.params.mode, 'subscription')
-    assert.equal(first.params.submit_type, 'subscribe')
-    assert.equal(first.params.automatic_tax?.enabled, true)
-    assert.equal(first.params.tax_id_collection?.enabled, true)
-    assert.equal(first.params.integration_identifier, 'betaweb-plan-home-k7m2p9x4')
-    assert.match(String(first.params.success_url), /\?checkout=success&session_id=\{CHECKOUT_SESSION_ID\}$/)
-    assert.equal(Array.isArray(first.params.line_items), true)
-    assert.equal(first.params.line_items?.length, 2)
-
-    // Verify no payment_method_types hardcoding (dynamic payment methods)
-    assert.equal('payment_method_types' in first.params, false)
-
-    // Verify both line items carry tax_behavior & canonical website tax code
-    const li0 = (first.params.line_items?.[0] as Stripe.Checkout.SessionCreateParams.LineItem).price_data
-    const li1 = (first.params.line_items?.[1] as Stripe.Checkout.SessionCreateParams.LineItem).price_data
-    assert.equal(li0?.tax_behavior, 'exclusive')
-    assert.equal(li0?.product_data?.tax_code, TAX_CODE_WEBSITE)
-    assert.equal(li1?.tax_behavior, 'exclusive')
-    assert.equal(li1?.product_data?.tax_code, TAX_CODE_WEBSITE)
-
-    // Retried calls pass identical payload shape (ignoring time-tick difference only if seconds crossed)
-    assert.deepEqual(second.params.metadata, first.params.metadata)
+    const res = await handleCheckout(request(), { stripe, config: makeConfig() })
+    assert.equal(res.status, 200)
+    assert.equal(params?.mode, 'subscription')
+    assert.equal(params?.line_items?.length, 1)
+    const price = params?.line_items?.[0].price_data
+    assert.equal(price?.unit_amount, 5900)
+    assert.equal(price?.currency, 'cad')
+    assert.equal(price?.recurring?.interval, 'month')
+    assert.equal(price?.product_data?.tax_code, TAX_CODE_WEBSITE)
+    assert.equal(params?.subscription_data?.trial_end, undefined)
+    assert.match(JSON.stringify(params?.custom_text), /6-month minimum.*betaweb\.ca\/terms/)
+    assert.equal('payment_method_types' in (params ?? {}), false)
   })
 
   it('uses STRIPE_WEBSITE_PLAN_PRICE_ID when configured', async () => {
-    let capturedParams: Stripe.Checkout.SessionCreateParams | undefined
+    let params: Stripe.Checkout.SessionCreateParams | undefined
     const stripe = makeMockStripe({
-      createSession: async (params) => {
-        capturedParams = params as Stripe.Checkout.SessionCreateParams
-        return { id: 'cs_test_catalog', url: 'https://checkout.stripe.com/c/pay/cs_test_catalog' }
+      createSession: async (p) => {
+        params = p as Stripe.Checkout.SessionCreateParams
+        return { url: 'https://checkout.stripe.com/c/pay/cs_test_x' }
       },
     })
-    const config = makeConfig({ websitePlanPriceId: 'price_website_59_cad' })
-
-    const req = new Request(`${ORIGIN}/api/checkout`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', Origin: ORIGIN },
-      body: JSON.stringify({ kind: 'plan', returnTo: 'clients' }),
-    })
-    const res = await handleCheckout(req, { stripe, config })
-    assert.equal(res.status, 200)
-    assert.equal(capturedParams?.line_items?.length, 1)
-    assert.deepEqual(capturedParams?.line_items?.[0], { price: 'price_website_59_cad', quantity: 1 })
-    assert.equal(capturedParams?.success_url, `${ORIGIN}/clients?status=success&session_id={CHECKOUT_SESSION_ID}`)
-  })
-
-  it('creates a one-time client payment session with invoice_creation, tax codes, and metadata', async () => {
-    let capturedParams: Stripe.Checkout.SessionCreateParams | undefined
-    const stripe = makeMockStripe({
-      createSession: async (params) => {
-        capturedParams = params as Stripe.Checkout.SessionCreateParams
-        return { id: 'cs_test_pay_1', url: 'https://checkout.stripe.com/c/pay/cs_test_pay_1' }
-      },
-    })
-    const config = makeConfig({ automaticTax: true, taxBehavior: 'inclusive' })
-
-    const req = new Request(`${ORIGIN}/api/checkout`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', Origin: ORIGIN },
-      body: JSON.stringify({
-        kind: 'payment',
-        amount: 1200,
-        description: 'Custom API integration deposit',
-        reference: 'INV-0042',
-      }),
-    })
-    const res = await handleCheckout(req, { stripe, config })
-    assert.equal(res.status, 200)
-    assert.equal(capturedParams?.mode, 'payment')
-    assert.equal(capturedParams?.automatic_tax?.enabled, true)
-    assert.equal(capturedParams?.tax_id_collection?.enabled, true)
-    assert.equal(capturedParams?.customer_creation, 'always')
-    assert.equal(capturedParams?.invoice_creation?.enabled, true)
-    assert.equal(capturedParams?.metadata?.reference, 'INV-0042')
-    const item = (capturedParams?.line_items?.[0] as Stripe.Checkout.SessionCreateParams.LineItem).price_data
-    assert.equal(item?.unit_amount, 120000)
-    assert.equal(item?.tax_behavior, 'inclusive')
-    assert.equal(item?.product_data?.tax_code, TAX_CODE_CONSULTING)
+    await handleCheckout(request(), { stripe, config: makeConfig({ websitePlanPriceId: 'price_59' }) })
+    assert.deepEqual(params?.line_items, [{ price: 'price_59', quantity: 1 }])
   })
 })
 
@@ -426,48 +291,5 @@ describe('POST /api/webhook', () => {
     assert.equal(resDisp.status, 200)
     assert.deepEqual(retrievedDisputes, ['dp_1'])
     assert.equal(log.entries.some((e) => e.level === 'error' && String(e.args[0]).includes('[stripe:risk]')), true)
-  })
-})
-
-describe('POST /api/portal', () => {
-  it('rejects invalid session IDs and unpaid sessions, and opens portal for verified sessions', async () => {
-    const config = makeConfig({ portalConfigurationId: 'bpc_default' })
-
-    const badReq = new Request(`${ORIGIN}/api/portal`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', Origin: ORIGIN },
-      body: JSON.stringify({ sessionId: 'cus_123' }),
-    })
-    assert.equal((await handlePortal(badReq, { config, stripe: makeMockStripe({}) })).status, 400)
-
-    const unpaidStripe = makeMockStripe({
-      retrieveSession: async () => ({ id: 'cs_test_abcdefghij', customer: 'cus_123', payment_status: 'unpaid', status: 'open' }),
-    })
-    const unpaidReq = new Request(`${ORIGIN}/api/portal`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', Origin: ORIGIN },
-      body: JSON.stringify({ sessionId: 'cs_test_abcdefghij' }),
-    })
-    assert.equal((await handlePortal(unpaidReq, { config, stripe: unpaidStripe })).status, 403)
-
-    let portalParams: Record<string, unknown> | undefined
-    const paidStripe = makeMockStripe({
-      retrieveSession: async () => ({ id: 'cs_test_abcdefghij', customer: 'cus_123', payment_status: 'paid', status: 'complete' }),
-      createPortal: async (params) => {
-        portalParams = params as Record<string, unknown>
-        return { url: 'https://billing.stripe.com/p/session/live_abc' }
-      },
-    })
-    const paidReq = new Request(`${ORIGIN}/api/portal`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', Origin: ORIGIN },
-      body: JSON.stringify({ sessionId: 'cs_test_abcdefghij' }),
-    })
-    const res = await handlePortal(paidReq, { config, stripe: paidStripe })
-    assert.equal(res.status, 200)
-    assert.deepEqual(await res.json(), { url: 'https://billing.stripe.com/p/session/live_abc' })
-    assert.equal(portalParams?.customer, 'cus_123')
-    assert.equal(portalParams?.configuration, 'bpc_default')
-    assert.equal(portalParams?.return_url, `${ORIGIN}/clients`)
   })
 })

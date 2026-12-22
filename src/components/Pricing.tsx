@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
+import { Link } from 'react-router'
 import { startCheckout } from '../lib/checkout'
-import { INCLUDED, PLAN, UPFRONT, whatsappLink } from '../lib/site'
+import { INCLUDED, PLAN, whatsappLink } from '../lib/site'
 import { ArrowUpRight, Check, Container, Eyebrow, Lock, Reveal, StatusDot, WhatsApp } from './ui'
 
 const upfrontCosts: [string, string][] = [
@@ -25,7 +26,7 @@ export default function Pricing() {
   const onSignUp = async () => {
     setStatus('loading')
     try {
-      await startCheckout({ kind: 'plan', returnTo: 'home' })
+      await startCheckout()
     } catch {
       setStatus('error')
     }
@@ -91,20 +92,15 @@ export default function Pricing() {
               <div className="mt-8 grid overflow-hidden rounded-2xl ring-1 ring-paper/10 sm:grid-cols-2">
                 <div className="bg-paper/[0.05] p-5">
                   <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-paper/45">Due today</p>
-                  <p className="mt-2 text-[32px] font-medium leading-none tracking-[-0.04em]">${UPFRONT}</p>
-                  <p className="mt-2 text-[14px] text-paper/55">
-                    Your first {PLAN.prepaidMonths} months, prepaid ({PLAN.prepaidMonths} × ${PLAN.monthly})
-                  </p>
+                  <p className="mt-2 text-[32px] font-medium leading-none tracking-[-0.04em]">${PLAN.monthly}</p>
+                  <p className="mt-2 text-[14px] text-paper/55">Your first month. No setup fee.</p>
                 </div>
                 <div className="border-t border-paper/10 p-5 sm:border-l sm:border-t-0">
-                  <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-paper/45">
-                    From month {PLAN.prepaidMonths + 1}
+                  <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-paper/45">Minimum term</p>
+                  <p className="mt-2 text-[32px] font-medium leading-none tracking-[-0.04em]">{PLAN.minimumMonths} months</p>
+                  <p className="mt-2 text-[14px] text-paper/55">
+                    Then cancel anytime. <Link to="/terms" className="underline underline-offset-4 hover:text-paper">Terms</Link>
                   </p>
-                  <p className="mt-2 text-[32px] font-medium leading-none tracking-[-0.04em]">
-                    ${PLAN.monthly}
-                    <span className="text-[16px] tracking-normal text-paper/50">/mo</span>
-                  </p>
-                  <p className="mt-2 text-[14px] text-paper/55">Month-to-month. Cancel anytime.</p>
                 </div>
               </div>
 
@@ -117,7 +113,7 @@ export default function Pricing() {
                 >
                   <span className="flex items-center gap-2.5">
                     <Lock className="size-4 shrink-0" />
-                    {loading ? 'Opening secure checkout…' : `Sign up · $${UPFRONT} today`}
+                    {loading ? 'Opening secure checkout…' : `Sign up · $${PLAN.monthly}/month`}
                   </span>
                   <span className="grid size-10 shrink-0 place-items-center rounded-full bg-ink text-signal">
                     {loading ? (
@@ -159,7 +155,7 @@ export default function Pricing() {
           <Reveal delay={120} className="lg:col-span-5">
             <aside className="flex h-full flex-col rounded-[28px] bg-bone p-6 sm:p-10">
               <p className="font-mono text-[11.5px] uppercase tracking-[0.14em] text-ink/55">
-                Why a {PLAN.prepaidMonths}-month minimum?
+                Why a {PLAN.minimumMonths}-month minimum?
               </p>
               <h3 className="mt-6 text-[clamp(1.75rem,2.6vw,2.4rem)] font-medium leading-[1.05] tracking-[-0.04em]">
                 Some costs start{' '}
@@ -167,8 +163,8 @@ export default function Pricing() {
               </h3>
               <p className="mt-5 text-[16.5px] leading-[1.6] text-ink/65">
                 Your domain name and hosting are paid for a full year at a time, and a real designer, developer and the
-                team that makes your changes start working on your site from day one. The first six months cover those
-                upfront costs. That’s how we keep the price at ${PLAN.monthly} a month.
+                team that makes your changes start working on your site from day one. A six-month minimum lets us spread
+                those costs out, with nothing big to pay upfront.
               </p>
               <ul className="mt-7 border-t border-ink/12">
                 {upfrontCosts.map(([label, detail]) => (
@@ -180,17 +176,17 @@ export default function Pricing() {
               </ul>
 
               <div className="mt-8 lg:mt-auto lg:pt-8">
-                <div className="flex gap-1.5" aria-label={`Months 1 to 6: $${UPFRONT} prepaid. From month 7: $${PLAN.monthly} per month.`}>
+                <div className="flex gap-1.5" aria-label={`Months 1 to ${PLAN.minimumMonths}: minimum term. After that, cancel anytime.`}>
                   <div className="flex-[6] rounded-l-2xl rounded-r-md bg-ink px-4 py-3 text-paper">
                     <p className="font-mono text-[10.5px] uppercase tracking-[0.14em] text-paper/50">Months 1–6</p>
-                    <p className="mt-1 text-[15px] font-medium tracking-[-0.01em]">${UPFRONT} prepaid</p>
+                    <p className="mt-1 text-[15px] font-medium tracking-[-0.01em]">${PLAN.monthly}/mo</p>
                   </div>
                   <div className="flex-[4] rounded-l-md rounded-r-2xl bg-signal px-4 py-3 text-ink">
                     <p className="font-mono text-[10.5px] uppercase tracking-[0.14em] text-ink/55">Month 7 →</p>
-                    <p className="mt-1 text-[15px] font-medium tracking-[-0.01em]">${PLAN.monthly}/mo</p>
+                    <p className="mt-1 text-[15px] font-medium tracking-[-0.01em]">Cancel anytime</p>
                   </div>
                 </div>
-                <p className="mt-3 text-[13.5px] text-ink/55">After six months it’s simply monthly. Stay as long as you like.</p>
+                <p className="mt-3 text-[13.5px] text-ink/55">Same price the whole way. Stay as long as you like.</p>
               </div>
             </aside>
           </Reveal>

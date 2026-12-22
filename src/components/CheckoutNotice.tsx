@@ -1,43 +1,23 @@
 import { useEffect, useState } from 'react'
-import { openCustomerPortal } from '../lib/checkout'
-import { whatsappLink } from '../lib/site'
+import { BILLING_PORTAL_URL, whatsappLink } from '../lib/site'
 import { Check, Plus } from './ui'
 
 type Result = 'success' | 'cancelled'
 
-/** Shows the outcome when a visitor returns from Stripe Checkout (?checkout=success|cancelled&session_id=...). */
+/** Shows the outcome when a visitor returns from Stripe Checkout (?checkout=success|cancelled). */
 export default function CheckoutNotice() {
   const [result, setResult] = useState<Result | null>(null)
-  const [sessionId, setSessionId] = useState<string | null>(null)
-  const [portalLoading, setPortalLoading] = useState(false)
-  const [portalError, setPortalError] = useState(false)
-
   useEffect(() => {
     const url = new URL(window.location.href)
     const value = url.searchParams.get('checkout')
     if (value !== 'success' && value !== 'cancelled') return
-    const sid = url.searchParams.get('session_id')
     setResult(value)
-    if (sid) setSessionId(sid)
     url.searchParams.delete('checkout')
-    url.searchParams.delete('session_id')
     window.history.replaceState(null, '', `${url.pathname}${url.search}${url.hash}`)
   }, [])
 
   if (!result) return null
   const success = result === 'success'
-
-  const onManageBilling = async () => {
-    if (!sessionId) return
-    setPortalLoading(true)
-    setPortalError(false)
-    try {
-      await openCustomerPortal(sessionId)
-    } catch {
-      setPortalLoading(false)
-      setPortalError(true)
-    }
-  }
 
   return (
     <div className="fixed inset-x-3 bottom-3 z-[60] flex justify-center sm:bottom-6">
@@ -67,22 +47,15 @@ export default function CheckoutNotice() {
               {success ? 'Say hi on WhatsApp' : 'Chat on WhatsApp'}
             </a>
           </p>
-          {success && sessionId && (
-            <div className="mt-3 flex flex-wrap items-center gap-3">
-              <button
-                type="button"
-                onClick={onManageBilling}
-                disabled={portalLoading}
-                className="inline-flex items-center gap-2 rounded-full bg-paper/10 px-3.5 py-1.5 text-[13.5px] font-medium text-paper transition-colors hover:bg-paper/20 disabled:cursor-wait disabled:opacity-70"
-              >
-                {portalLoading ? 'Opening billing portal…' : 'Manage billing & invoices ↗'}
-              </button>
-              {portalError && (
-                <span role="alert" className="text-[13px] text-paper/70">
-                  Couldn’t open portal — message us on WhatsApp anytime.
-                </span>
-              )}
-            </div>
+          {success && (
+            <a
+              href={BILLING_PORTAL_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-3 inline-flex items-center gap-2 rounded-full bg-paper/10 px-3.5 py-1.5 text-[13.5px] font-medium text-paper transition-colors hover:bg-paper/20"
+            >
+              Manage billing & invoices ↗
+            </a>
           )}
         </div>
         <button

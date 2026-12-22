@@ -26,7 +26,7 @@ Configure your Stripe credentials in `.env` (server-side only; never prefix with
 - `STRIPE_AUTOMATIC_TAX` — set to `true` **only after** setting your head office address and active Canada GST/HST registration in **Stripe Dashboard → Tax**.
 - `STRIPE_TAX_BEHAVIOR` — `exclusive` (adds GST/HST at checkout, default) or `inclusive`.
 - `STRIPE_WEBSITE_PLAN_PRICE_ID` — optional catalog Price ID (`price_...`) for the `$59/mo` Website Plan.
-- `STRIPE_PORTAL_CONFIGURATION_ID` — optional Customer Portal configuration ID (`bpc_...`).
+- `VITE_STRIPE_PORTAL_URL` — public customer portal login link; defaults to the sandbox link.
 
 Without `STRIPE_SECRET_KEY`, the site still runs and builds cleanly — clicking checkout shows a WhatsApp fallback message.
 
@@ -49,26 +49,12 @@ Output is written to `dist/`. Preview the production build:
 npm run preview
 ```
 
-## Stripe integration
+## Payments
 
-- **`POST /api/checkout`** (`api/checkout.ts`): Creates hosted Stripe Checkout Sessions (`ui_mode: 'hosted_page'`) with `integration_identifier`, `tax_id_collection`, optional `automatic_tax`, and `tax_behavior`:
-  - **Website Plan** (`mode: 'subscription'`): `$354 CAD` upfront (6 months prepaid) with `trial_end` clamped to 6 calendar months, then `$59 CAD/month` month-to-month.
-  - **Client payments** (`mode: 'payment'`): `$1–$50,000 CAD`, with `invoice_creation: { enabled: true }` so Stripe automatically emails an invoice + receipt.
-- **`POST /api/webhook`** (`api/webhook.ts`): Verifies Stripe webhook signatures (`STRIPE_WEBHOOK_SECRET`) on the raw request body and handles checkout completion / async payment status, subscription lifecycle (with fresh object retrieval), invoice payment events, customer/payment method updates, and risk events (`charge.dispute.created`, `charge.refunded`, `radar.early_fraud_warning.created`).
-- **`POST /api/portal`** (`api/portal.ts`): Creates a short-lived Stripe Customer Portal session for clients returning from checkout with a verified unguessable `session_id`, letting them manage payment methods, download invoices/receipts, or cancel anytime.
-
-### Shareable payment links
-
-Send clients directly to `/clients` (or the shorter `/pay` alias), with optional query parameters to pre-fill and lock an invoice or deposit:
-
-```
-https://betaweb.ca/clients?amount=1200&for=Online%20store%20deposit&ref=INV-0042
-https://betaweb.ca/pay?amount=899&for=Custom%20redesign
-```
-
-- `amount` — locks the payment to this CAD amount (`$1–$50,000`)
-- `for` — description of what the payment is for
-- `ref` — invoice or quote number
+- **Website Plan**: `$59 CAD` a month from sign-up, 6-month minimum (see `/terms`). `POST /api/checkout` creates the hosted Stripe Checkout session.
+- **Custom work**: not paid through this site. Send a Stripe Invoice or Payment Link from the Dashboard.
+- **Billing management**: Stripe's customer portal login link. Keep *Cancellations* switched off there, because of the minimum term.
+- **`POST /api/webhook`**: verifies Stripe signatures and logs events. It does not notify anyone; turn on payment emails in Stripe.
 
 ## Project structure
 
@@ -76,16 +62,16 @@ https://betaweb.ca/pay?amount=899&for=Custom%20redesign
 api/
   checkout.ts              # Stripe Checkout Session endpoint (Vercel + local dev)
   webhook.ts               # Signature-verified Stripe webhook handler
-  portal.ts                # Customer Portal session endpoint (verified by checkout session_id)
 src/
   assets/work/             # Client project screenshots (desktop + mobile)
   components/              # Section and UI components
   lib/
-    checkout.ts            # Client helpers for /api/checkout and /api/portal
+    checkout.ts            # Client helper for /api/checkout
     site.ts                # Central plan pricing and contact details
   pages/
     Home.tsx               # Main landing page (/)
-    Clients.tsx            # Client payment page (/clients, /pay)
+    Clients.tsx            # Client billing page (/clients, /pay)
+    Terms.tsx              # Website Plan terms (/terms)
     NotFound.tsx           # 404 fallback
     Root.tsx               # App shell + scroll restoration + reveal observer
   routes.ts                # React Router routes
@@ -93,7 +79,7 @@ src/
     stripe.ts              # Shared Stripe config, tax helpers, and catalog constants
   index.css                # Design tokens, fonts, animations
 tests/
-  stripe.test.ts           # Unit tests for checkout, webhook, and portal handlers
+  stripe.test.ts           # Unit tests for checkout and webhook handlers
 vite-plugin-api-dev.ts     # Serves /api/*.ts during `vite dev`
 vercel.json                # Vercel SPA rewrite, security headers (CSP), + build settings
 ```

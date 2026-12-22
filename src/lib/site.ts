@@ -2,11 +2,14 @@
 // Keep PLAN in sync with api/checkout.ts (the server charges these amounts).
 export const PLAN = {
   monthly: 59,
-  prepaidMonths: 6,
+  minimumMonths: 6,
   currency: 'CAD',
 } as const
 
-export const UPFRONT = PLAN.monthly * PLAN.prepaidMonths // $354
+// Stripe's no-code customer portal: the customer signs in with a code sent to their email.
+// The default is the sandbox link. Set VITE_STRIPE_PORTAL_URL to the live link when going live.
+export const BILLING_PORTAL_URL: string =
+  import.meta.env.VITE_STRIPE_PORTAL_URL || 'https://billing.stripe.com/p/login/test_8x24gza2o3Yw8rc0Z5ds400'
 
 export const EMAIL = 'hello@betaweb.ca'
 export const WHATSAPP_NUMBER = '16477030295'

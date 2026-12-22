@@ -1,12 +1,7 @@
 import Stripe from 'stripe'
 
-/**
- * Canonical Stripe Product Tax Codes (verified via Stripe Tax Codes API).
- * - txcd_10701200: Website Design ("A service to design a website or webpage.")
- * - txcd_20060048: Consulting Services ("The provision of expertise or strategic advice...")
- */
+/** Stripe product tax code for "Website Design" (checked against the Tax Codes API). */
 export const TAX_CODE_WEBSITE = 'txcd_10701200'
-export const TAX_CODE_CONSULTING = 'txcd_20060048'
 
 export type TaxBehavior = 'exclusive' | 'inclusive'
 
@@ -16,7 +11,6 @@ export type StripeServerConfig = {
   automaticTax: boolean
   taxBehavior: TaxBehavior
   websitePlanPriceId: string | null
-  portalConfigurationId: string | null
 }
 
 export function getStripeConfig(env: NodeJS.ProcessEnv = process.env): StripeServerConfig {
@@ -29,7 +23,6 @@ export function getStripeConfig(env: NodeJS.ProcessEnv = process.env): StripeSer
     automaticTax: env.STRIPE_AUTOMATIC_TAX?.trim().toLowerCase() === 'true',
     taxBehavior,
     websitePlanPriceId: env.STRIPE_WEBSITE_PLAN_PRICE_ID?.trim() || null,
-    portalConfigurationId: env.STRIPE_PORTAL_CONFIGURATION_ID?.trim() || null,
   }
 }
 
@@ -45,29 +38,8 @@ export function getStripeClient(env: NodeJS.ProcessEnv = process.env): Stripe | 
   return client
 }
 
-/** Clamps month addition to the last day of the target month (e.g. Aug 31 + 6 months -> Feb 28/29). */
-export function addMonths(date: Date, months: number): Date {
-  const targetMonth = date.getMonth() + months
-  const result = new Date(date.getTime())
-  result.setDate(1)
-  result.setMonth(targetMonth)
-  const lastDay = new Date(result.getFullYear(), result.getMonth() + 1, 0).getDate()
-  result.setDate(Math.min(date.getDate(), lastDay))
-  return result
-}
-
 export function getSiteOrigin(request: Request): string {
   const header = request.headers.get('origin')
   if (header && /^https?:\/\/[^/]+$/.test(header)) return header
   return new URL(request.url).origin
-}
-
-export function cleanText(value: unknown, max: number): string {
-  return typeof value === 'string' ? value.replace(/\s+/g, ' ').trim().slice(0, max) : ''
-}
-
-export function pickTaxCodeForPayment(description: string): string {
-  return /\b(web|website|site|landing|store|storefront|shopify|redesign)\b/i.test(description)
-    ? TAX_CODE_WEBSITE
-    : TAX_CODE_CONSULTING
 }
