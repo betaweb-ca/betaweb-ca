@@ -7,9 +7,11 @@ export const PLAN = {
 } as const
 
 // Stripe's no-code customer portal: the customer signs in with a code sent to their email.
-// The default is the sandbox link. Set VITE_STRIPE_PORTAL_URL to the live link when going live.
-export const BILLING_PORTAL_URL: string =
-  import.meta.env.VITE_STRIPE_PORTAL_URL || 'https://billing.stripe.com/p/login/test_8x24gza2o3Yw8rc0Z5ds400'
+// Set VITE_STRIPE_PORTAL_URL to override it, for example with the sandbox link while testing.
+const portalOverride: string | undefined = import.meta.env.VITE_STRIPE_PORTAL_URL
+export const BILLING_PORTAL_URL = portalOverride?.startsWith('https://billing.stripe.com/p/login/')
+  ? portalOverride
+  : 'https://billing.stripe.com/p/login/3cIeV6g8y5dr7hY3pZfMA00'
 
 export const EMAIL = 'hello@betaweb.ca'
 export const WHATSAPP_NUMBER = '16477030295'

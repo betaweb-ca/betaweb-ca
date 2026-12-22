@@ -26,7 +26,7 @@ Configure your Stripe credentials in `.env` (server-side only; never prefix with
 - `STRIPE_AUTOMATIC_TAX` — set to `true` **only after** setting your head office address and active Canada GST/HST registration in **Stripe Dashboard → Tax**.
 - `STRIPE_TAX_BEHAVIOR` — `exclusive` (adds GST/HST at checkout, default) or `inclusive`.
 - `STRIPE_WEBSITE_PLAN_PRICE_ID` — optional catalog Price ID (`price_...`) for the `$59/mo` Website Plan.
-- `VITE_STRIPE_PORTAL_URL` — public customer portal login link; defaults to the sandbox link.
+- `VITE_STRIPE_PORTAL_URL` — public customer portal login link; defaults to the live link.
 
 Without `STRIPE_SECRET_KEY`, the site still runs and builds cleanly — clicking checkout shows a WhatsApp fallback message.
 
