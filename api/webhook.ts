@@ -1,4 +1,5 @@
 import type Stripe from 'stripe'
+import { correctedCancelAt } from '../src/server/minimum-term.js'
 import { getStripeClient, getStripeConfig, type StripeServerConfig } from '../src/server/stripe.js'
 
 /**
@@ -75,6 +76,15 @@ export async function processStripeEvent(stripe: Stripe, event: Stripe.Event, lo
       // Retrieve fresh subscription state from Stripe so out-of-order events never leave stale state.
       const subId = (event.data.object as Stripe.Subscription).id
       const sub = await stripe.subscriptions.retrieve(subId)
+      // Early cancellations run to the end of the minimum term. A failure here makes Stripe retry.
+      const cancelAt = correctedCancelAt(sub)
+      if (cancelAt) {
+        await stripe.subscriptions.update(sub.id, { cancel_at: cancelAt, proration_behavior: 'none' })
+        log.info('[stripe:webhook] Early cancellation moved to the end of the minimum term', {
+          subscriptionId: sub.id,
+          cancelAt,
+        })
+      }
       log.info('[stripe:webhook] Subscription state synced', {
         event: event.type,
         subscriptionId: sub.id,

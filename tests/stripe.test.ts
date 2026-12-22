@@ -120,7 +120,7 @@ describe('POST /api/checkout', () => {
     assert.equal(price?.recurring?.interval, 'month')
     assert.equal(price?.product_data?.tax_code, TAX_CODE_WEBSITE)
     assert.equal(params?.subscription_data?.trial_end, undefined)
-    assert.match(JSON.stringify(params?.custom_text), /6-month minimum.*betaweb\.ca\/terms/)
+    assert.match(JSON.stringify(params?.custom_text), /6-month minimum term.*\$354 CAD.*betaweb\.ca\/terms/)
     assert.equal('payment_method_types' in (params ?? {}), false)
   })
 

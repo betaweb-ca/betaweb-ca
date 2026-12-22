@@ -43,11 +43,11 @@ export default function Clients() {
                   Continue to Stripe
                 </ButtonLink>
                 <p className="mt-4 text-[13.5px] text-paper/50">
-                  Opens billing.stripe.com in a new tab. The {PLAN.minimumMonths}-month minimum in the{' '}
+                  Opens billing.stripe.com in a new tab. If you cancel in your first {PLAN.minimumMonths} months, your plan
+                  and payments continue until those months are complete.{' '}
                   <Link to="/terms" className="underline underline-offset-4 hover:text-paper">
-                    plan terms
-                  </Link>{' '}
-                  still applies if you cancel.
+                    See the terms
+                  </Link>
                 </p>
               </div>
             </section>

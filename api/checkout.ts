@@ -1,4 +1,5 @@
 import type Stripe from 'stripe'
+import { MINIMUM_MONTHS, PLAN_ID, TERMS_VERSION } from '../src/server/minimum-term.js'
 import { TAX_CODE_WEBSITE, getSiteOrigin, getStripeClient, getStripeConfig, type StripeServerConfig } from '../src/server/stripe.js'
 
 /**
@@ -9,10 +10,11 @@ import { TAX_CODE_WEBSITE, getSiteOrigin, getStripeClient, getStripeConfig, type
  * Keep the amount in sync with src/lib/site.ts.
  */
 const MONTHLY_CENTS = 5900
-const MINIMUM_MONTHS = 6
+const MINIMUM_TOTAL = (MONTHLY_CENTS * MINIMUM_MONTHS) / 100
+const TERMS_LINK = '[Website Plan Terms](https://betaweb.ca/terms)'
 
-function planParams(config: StripeServerConfig, origin: string): Stripe.Checkout.SessionCreateParams {
-  const metadata = { plan: 'website-59', minimum_months: String(MINIMUM_MONTHS) }
+function planParams(config: StripeServerConfig, origin: string, checkbox: boolean): Stripe.Checkout.SessionCreateParams {
+  const metadata = { plan: PLAN_ID, minimum_months: String(MINIMUM_MONTHS), terms_version: TERMS_VERSION }
   return {
     mode: 'subscription',
     ui_mode: 'hosted_page',
@@ -36,10 +38,20 @@ function planParams(config: StripeServerConfig, origin: string): Stripe.Checkout
             },
           },
     ],
+    ...(checkbox ? { consent_collection: { terms_of_service: 'required' as const } } : {}),
     custom_text: {
       submit: {
-        message: `${MINIMUM_MONTHS}-month minimum, then cancel anytime. By subscribing you agree to the [plan terms](https://betaweb.ca/terms).`,
+        message: `**${MINIMUM_MONTHS}-month minimum term** ($${MINIMUM_TOTAL} CAD in total, plus tax if it applies), billed monthly. After that it renews monthly until you cancel.${
+          checkbox ? '' : ` By subscribing you agree to the ${TERMS_LINK} and confirm you are buying for a business.`
+        }`,
       },
+      ...(checkbox
+        ? {
+            terms_of_service_acceptance: {
+              message: `I agree to the ${TERMS_LINK}, including the ${MINIMUM_MONTHS}-month minimum term, and I am buying for a business.`,
+            },
+          }
+        : {}),
     },
     automatic_tax: { enabled: config.automaticTax },
     tax_id_collection: { enabled: true },
@@ -63,7 +75,13 @@ export async function handleCheckout(
   if (!stripe) return Response.json({ error: 'not_configured' }, { status: 503 })
 
   try {
-    const session = await stripe.checkout.sessions.create(planParams(config, getSiteOrigin(request)))
+    const origin = getSiteOrigin(request)
+    const session = await stripe.checkout.sessions.create(planParams(config, origin, true)).catch((error: unknown) => {
+      // Stripe only allows the checkbox once a terms URL is saved under Public details.
+      if (!(error instanceof Error) || !error.message.includes('Terms of service URL')) throw error
+      console.warn('[checkout] No terms URL in Stripe Public details: showing the terms without a checkbox')
+      return stripe.checkout.sessions.create(planParams(config, origin, false))
+    })
     if (!session.url) throw new Error('Stripe returned a session without a URL')
     return Response.json({ url: session.url })
   } catch (error) {

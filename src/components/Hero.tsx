@@ -1,3 +1,4 @@
+import { Link } from 'react-router'
 import { PLAN } from '../lib/site'
 import ReleaseCard from './ReleaseCard'
 import { Container, Reveal, StatusDot, TextLink } from './ui'
@@ -35,6 +36,12 @@ export default function Hero() {
               <SignUpButton>Sign up · ${PLAN.monthly}/month</SignUpButton>
               <TextLink href="#work">See our work</TextLink>
             </div>
+            <p className="mt-4 text-[14.5px] text-ink/65">
+              {PLAN.minimumMonths}-month minimum, billed monthly.{' '}
+              <Link to="/terms" className="underline decoration-ink/25 underline-offset-4 hover:decoration-ink">
+                See the terms
+              </Link>
+            </p>
             <p className="mt-6 hidden text-[14.5px] text-ink/55 sm:block">
               Bigger project?{' '}
               <a href="#services" className="text-ink underline decoration-ink/25 underline-offset-4 hover:decoration-ink">

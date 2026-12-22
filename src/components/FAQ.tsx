@@ -9,7 +9,7 @@ const faqs = [
   },
   {
     q: `Why is there a ${PLAN.minimumMonths}-month minimum?`,
-    a: `Your domain and hosting are paid for a year at a time, and a designer, developer and support team start working on your site from day one. A ${PLAN.minimumMonths}-month minimum lets us spread those costs out, so there is nothing big to pay upfront.`,
+    a: `Your domain and hosting are paid for a year at a time, and a designer, developer and support team start working on your site from day one. A ${PLAN.minimumMonths}-month minimum lets us spread those costs out, so there is nothing big to pay upfront. If you cancel during that time, your plan runs until the ${PLAN.minimumMonths} months are complete. There is no exit fee.`,
   },
   {
     q: 'What happens after the first 6 months?',
