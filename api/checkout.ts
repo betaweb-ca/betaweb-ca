@@ -20,6 +20,15 @@ function planParams(config: StripeServerConfig, origin: string, checkbox: boolea
     ui_mode: 'hosted_page',
     submit_type: 'subscribe',
     integration_identifier: 'betaweb-plan-home-k7m2p9x4',
+    // Match betaweb.ca: paper background, ink pill buttons. Stripe has no Geist, and Inter is the closest.
+    branding_settings: {
+      display_name: 'Betaweb',
+      background_color: '#f2f0eb',
+      button_color: '#0e0e0c',
+      border_style: 'pill',
+      font_family: 'inter',
+      icon: { type: 'url', url: 'https://betaweb.ca/icon.png' },
+    },
     line_items: [
       config.websitePlanPriceId
         ? { price: config.websitePlanPriceId, quantity: 1 }
@@ -54,7 +63,6 @@ function planParams(config: StripeServerConfig, origin: string, checkbox: boolea
         : {}),
     },
     automatic_tax: { enabled: config.automaticTax },
-    tax_id_collection: { enabled: true },
     billing_address_collection: 'auto',
     subscription_data: { description: 'Betaweb Website Plan ($59/month CAD)', metadata },
     metadata,
