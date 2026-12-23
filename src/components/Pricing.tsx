@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { Link } from 'react-router'
 import { startCheckout } from '../lib/checkout'
 import { DRAFTS, INCLUDED, PLAN, whatsappLink } from '../lib/site'
-import { ArrowUpRight, Check, Container, Eyebrow, Lock, Reveal, StatusDot, WhatsApp } from './ui'
+import { ArrowUpRight, Check, Container, Eyebrow, Lock, Reveal, WhatsApp } from './ui'
 
 const upfrontCosts: [string, string][] = [
   ['Domain name', 'Registered for a full year'],
@@ -39,16 +39,16 @@ export default function Pricing() {
       <Container>
         <div className="grid gap-8 lg:grid-cols-12 lg:items-end">
           <Reveal className="lg:col-span-7">
-            <Eyebrow index="05">Pricing</Eyebrow>
-            <h2 className="mt-6 text-[clamp(2rem,3.6vw,3.125rem)] font-medium leading-[0.95] tracking-[-0.05em]">
+            <Eyebrow>Pricing</Eyebrow>
+            <h2 className="mt-3 text-[clamp(2rem,3.6vw,3.125rem)] font-medium leading-[1.05] tracking-[-0.035em]">
               One plan.{' '}
-              <span className="font-serif font-normal italic tracking-[-0.02em]">Everything included.</span>
+              Everything included.
             </h2>
           </Reveal>
           <Reveal delay={120} className="lg:col-span-4 lg:col-start-9">
             <p className="max-w-[40ch] text-[17px] leading-relaxed text-ink/60">
-              No setup fees, no surprise invoices, no “that’ll be extra.” One plan covers your website from the first
-              design to every change after.
+              No setup fee. Designed for your business, never a template. When you message us, a real person replies
+              within one business day.
             </p>
           </Reveal>
         </div>
@@ -58,9 +58,6 @@ export default function Pricing() {
             <article className="grain flex h-full flex-col rounded-[28px] bg-ink p-6 text-paper sm:p-10">
               <header className="flex flex-wrap items-center justify-between gap-3 font-mono text-[11.5px] uppercase tracking-[0.14em]">
                 <span className="text-paper/60">The Website Plan</span>
-                <span className="inline-flex items-center gap-2 text-paper/80">
-                  <StatusDot /> Taking new clients
-                </span>
               </header>
 
               <p className="mt-10 flex items-end gap-3">
@@ -70,12 +67,12 @@ export default function Pricing() {
                 <span className="pb-1.5">
                   <span className="block text-[20px] tracking-[-0.02em]">/month</span>
                   <span className="block font-mono text-[11px] uppercase tracking-[0.14em] text-paper/45">
-                    {PLAN.currency}
+                    {PLAN.currency} + tax
                   </span>
                 </span>
               </p>
               <p className="mt-6 max-w-[40ch] text-[17px] leading-relaxed text-paper/65 sm:text-[18px]">
-                Everything your website needs, for one simple price. No hidden charges.
+                Everything your website needs, for one simple price.
               </p>
 
               <ul className="mt-8 grid gap-x-8 gap-y-3 border-t border-paper/10 pt-8 sm:grid-cols-2">
@@ -93,7 +90,7 @@ export default function Pricing() {
                 <div className="bg-paper/[0.05] p-5">
                   <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-paper/45">Due today</p>
                   <p className="mt-2 text-[32px] font-medium leading-none tracking-[-0.04em]">${PLAN.monthly}</p>
-                  <p className="mt-2 text-[14px] text-paper/55">Your first month. No setup fee.</p>
+                  <p className="mt-2 text-[14px] text-paper/55">Your first month, plus tax</p>
                 </div>
                 <div className="border-t border-paper/10 p-5 sm:border-l sm:border-t-0">
                   <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-paper/45">Minimum term</p>
@@ -159,7 +156,7 @@ export default function Pricing() {
               </p>
               <h3 className="mt-6 text-[clamp(1.75rem,2.6vw,2.4rem)] font-medium leading-[1.05] tracking-[-0.04em]">
                 Some costs start{' '}
-                <span className="font-serif font-normal italic tracking-[-0.01em]">on day one.</span>
+                on day one.
               </h3>
               <p className="mt-5 text-[16.5px] leading-[1.6] text-ink/65">
                 Your domain name and hosting are paid for a full year at a time, and a real designer, developer and the

@@ -2,13 +2,12 @@ import { Link } from 'react-router'
 import alphanixMobile from '../assets/work/alphanix-mobile.webp'
 import ravgunDesktop from '../assets/work/ravgun-desktop.webp'
 import { PLAN } from '../lib/site'
-import ReleaseCard from './ReleaseCard'
 import { Container, Reveal, StatusDot, TextLink } from './ui'
 import SignUpButton from './SignUpButton'
 
 const facts = [
   { k: `$${PLAN.monthly}/mo`, v: 'Design, hosting, domain and edits included' },
-  { k: '$0', v: 'Hidden charges' },
+  { k: '$0', v: 'Setup fee' },
   { k: '2–3 wks', v: 'Typical time from first call to live' },
   { k: '1 day', v: 'Reply time on every message' },
 ]
@@ -43,7 +42,7 @@ export default function Hero() {
               </TextLink>
             </div>
             <p className="mt-4 text-[14.5px] text-ink/65 max-sm:text-center">
-              {PLAN.minimumMonths}-month minimum, billed monthly.{' '}
+              Plus tax. {PLAN.minimumMonths}-month minimum.{' '}
               <Link to="/terms" className="underline decoration-ink/25 underline-offset-4 hover:decoration-ink">
                 See the terms
               </Link>
@@ -56,7 +55,7 @@ export default function Hero() {
             </p>
           </Reveal>
 
-          <a href="#work" aria-label="See our work" className="relative -mt-2 block pb-8 md:hidden">
+          <a href="#work" aria-label="See our work" className="group relative -mt-2 block pb-8 lg:col-span-6 lg:mt-0">
             <img
               src={ravgunDesktop}
               alt="RavGun CPA website on a computer"
@@ -69,9 +68,6 @@ export default function Hero() {
             />
           </a>
 
-          <Reveal delay={200} className="hidden md:block lg:col-span-5 lg:col-start-8">
-            <ReleaseCard />
-          </Reveal>
         </div>
 
         <dl className="mt-10 border-t border-ink/15 sm:mt-16 sm:grid sm:grid-cols-2 lg:mt-24 lg:grid-cols-4">

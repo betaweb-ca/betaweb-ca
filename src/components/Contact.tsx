@@ -13,6 +13,7 @@ const footerLinks = [
   { href: '#contact', label: 'Contact' },
   { href: '/clients', label: 'Existing Clients' },
   { href: '/terms', label: 'Terms' },
+  { href: '/privacy', label: 'Privacy' },
 ]
 
 const field =
@@ -43,15 +44,10 @@ export default function Contact() {
         <div className="grid gap-14 lg:grid-cols-12 lg:gap-10">
           <div className="lg:col-span-6">
             <Reveal>
-              <Eyebrow index="07" tone="light">
-                Contact
-              </Eyebrow>
-              <h2 className="mt-6 text-[clamp(2rem,3.6vw,3.125rem)] font-medium leading-[0.93] tracking-[-0.055em]">
+              <Eyebrow tone="light">Contact</Eyebrow>
+              <h2 className="mt-3 text-[clamp(2rem,3.6vw,3.125rem)] font-medium leading-[1.05] tracking-[-0.035em]">
                 Bring us the problem.{' '}
-                <span className="font-serif font-normal italic tracking-[-0.02em]">
-                  We’ll bring the plan.
-                  <span aria-hidden className="ml-2 inline-block h-[0.62em] w-[0.3em] animate-blink bg-signal" />
-                </span>
+                We’ll bring the plan.
               </h2>
               <p className="mt-8 max-w-[42ch] text-[17px] leading-relaxed text-paper/60">
                 Tell us about your business and what you need. It goes straight to our WhatsApp, and a real person
@@ -104,7 +100,7 @@ export default function Contact() {
                     <WhatsApp className="size-5" />
                   </span>
                   <h3 className="mt-8 text-[34px] font-medium leading-[1.05] tracking-[-0.04em]">
-                    Almost there. <span className="font-serif font-normal italic">Hit send.</span>
+                    Almost there. Hit send.
                   </h3>
                   <p className="mt-4 max-w-[38ch] text-[16px] leading-relaxed text-paper/60">
                     WhatsApp should be open with your message ready to go. Nothing opened? Message us at{' '}
@@ -223,14 +219,7 @@ export default function Contact() {
             </div>
           </div>
 
-          <p
-            aria-hidden
-            className="mt-16 select-none whitespace-nowrap text-center text-[clamp(4.5rem,21.5vw,19.5rem)] font-semibold leading-[0.78] tracking-[-0.075em] text-paper/[0.06] sm:mt-20"
-          >
-            betaweb
-          </p>
-
-          <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-paper/12 pt-6 font-mono text-[11px] uppercase tracking-[0.12em] text-paper/40">
+          <div className="mt-14 flex flex-wrap items-center justify-between gap-4 border-t border-paper/12 pt-6 font-mono text-[11px] uppercase tracking-[0.12em] text-paper/40">
             <span>© {new Date().getFullYear()} Betaweb · Built in Canada</span>
             <span className="hidden items-center gap-2.5 sm:inline-flex">
               <StatusDot /> Taking new clients

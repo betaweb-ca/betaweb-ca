@@ -94,7 +94,7 @@ export default function Nav() {
       >
         <Container className="flex min-h-full flex-col pb-10 pt-6">
           <ul className="border-t border-ink/10">
-            {links.map((l, i) => (
+            {links.map((l) => (
               <li key={l.href} className="border-b border-ink/10">
                 <SmartLink
                   href={l.href}
@@ -102,7 +102,6 @@ export default function Nav() {
                   className="flex items-baseline justify-between py-5 text-[34px] font-medium tracking-[-0.04em]"
                 >
                   {l.label}
-                  <span className="font-mono text-[12px] tracking-normal text-ink/40">0{i + 1}</span>
                 </SmartLink>
               </li>
             ))}

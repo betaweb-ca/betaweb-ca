@@ -41,7 +41,7 @@ function planParams(config: StripeServerConfig, origin: string, checkbox: boolea
     ...(checkbox ? { consent_collection: { terms_of_service: 'required' as const } } : {}),
     custom_text: {
       submit: {
-        message: `**${MINIMUM_MONTHS}-month minimum term** ($${MINIMUM_TOTAL} CAD in total, plus tax if it applies), billed monthly. After that it renews monthly until you cancel.${
+        message: `**${MINIMUM_MONTHS}-month minimum term** ($${MINIMUM_TOTAL} CAD in total, plus tax), billed monthly. After that it renews monthly until you cancel.${
           checkbox ? '' : ` By subscribing you agree to the ${TERMS_LINK} and confirm you are buying for a business.`
         }`,
       },

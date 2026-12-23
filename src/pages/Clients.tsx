@@ -28,15 +28,15 @@ export default function Clients() {
           <p className="flex items-center gap-2.5 font-mono text-[11.5px] uppercase tracking-[0.16em] text-ink/60">
             <StatusDot /> Existing clients
           </p>
-          <h1 className="mt-6 text-[clamp(2rem,3.6vw,3.125rem)] font-medium leading-[0.93] tracking-[-0.055em]">
-            Welcome <span className="font-serif font-normal italic tracking-[-0.02em]">back.</span>
+          <h1 className="mt-6 text-[clamp(2rem,3.6vw,3.125rem)] font-medium leading-[1.05] tracking-[-0.035em]">
+            Welcome back.
           </h1>
 
           <div className="mt-12 grid gap-3 lg:grid-cols-2">
             <section className="grain flex flex-col rounded-[28px] bg-ink p-7 text-paper sm:p-10">
               <h2 className="text-[26px] font-medium tracking-[-0.035em]">Manage your billing</h2>
               <p className="mt-4 max-w-[44ch] text-[16px] leading-relaxed text-paper/60">
-                Billing is handled by Stripe. The button below takes you to Stripe’s website, where you can update your card, download invoices or cancel your plan. Stripe emails you a sign-in code first.
+                Billing is handled by Stripe. The button below takes you to Stripe’s website, where you can update your card, download invoices or cancel your plan. Stripe emails you a sign-in link first.
               </p>
               <div className="mt-8 lg:mt-auto lg:pt-8">
                 <ButtonLink href={BILLING_PORTAL_URL} variant="signal" external>
@@ -88,6 +88,7 @@ export default function Clients() {
         <Container className="flex flex-wrap items-center justify-between gap-4 py-6 font-mono text-[11px] uppercase tracking-[0.12em] text-ink/50">
           <span>© {new Date().getFullYear()} Betaweb · Built in Canada</span>
           <Link to="/terms">Terms</Link>
+          <Link to="/privacy">Privacy</Link>
           <a href={`mailto:${EMAIL}`} className="normal-case tracking-normal">
             {EMAIL}
           </a>

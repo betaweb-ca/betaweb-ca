@@ -95,12 +95,10 @@ export default function Work() {
       <Container>
         <div className="grid gap-8 lg:grid-cols-12 lg:items-end">
           <Reveal className="lg:col-span-7">
-            <Eyebrow index="01" tone="light">
-              Recent work
-            </Eyebrow>
-            <h2 className="mt-6 text-[clamp(2rem,3.6vw,3.125rem)] font-medium leading-[0.95] tracking-[-0.05em]">
+            <Eyebrow tone="light">Recent work</Eyebrow>
+            <h2 className="mt-3 text-[clamp(2rem,3.6vw,3.125rem)] font-medium leading-[1.05] tracking-[-0.035em]">
               Real sites.{' '}
-              <span className="whitespace-nowrap font-serif font-normal italic tracking-[-0.02em]">Real clients.</span>
+              Real clients.
             </h2>
           </Reveal>
           <Reveal delay={120} className="lg:col-span-4 lg:col-start-9">
@@ -120,7 +118,7 @@ export default function Work() {
                 </Reveal>
                 <Reveal delay={120} className={`sm:pt-6 lg:col-span-4 lg:pt-0 ${flip ? 'lg:order-1' : ''}`}>
                   <p className="font-mono text-[11.5px] uppercase tracking-[0.14em] text-paper/45">
-                    <span className="text-signal">0{i + 1}</span> · {p.kind}
+                    {p.kind}
                   </p>
                   <h3 className="mt-4 text-[clamp(2.2rem,3.6vw,3.25rem)] font-medium leading-none tracking-[-0.05em]">
                     {p.name}
@@ -152,7 +150,7 @@ export default function Work() {
         <Reveal className="mt-24 flex flex-col items-start justify-between gap-6 rounded-[24px] border border-paper/12 p-7 sm:mt-32 sm:flex-row sm:items-center sm:p-9">
           <div>
             <p className="text-[clamp(1.6rem,2.6vw,2.25rem)] font-medium leading-tight tracking-[-0.04em]">
-              Your business could be <span className="font-serif font-normal italic tracking-[-0.01em]">next.</span>
+              Your business could be next.
             </p>
             <p className="mt-2 text-[15.5px] text-paper/55">
               Custom design, hosting and edits. ${PLAN.monthly} a month, everything included.

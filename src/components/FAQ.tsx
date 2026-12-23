@@ -5,7 +5,7 @@ import { Container, Eyebrow, Plus, Reveal } from './ui'
 const faqs = [
   {
     q: `What does $${PLAN.monthly} a month include?`,
-    a: 'Everything your website needs: a custom design, the build, hosting, SSL security, your domain name, ongoing edits and updates, an SEO-ready setup and real human support. No setup fees and no hidden charges.',
+    a: 'Everything your website needs: a custom design, the build, hosting, SSL security, your domain name, ongoing edits and updates, an SEO-ready setup and real human support. There is no setup fee.',
   },
   {
     q: `Why is there a ${PLAN.minimumMonths}-month minimum?`,
@@ -33,7 +33,7 @@ const faqs = [
   },
   {
     q: 'How do I pay?',
-    a: `Securely through Stripe. The plan is $${PLAN.monthly} a month, starting the day you sign up. For custom work we send you an invoice or payment link. All prices are in Canadian dollars.`,
+    a: `Securely through Stripe. The plan is $${PLAN.monthly} a month, starting the day you sign up. For custom work we send you an invoice or payment link. Prices are in Canadian dollars, plus GST/HST.`,
   },
 ]
 
@@ -45,9 +45,9 @@ export default function FAQ() {
       <Container className="grid gap-12 border-t border-ink/15 pt-20 sm:pt-28 lg:grid-cols-12 lg:gap-10">
         <div className="lg:col-span-4">
           <Reveal className="lg:sticky lg:top-32">
-            <Eyebrow index="06">FAQ</Eyebrow>
-            <h2 className="mt-6 text-[clamp(2rem,3.6vw,3.125rem)] font-medium leading-[0.95] tracking-[-0.05em]">
-              Straight <span className="font-serif font-normal italic tracking-[-0.02em]">answers.</span>
+            <Eyebrow>FAQ</Eyebrow>
+            <h2 className="mt-3 text-[clamp(2rem,3.6vw,3.125rem)] font-medium leading-[1.05] tracking-[-0.035em]">
+              Straight answers.
             </h2>
             <p className="mt-6 max-w-[34ch] text-[17px] leading-relaxed text-ink/60">
               Something we didn’t cover?{' '}

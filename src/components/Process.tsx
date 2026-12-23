@@ -1,44 +1,34 @@
-import { useEffect, useRef, useState, type ReactNode } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { PLAN } from '../lib/site'
 import { Container, Eyebrow, Reveal } from './ui'
 
-const steps: { v: string; when: string; title: ReactNode; body: string }[] = [
+const steps: { when: string; title: string; body: string }[] = [
   {
-    v: 'v0.1',
     when: 'Day 1',
     title: 'Discovery call',
     body: 'A quick 30-minute call to learn about your business, your customers and your brand. No pressure, no jargon.',
   },
   {
-    v: 'v0.3',
     when: 'Week 1',
     title: 'Custom design',
     body: 'We design a custom mockup for your brand, not a template anyone else can buy. You see it before we build a thing.',
   },
   {
-    v: 'v0.6',
     when: 'Weeks 1–2',
     title: 'Revisions',
     body: 'Two rounds of revisions to make sure everything looks and feels exactly right.',
   },
   {
-    v: 'v0.9',
     when: 'Week 2',
     title: 'Build',
     body: 'We build it fast, mobile-first and SEO-ready, with your contact form and instant enquiry alerts wired in.',
   },
   {
-    v: 'v1.0',
     when: 'Weeks 2–3',
-    title: (
-      <>
-        Launch. <span className="font-serif font-normal italic tracking-[-0.01em]">Out of beta.</span>
-      </>
-    ),
+    title: 'Launch',
     body: 'We handle the domain, DNS and go-live checklist. You just say go.',
   },
   {
-    v: 'v1.x',
     when: 'Every month after',
     title: 'Ongoing care',
     body: `Hosting, security, domain renewal and the changes you ask for, all part of your $${PLAN.monthly} plan. Just message us.`,
@@ -80,21 +70,15 @@ export default function Process() {
       <Container className="grid gap-14 lg:grid-cols-12 lg:gap-10">
         <div className="lg:col-span-5">
           <Reveal className="lg:sticky lg:top-32">
-            <Eyebrow index="04" tone="light">
-              Process
-            </Eyebrow>
-            <h2 className="mt-6 text-[clamp(2rem,3.6vw,3.125rem)] font-medium leading-[0.95] tracking-[-0.05em]">
+            <Eyebrow tone="light">Process</Eyebrow>
+            <h2 className="mt-3 text-[clamp(2rem,3.6vw,3.125rem)] font-medium leading-[1.05] tracking-[-0.035em]">
               From first call <br />
-              to <span className="font-serif font-normal italic tracking-[-0.02em] text-signal">live.</span>
+              to live.
             </h2>
             <p className="mt-7 max-w-[40ch] text-[17px] leading-relaxed text-paper/60">
               Most websites go live within 2–3 weeks of our first call. You see the design before we build, and we
               handle every technical step.
             </p>
-            <div className="mt-9 inline-flex items-center gap-3 rounded-full border border-paper/15 px-4 py-2.5 font-mono text-[11.5px] uppercase tracking-[0.12em] text-paper/70">
-              <span className="size-1.5 rounded-full bg-signal" />
-              Typical launch · 2–3 weeks
-            </div>
           </Reveal>
         </div>
 
@@ -106,7 +90,7 @@ export default function Process() {
             const on = i < reached
             return (
               <li
-                key={s.v}
+                key={s.when}
                 ref={(el) => {
                   itemRefs.current[i] = el
                 }}
@@ -120,10 +104,7 @@ export default function Process() {
                 >
                   <span className={`size-[7px] rounded-full transition-colors ${on ? 'bg-ink' : 'bg-paper/25'}`} />
                 </span>
-                <p className="flex items-baseline gap-4 font-mono text-[12.5px]">
-                  <span className={`transition-colors duration-500 ${on ? 'text-signal' : 'text-paper/45'}`}>{s.v}</span>
-                  <span className="uppercase tracking-[0.12em] text-paper/40">{s.when}</span>
-                </p>
+                <p className={`text-[15px] transition-colors duration-500 ${on ? 'text-signal' : 'text-paper/50'}`}>{s.when}</p>
                 <h3 className="mt-3 text-[clamp(1.6rem,2.6vw,2.3rem)] font-medium leading-[1.05] tracking-[-0.04em]">
                   {s.title}
                 </h3>

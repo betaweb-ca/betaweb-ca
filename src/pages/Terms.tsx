@@ -1,6 +1,4 @@
-import { useEffect } from 'react'
-import { Link } from 'react-router'
-import { Container, Logo, TextLink } from '../components/ui'
+import LegalPage from '../components/LegalPage'
 import { EMAIL, PLAN, WHATSAPP_DISPLAY } from '../lib/site'
 
 // When these terms change, update this date and TERMS_VERSION in src/server/minimum-term.ts.
@@ -8,8 +6,8 @@ const UPDATED = 'December 22, 2026'
 const total = PLAN.monthly * PLAN.minimumMonths
 
 const keyTerms: [string, string][] = [
-  ['Price', `$${PLAN.monthly} CAD a month, plus tax if it applies`],
-  ['Minimum term', `${PLAN.minimumMonths} months ($${total} CAD in total), billed monthly`],
+  ['Price', `$${PLAN.monthly} CAD a month, plus GST/HST`],
+  ['Minimum term', `${PLAN.minimumMonths} months ($${total} CAD in total, plus tax), billed monthly`],
   ['After that', 'Renews monthly until you cancel'],
   ['Cancelling', `Any time, online. Your plan ends once the ${PLAN.minimumMonths} months are complete, or at the end of the current paid month if they already are`],
   ['Exit fee', 'None'],
@@ -28,7 +26,7 @@ const sections: [string, string[]][] = [
     'Please send content, feedback and approvals in reasonable time, and keep your contact and payment details current. Waiting on these can delay your launch, but does not pause billing.',
   ]],
   ['Payment', [
-    `The plan costs $${PLAN.monthly} CAD a month. You authorize us to charge your payment method through Stripe on the day you subscribe and every month after that until the plan ends. Taxes are added where we must charge them.`,
+    `The plan costs $${PLAN.monthly} CAD a month. You authorize us to charge your payment method through Stripe on the day you subscribe and every month after that until the plan ends. GST/HST and any other tax we must charge are added to that price.`,
   ]],
   ['Minimum term', [
     `The plan has a minimum term of ${PLAN.minimumMonths} months from the day you subscribe. You agree to pay for all ${PLAN.minimumMonths} months, a total of $${total} CAD plus any tax, in monthly payments. This lets us spread the cost of designing and building your website, your domain and your hosting instead of charging a setup fee.`,
@@ -91,50 +89,5 @@ const sections: [string, string[]][] = [
 ]
 
 export default function Terms() {
-  useEffect(() => {
-    document.title = 'Website Plan Terms | Betaweb'
-  }, [])
-
-  return (
-    <div className="min-h-svh pb-24">
-      <Container className="flex h-[72px] items-center justify-between gap-4">
-        <Link to="/" aria-label="Betaweb home">
-          <Logo />
-        </Link>
-        <TextLink href="/">Back to site</TextLink>
-      </Container>
-      <main id="main">
-        <Container className="pt-12 sm:pt-16">
-          <div className="max-w-[68ch]">
-            <h1 className="text-[clamp(2rem,3.6vw,3.125rem)] font-medium leading-[1.05] tracking-[-0.035em]">
-              Website Plan Terms
-            </h1>
-            <p className="mt-4 text-[15px] text-ink/60">Last updated {UPDATED}</p>
-
-            <dl className="mt-10 rounded-[20px] bg-bone px-6 py-2">
-              {keyTerms.map(([k, v]) => (
-                <div key={k} className="grid gap-1 border-b border-ink/12 py-4 last:border-0 sm:grid-cols-[9rem_1fr]">
-                  <dt className="text-[15px] font-medium">{k}</dt>
-                  <dd className="text-[15.5px] leading-relaxed text-ink/75">{v}</dd>
-                </div>
-              ))}
-            </dl>
-
-            {sections.map(([title, paragraphs], i) => (
-              <section key={title} className="mt-9">
-                <h2 className="text-[19px] font-medium tracking-[-0.02em]">
-                  {i + 1}. {title}
-                </h2>
-                {paragraphs.map((text) => (
-                  <p key={text} className="mt-3 text-[16px] leading-[1.65] text-ink/70">
-                    {text}
-                  </p>
-                ))}
-              </section>
-            ))}
-          </div>
-        </Container>
-      </main>
-    </div>
-  )
+  return <LegalPage title="Website Plan Terms" updated={UPDATED} summary={keyTerms} sections={sections} />
 }

@@ -14,8 +14,6 @@ type Audience = {
   items: string[]
 }
 
-const serif = 'font-serif font-normal italic tracking-[-0.01em]'
-
 const audiences: Audience[] = [
   {
     id: 'small-business',
@@ -24,7 +22,7 @@ const audiences: Audience[] = [
     hint: 'Your first or next website',
     pain: (
       <>
-        A website that looks the part. <span className={serif}>Without the $10K invoice.</span>
+        A website that looks the part. Without the $10K invoice.
       </>
     ),
     body: 'A custom-designed, fast, mobile-first website for your business, then hosted, secured and kept up to date for one simple monthly price. You run the business; we look after the website.',
@@ -48,7 +46,7 @@ const audiences: Audience[] = [
     hint: 'Sell your products online',
     pain: (
       <>
-        You’ve got the products. <span className={serif}>Let’s get them selling online.</span>
+        You’ve got the products. Let’s get them selling online.
       </>
     ),
     body: 'Complete e-commerce storefronts with collections, product pages, cart and checkout, designed around your brand. Just like the store we built for Alphanix.',
@@ -76,7 +74,7 @@ const audiences: Audience[] = [
     hint: 'Custom builds & software',
     pain: (
       <>
-        Bigger scope? <span className={serif}>We build custom software too.</span>
+        Bigger scope? We build custom software too.
       </>
     ),
     body: 'Web apps, client portals, booking systems and integrations for established businesses, designed and engineered by the same team, with a clear quote before any work starts.',
@@ -119,10 +117,10 @@ export default function Services() {
       <Container>
         <div className="grid gap-8 lg:grid-cols-12 lg:items-end">
           <Reveal className="lg:col-span-8">
-            <Eyebrow index="02">Services</Eyebrow>
-            <h2 className="mt-6 text-[clamp(2rem,3.6vw,3.125rem)] font-medium leading-[0.95] tracking-[-0.05em]">
+            <Eyebrow>Services</Eyebrow>
+            <h2 className="mt-3 text-[clamp(2rem,3.6vw,3.125rem)] font-medium leading-[1.05] tracking-[-0.035em]">
               Small business first.{' '}
-              <span className="font-serif font-normal italic tracking-[-0.02em]">Big projects welcome.</span>
+              Big projects welcome.
             </h2>
           </Reveal>
           <Reveal delay={120} className="lg:col-span-4 lg:col-start-9">
@@ -166,7 +164,6 @@ export default function Services() {
                       />
                       <span className={on ? 'text-signal' : 'text-ink/55'}>{au.tag}</span>
                     </span>
-                    <span className={on ? 'text-paper/40' : 'text-ink/35'}>0{i + 1}</span>
                   </span>
                   <span className="text-[14px] font-medium leading-tight tracking-[-0.02em] sm:mt-10 sm:text-[24px] sm:tracking-[-0.035em]">
                     {au.title}
@@ -206,13 +203,12 @@ export default function Services() {
           <div className="hidden sm:block lg:col-span-4 lg:col-start-9">
             <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-ink/45">What’s involved</p>
             <ul className="mt-4 border-b border-ink/12">
-              {a.items.map((it, i) => (
+              {a.items.map((it) => (
                 <li
                   key={it}
                   className="flex items-baseline justify-between gap-6 border-t border-ink/12 py-[15px] text-[17px] tracking-[-0.015em]"
                 >
                   {it}
-                  <span className="font-mono text-[11px] text-ink/35">/0{i + 1}</span>
                 </li>
               ))}
             </ul>

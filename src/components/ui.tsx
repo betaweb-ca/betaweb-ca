@@ -21,27 +21,8 @@ export function Reveal({
   )
 }
 
-export function Eyebrow({
-  index,
-  children,
-  tone = 'dark',
-  className = '',
-}: {
-  index: string
-  children: ReactNode
-  tone?: 'dark' | 'light'
-  className?: string
-}) {
-  const light = tone === 'light'
-  return (
-    <p
-      className={`flex items-center gap-3 font-mono text-[11.5px] uppercase tracking-[0.16em] ${light ? 'text-paper/55' : 'text-ink/55'} ${className}`}
-    >
-      <span className={`${light ? 'text-signal' : 'text-ink'}`}>{index}</span>
-      <span aria-hidden className={`h-px w-8 ${light ? 'bg-paper/25' : 'bg-ink/25'}`} />
-      <span>{children}</span>
-    </p>
-  )
+export function Eyebrow({ children, tone = 'dark' }: { children: ReactNode; tone?: 'dark' | 'light' }) {
+  return <p className={`text-[15px] font-medium ${tone === 'light' ? 'text-paper/60' : 'text-ink/60'}`}>{children}</p>
 }
 
 export function StatusDot({ className = '' }: { className?: string }) {

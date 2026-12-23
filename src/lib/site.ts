@@ -6,14 +6,15 @@ export const PLAN = {
   currency: 'CAD',
 } as const
 
-// Stripe's no-code customer portal: the customer signs in with a code sent to their email.
+// Stripe's no-code customer portal: the customer signs in with a link sent to their email.
 // Set VITE_STRIPE_PORTAL_URL to override it, for example with the sandbox link while testing.
 const portalOverride: string | undefined = import.meta.env.VITE_STRIPE_PORTAL_URL
 export const BILLING_PORTAL_URL = portalOverride?.startsWith('https://billing.stripe.com/p/login/')
   ? portalOverride
   : 'https://billing.stripe.com/p/login/3cIeV6g8y5dr7hY3pZfMA00'
 
-export const EMAIL = 'hello@betaweb.ca'
+// betaweb.ca has no mail setup (no MX records), so use the Gmail address until it does.
+export const EMAIL = 'betaweb.ca@gmail.com'
 export const WHATSAPP_NUMBER = '16477030295'
 export const WHATSAPP_DISPLAY = '+1 (647) 703-0295'
 
