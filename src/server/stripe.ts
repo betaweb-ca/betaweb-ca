@@ -10,7 +10,6 @@ export type StripeServerConfig = {
   webhookSecret: string | null
   automaticTax: boolean
   taxBehavior: TaxBehavior
-  websitePlanPriceId: string | null
 }
 
 export function getStripeConfig(env: NodeJS.ProcessEnv = process.env): StripeServerConfig {
@@ -22,7 +21,6 @@ export function getStripeConfig(env: NodeJS.ProcessEnv = process.env): StripeSer
     webhookSecret: env.STRIPE_WEBHOOK_SECRET?.trim() || null,
     automaticTax: env.STRIPE_AUTOMATIC_TAX?.trim().toLowerCase() === 'true',
     taxBehavior,
-    websitePlanPriceId: env.STRIPE_WEBSITE_PLAN_PRICE_ID?.trim() || null,
   }
 }
 

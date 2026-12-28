@@ -1,14 +1,17 @@
 import { useEffect, useState, type ReactNode } from 'react'
 import { startCheckout } from '../lib/checkout'
+import type { PlanId } from '../lib/plans'
 import { DRAFTS, whatsappLink } from '../lib/site'
 import { ArrowUpRight } from './ui'
 
-/** Pill button that goes straight to Stripe checkout. Falls back to WhatsApp if checkout is unavailable. */
+/** Pill button that goes straight to Stripe checkout for one plan. Falls back to WhatsApp if checkout is unavailable. */
 export default function SignUpButton({
+  plan,
   children,
   variant = 'ink',
   className = '',
 }: {
+  plan: PlanId
   children: ReactNode
   variant?: 'ink' | 'signal'
   className?: string
@@ -52,7 +55,7 @@ export default function SignUpButton({
       onClick={async () => {
         setStatus('loading')
         try {
-          await startCheckout()
+          await startCheckout(plan)
         } catch {
           setStatus('error')
         }

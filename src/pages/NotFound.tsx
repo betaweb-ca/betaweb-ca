@@ -1,12 +1,7 @@
-import { useEffect } from 'react'
 import { ButtonLink, Container, Logo } from '../components/ui'
 import { Link } from 'react-router'
 
 export default function NotFound() {
-  useEffect(() => {
-    document.title = 'Page not found | Betaweb'
-  }, [])
-
   return (
     <main id="main" className="flex min-h-svh flex-col">
       <Container className="flex h-[72px] items-center">

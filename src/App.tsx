@@ -1,5 +1,7 @@
-import { RouterProvider } from 'react-router'
-import { router } from './routes'
+import { RouterProvider, createBrowserRouter } from 'react-router'
+import { routes } from './routes'
+
+const router = createBrowserRouter(routes, { basename: import.meta.env.BASE_URL.replace(/\/+$/, '') || '/' })
 
 export default function App() {
   return <RouterProvider router={router} />

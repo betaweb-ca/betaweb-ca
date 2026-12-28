@@ -1,20 +1,18 @@
 import type Stripe from 'stripe'
-import { MINIMUM_MONTHS, PLAN_ID, TERMS_VERSION } from '../src/server/minimum-term.js'
+import { PLANS, TERMS_VERSION, isPlanId, type Plan } from '../src/lib/plans.js'
 import { TAX_CODE_WEBSITE, getSiteOrigin, getStripeClient, getStripeConfig, type StripeServerConfig } from '../src/server/stripe.js'
 
 /**
- * POST /api/checkout — starts the Website Plan: $59 CAD a month from the day of sign-up,
- * with a 6-month minimum set out in /terms. Card details are entered on Stripe's hosted page.
+ * POST /api/checkout with {"plan": "basic" | "premium"} starts a monthly subscription from the
+ * day of sign-up. There is no minimum term. Card details are entered on Stripe's hosted page.
  *
  * Custom work is not paid through this site: send a Stripe Invoice or Payment Link.
- * Keep the amount in sync with src/lib/site.ts.
+ * Prices come from src/lib/plans.ts.
  */
-const MONTHLY_CENTS = 5900
-const MINIMUM_TOTAL = (MONTHLY_CENTS * MINIMUM_MONTHS) / 100
 const TERMS_LINK = '[Website Plan Terms](https://betaweb.ca/terms)'
 
-function planParams(config: StripeServerConfig, origin: string, checkbox: boolean): Stripe.Checkout.SessionCreateParams {
-  const metadata = { plan: PLAN_ID, minimum_months: String(MINIMUM_MONTHS), terms_version: TERMS_VERSION }
+function planParams(plan: Plan, config: StripeServerConfig, origin: string, checkbox: boolean): Stripe.Checkout.SessionCreateParams {
+  const metadata = { plan: plan.id, terms_version: TERMS_VERSION }
   return {
     mode: 'subscription',
     ui_mode: 'hosted_page',
@@ -30,41 +28,39 @@ function planParams(config: StripeServerConfig, origin: string, checkbox: boolea
       icon: { type: 'url', url: 'https://betaweb.ca/icon.png' },
     },
     line_items: [
-      config.websitePlanPriceId
-        ? { price: config.websitePlanPriceId, quantity: 1 }
-        : {
-            quantity: 1,
-            price_data: {
-              currency: 'cad',
-              unit_amount: MONTHLY_CENTS,
-              recurring: { interval: 'month' },
-              tax_behavior: config.taxBehavior,
-              product_data: {
-                name: 'Betaweb Website Plan',
-                description: 'Custom design, hosting, domain, security and ongoing changes. 6-month minimum.',
-                tax_code: TAX_CODE_WEBSITE,
-              },
-            },
+      {
+        quantity: 1,
+        price_data: {
+          currency: 'cad',
+          unit_amount: plan.monthly * 100,
+          recurring: { interval: 'month' },
+          tax_behavior: config.taxBehavior,
+          product_data: {
+            name: `Betaweb ${plan.name} Website Plan`,
+            description: `Website of up to ${plan.pages} pages with hosting, domain${plan.id === 'premium' ? ', custom mailbox' : ''} and minor changes. Month to month.`,
+            tax_code: TAX_CODE_WEBSITE,
           },
+        },
+      },
     ],
     ...(checkbox ? { consent_collection: { terms_of_service: 'required' as const } } : {}),
     custom_text: {
       submit: {
-        message: `**${MINIMUM_MONTHS}-month minimum term** ($${MINIMUM_TOTAL} CAD in total, plus tax), billed monthly. After that it renews monthly until you cancel.${
+        message: `**Month to month.** Billed $${plan.monthly} CAD plus tax each month until you cancel. No minimum term.${
           checkbox ? '' : ` By subscribing you agree to the ${TERMS_LINK} and confirm you are buying for a business.`
         }`,
       },
       ...(checkbox
         ? {
             terms_of_service_acceptance: {
-              message: `I agree to the ${TERMS_LINK}, including the ${MINIMUM_MONTHS}-month minimum term, and I am buying for a business.`,
+              message: `I agree to the ${TERMS_LINK} and I am buying for a business.`,
             },
           }
         : {}),
     },
     automatic_tax: { enabled: config.automaticTax },
     billing_address_collection: 'auto',
-    subscription_data: { description: 'Betaweb Website Plan ($59/month CAD)', metadata },
+    subscription_data: { description: `Betaweb ${plan.name} Website Plan ($${plan.monthly}/month CAD)`, metadata },
     metadata,
     custom_fields: [{ key: 'business_name', label: { type: 'custom', custom: 'Business name' }, type: 'text' }],
     phone_number_collection: { enabled: true },
@@ -82,13 +78,18 @@ export async function handleCheckout(
   const stripe = options?.stripe ?? getStripeClient()
   if (!stripe) return Response.json({ error: 'not_configured' }, { status: 503 })
 
+  const body = (await request.json().catch(() => null)) as { plan?: unknown } | null
+  const planId = body?.plan ?? 'basic'
+  if (!isPlanId(planId)) return Response.json({ error: 'unknown_plan' }, { status: 400 })
+  const plan = PLANS[planId]
+
   try {
     const origin = getSiteOrigin(request)
-    const session = await stripe.checkout.sessions.create(planParams(config, origin, true)).catch((error: unknown) => {
+    const session = await stripe.checkout.sessions.create(planParams(plan, config, origin, true)).catch((error: unknown) => {
       // Stripe only allows the checkbox once a terms URL is saved under Public details.
       if (!(error instanceof Error) || !error.message.includes('Terms of service URL')) throw error
       console.warn('[checkout] No terms URL in Stripe Public details: showing the terms without a checkbox')
-      return stripe.checkout.sessions.create(planParams(config, origin, false))
+      return stripe.checkout.sessions.create(planParams(plan, config, origin, false))
     })
     if (!session.url) throw new Error('Stripe returned a session without a URL')
     return Response.json({ url: session.url })

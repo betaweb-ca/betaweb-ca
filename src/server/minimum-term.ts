@@ -1,9 +1,10 @@
 import type Stripe from 'stripe'
 
-export const MINIMUM_MONTHS = 6
-export const PLAN_ID = 'website-59'
-/** Recorded on every subscription. Change it together with the date in src/pages/Terms.tsx. */
-export const TERMS_VERSION = '2026-12-22'
+/**
+ * Subscriptions made before 2026-12-28 agreed to a 6-month minimum, recorded in their Stripe metadata.
+ * New plans are month to month and never match this ID.
+ */
+const LEGACY_PLAN_ID = 'website-59'
 
 /** Adds calendar months in UTC, clamped to the last day of the month, matching Stripe's billing dates. */
 export function addMonths(unixSeconds: number, months: number): number {
@@ -21,7 +22,7 @@ export function addMonths(unixSeconds: number, months: number): number {
  * To let a client go early, cancel immediately in Stripe or set the metadata minimum_waived=true.
  */
 export function correctedCancelAt(sub: Stripe.Subscription): number | null {
-  if (sub.metadata?.plan !== PLAN_ID || sub.metadata.minimum_waived === 'true') return null
+  if (sub.metadata?.plan !== LEGACY_PLAN_ID || sub.metadata.minimum_waived === 'true') return null
   if (sub.status === 'canceled' || !sub.cancel_at) return null
   const months = Number(sub.metadata.minimum_months)
   if (!Number.isInteger(months) || months < 1) return null

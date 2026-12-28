@@ -1,41 +1,7 @@
 import { useState } from 'react'
-import { DRAFTS, EMAIL, PLAN, whatsappLink } from '../lib/site'
+import { faqs } from '../content/faqs'
+import { DRAFTS, EMAIL, whatsappLink } from '../lib/site'
 import { Container, Eyebrow, Plus, Reveal } from './ui'
-
-const faqs = [
-  {
-    q: `What does $${PLAN.monthly} a month include?`,
-    a: 'Everything your website needs: a custom design, the build, hosting, SSL security, your domain name, ongoing edits and updates, an SEO-ready setup and real human support. There is no setup fee.',
-  },
-  {
-    q: `Why is there a ${PLAN.minimumMonths}-month minimum?`,
-    a: `Your domain and hosting are paid for a year at a time, and a designer, developer and support team start working on your site from day one. A ${PLAN.minimumMonths}-month minimum lets us spread those costs out, so there is nothing big to pay upfront. If you cancel during that time, your plan runs until the ${PLAN.minimumMonths} months are complete. There is no exit fee.`,
-  },
-  {
-    q: 'What happens after the first 6 months?',
-    a: `Your plan continues at $${PLAN.monthly} a month, billed automatically, and you can cancel anytime.`,
-  },
-  {
-    q: 'How long until my website is live?',
-    a: 'Most websites launch within 2–3 weeks of our discovery call. If your project needs more time, we’ll tell you on the call.',
-  },
-  {
-    q: 'Can I request changes later?',
-    a: 'Yes. Small edits and updates are part of your plan; just message us on WhatsApp. Bigger additions, like an online store, are quoted separately so you always know the price first.',
-  },
-  {
-    q: 'What if I don’t have content or photos yet?',
-    a: 'No problem. We’ll help you shape your content and find stock imagery that fits your brand.',
-  },
-  {
-    q: 'Do you take on bigger projects?',
-    a: 'Yes. We build online stores, web apps and custom software for larger businesses, like the Shopify store we built for Alphanix. Those are quoted per project after a free intro call.',
-  },
-  {
-    q: 'How do I pay?',
-    a: `Securely through Stripe. The plan is $${PLAN.monthly} a month, starting the day you sign up. For custom work we send you an invoice or payment link. Prices are in Canadian dollars, plus GST/HST.`,
-  },
-]
 
 export default function FAQ() {
   const [open, setOpen] = useState<number | null>(0)
@@ -81,7 +47,7 @@ export default function FAQ() {
                       aria-expanded={isOpen}
                       aria-controls={`faq-a-${i}`}
                       onClick={() => setOpen(isOpen ? null : i)}
-                      className="group flex w-full items-center justify-between gap-6 py-6 text-left text-[clamp(1.15rem,1.7vw,1.45rem)] font-medium tracking-[-0.03em] sm:py-7"
+                      className="group flex w-full items-center justify-between gap-6 py-5 text-left text-[clamp(1.1rem,1.5vw,1.3rem)] font-medium tracking-[-0.025em] sm:py-6"
                     >
                       {f.q}
                       <span

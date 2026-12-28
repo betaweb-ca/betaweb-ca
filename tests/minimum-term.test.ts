@@ -27,6 +27,7 @@ it('moves early cancellations to month six and leaves everything else alone', ()
   assert.equal(correctedCancelAt(plan({ cancel_at: month(9) })), null)
   assert.equal(correctedCancelAt(plan({ cancel_at: month(1), status: 'canceled' })), null)
   assert.equal(correctedCancelAt(plan({ cancel_at: month(1), metadata: {} })), null)
+  assert.equal(correctedCancelAt(plan({ cancel_at: month(1), metadata: { plan: 'basic' } })), null)
   assert.equal(
     correctedCancelAt(plan({ cancel_at: month(1), metadata: { plan: 'website-59', minimum_months: '6', minimum_waived: 'true' } })),
     null,
@@ -69,7 +70,7 @@ it('asks for the terms checkbox, and only drops it when Stripe has no terms URL'
         },
       },
     } as unknown as Stripe
-    const config = { secretKey: 'x', webhookSecret: null, automaticTax: false, taxBehavior: 'exclusive' as const, websitePlanPriceId: null }
+    const config = { secretKey: 'x', webhookSecret: null, automaticTax: false, taxBehavior: 'exclusive' as const }
     const res = await handleCheckout(new Request('https://betaweb.ca/api/checkout', { method: 'POST' }), { stripe, config })
     return { status: res.status, calls }
   }

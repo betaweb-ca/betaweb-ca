@@ -1,19 +1,10 @@
-import { useEffect } from 'react'
 import { Link } from 'react-router'
 import { ArrowUpRight, ButtonLink, Container, Logo, StatusDot, TextLink } from '../components/ui'
-import { BILLING_PORTAL_URL, DRAFTS, EMAIL, PLAN, whatsappLink } from '../lib/site'
+import { BILLING_PORTAL_URL, DRAFTS, EMAIL, whatsappLink } from '../lib/site'
+import { FROM_PRICE } from '../lib/plans'
 
 /** Existing Clients page (/clients, alias /pay). Stripe hosts everything that involves money. */
 export default function Clients() {
-  useEffect(() => {
-    document.title = 'Existing Clients | Betaweb'
-    const meta = document.createElement('meta')
-    meta.name = 'robots'
-    meta.content = 'noindex'
-    document.head.appendChild(meta)
-    return () => meta.remove()
-  }, [])
-
   return (
     <div className="flex min-h-svh flex-col">
       <Container className="flex h-[72px] items-center justify-between gap-4">
@@ -43,8 +34,8 @@ export default function Clients() {
                   Continue to Stripe
                 </ButtonLink>
                 <p className="mt-4 text-[13.5px] text-paper/50">
-                  Opens billing.stripe.com in a new tab. If you cancel in your first {PLAN.minimumMonths} months, your plan
-                  and payments continue until those months are complete.{' '}
+                  Opens billing.stripe.com in a new tab. If you cancel, your
+                  plan ends at the end of the month you have paid for.{' '}
                   <Link to="/terms" className="underline underline-offset-4 hover:text-paper">
                     See the terms
                   </Link>
@@ -79,7 +70,7 @@ export default function Clients() {
           </p>
 
           <a href="/#pricing" className="mt-10 inline-flex items-center gap-2 text-[15px] font-medium">
-            Not on the plan yet? Start at ${PLAN.monthly}/month <ArrowUpRight className="size-3.5" />
+            Not on a plan yet? Start from ${FROM_PRICE}/month <ArrowUpRight className="size-3.5" />
           </a>
         </Container>
       </main>

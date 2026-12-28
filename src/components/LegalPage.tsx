@@ -1,4 +1,3 @@
-import { useEffect } from 'react'
 import { Link } from 'react-router'
 import { Container, Logo, TextLink } from './ui'
 
@@ -14,10 +13,6 @@ export default function LegalPage({
   summary?: [string, string][]
   sections: [string, string[]][]
 }) {
-  useEffect(() => {
-    document.title = `${title} | Betaweb`
-  }, [title])
-
   return (
     <div className="min-h-svh pb-24">
       <Container className="flex h-[72px] items-center justify-between gap-4">

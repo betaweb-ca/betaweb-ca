@@ -57,6 +57,7 @@ type ButtonProps = {
   variant?: 'ink' | 'signal'
   className?: string
   external?: boolean
+  onClick?: () => void
 }
 
 const externalProps = { target: '_blank', rel: 'noopener noreferrer' } as const
@@ -68,34 +69,37 @@ export function SmartLink({
   className = '',
   children,
   onClick,
+  'aria-label': ariaLabel,
 }: {
   href: string
   external?: boolean
   className?: string
   children: ReactNode
   onClick?: () => void
+  'aria-label'?: string
 }) {
   if (!external && href.startsWith('/') && !href.startsWith('//')) {
     return (
-      <Link to={href} className={className} onClick={onClick}>
+      <Link to={href} className={className} onClick={onClick} aria-label={ariaLabel}>
         {children}
       </Link>
     )
   }
   return (
-    <a href={href} className={className} onClick={onClick} {...(external ? externalProps : {})}>
+    <a href={href} className={className} onClick={onClick} aria-label={ariaLabel} {...(external ? externalProps : {})}>
       {children}
     </a>
   )
 }
 
 /** Pill button with a circular arrow "knob". Ink for paper surfaces, signal for ink surfaces. */
-export function ButtonLink({ href, children, variant = 'ink', className = '', external = false }: ButtonProps) {
+export function ButtonLink({ href, children, variant = 'ink', className = '', external = false, onClick }: ButtonProps) {
   const ink = variant === 'ink'
   return (
     <SmartLink
       href={href}
       external={external}
+      onClick={onClick}
       className={`group inline-flex items-center gap-3 rounded-full py-1.5 pl-5 pr-1.5 text-[15px] font-medium tracking-[-0.01em] transition-colors duration-300 ${
         ink ? 'bg-ink text-paper hover:bg-ink-3' : 'bg-signal text-ink hover:bg-[#e2ff73]'
       } ${className}`}

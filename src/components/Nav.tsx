@@ -1,14 +1,15 @@
 import { useEffect, useState } from 'react'
-import { DRAFTS, PLAN, whatsappLink } from '../lib/site'
-import { Container, Logo, SmartLink, StatusDot, WhatsApp } from './ui'
-import SignUpButton from './SignUpButton'
+import { FROM_PRICE } from '../lib/plans'
+import { DRAFTS, whatsappLink } from '../lib/site'
+import { ButtonLink, Container, Logo, SmartLink, StatusDot, WhatsApp } from './ui'
 
 const links = [
-  { href: '#work', label: 'Work' },
-  { href: '#services', label: 'Services' },
-  { href: '#process', label: 'Process' },
-  { href: '#pricing', label: 'Pricing' },
-  { href: '#faq', label: 'FAQ' },
+  { href: '/#work', label: 'Work' },
+  { href: '/#services', label: 'Services' },
+  { href: '/#process', label: 'Process' },
+  { href: '/#pricing', label: 'Pricing' },
+  { href: '/#faq', label: 'FAQ' },
+  { href: '/blog', label: 'Blog' },
   { href: '/clients', label: 'Existing Clients' },
 ]
 
@@ -43,9 +44,9 @@ export default function Nav() {
         }`}
       >
         <Container className="flex h-[72px] items-center justify-between gap-3 sm:gap-6">
-          <a href="#top" aria-label="Betaweb, back to top" onClick={() => setOpen(false)}>
+          <SmartLink href="/" aria-label="Betaweb home" onClick={() => setOpen(false)}>
             <Logo />
-          </a>
+          </SmartLink>
 
           <nav aria-label="Primary" className="hidden lg:block">
             <ul className="flex items-center gap-0.5">
@@ -63,9 +64,9 @@ export default function Nav() {
           </nav>
 
           <div className="flex items-center gap-2 sm:gap-5">
-            <SignUpButton className="max-sm:h-10 max-sm:px-4 max-sm:text-[14px] max-sm:[&>span:last-child]:hidden">
-              <span>Sign up<span className="hidden sm:inline"> · ${PLAN.monthly}/mo</span></span>
-            </SignUpButton>
+            <ButtonLink href="/#pricing" onClick={() => setOpen(false)} className="max-sm:h-10 max-sm:px-4 max-sm:text-[14px] max-sm:[&>span:last-child]:hidden">
+              <span>Plans<span className="hidden sm:inline"> from ${FROM_PRICE}/mo</span></span>
+            </ButtonLink>
             <button
               type="button"
               onClick={() => setOpen((o) => !o)}
@@ -99,7 +100,7 @@ export default function Nav() {
                 <SmartLink
                   href={l.href}
                   onClick={() => setOpen(false)}
-                  className="flex items-baseline justify-between py-5 text-[34px] font-medium tracking-[-0.04em]"
+                  className="flex items-baseline justify-between py-4 text-[28px] font-medium tracking-[-0.04em]"
                 >
                   {l.label}
                 </SmartLink>
@@ -107,9 +108,9 @@ export default function Nav() {
             ))}
           </ul>
           <div className="mt-auto pt-10">
-            <SignUpButton className="w-full justify-between !py-3 !pl-6 !pr-3 !text-[18px]">
-              Sign up · ${PLAN.monthly}/mo
-            </SignUpButton>
+            <ButtonLink href="/#pricing" onClick={() => setOpen(false)} className="w-full justify-between !py-3 !pl-6 !pr-3 !text-[18px]">
+              Plans from ${FROM_PRICE}/mo
+            </ButtonLink>
             <a
               href={whatsappLink(DRAFTS.general)}
               target="_blank"

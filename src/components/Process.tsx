@@ -1,5 +1,4 @@
 import { useEffect, useRef, useState } from 'react'
-import { PLAN } from '../lib/site'
 import { Container, Eyebrow, Reveal } from './ui'
 
 const steps: { when: string; title: string; body: string }[] = [
@@ -31,7 +30,7 @@ const steps: { when: string; title: string; body: string }[] = [
   {
     when: 'Every month after',
     title: 'Ongoing care',
-    body: `Hosting, security, domain renewal and the changes you ask for, all part of your $${PLAN.monthly} plan. Just message us.`,
+    body: 'Hosting, security, domain renewal and minor changes, all part of your monthly plan. Just message us.',
   },
 ]
 

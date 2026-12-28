@@ -1,28 +1,31 @@
-import { createBrowserRouter } from 'react-router'
+import type { RouteObject } from 'react-router'
+import { Canada, Toronto } from './pages/Areas'
+import Blog from './pages/Blog'
 import Clients from './pages/Clients'
 import Home from './pages/Home'
 import NotFound from './pages/NotFound'
+import Post from './pages/Post'
 import Privacy from './pages/Privacy'
 import Root from './pages/Root'
 import Terms from './pages/Terms'
 
-const basename = import.meta.env.BASE_URL.replace(/\/+$/, '') || '/'
-
-export const router = createBrowserRouter(
-  [
-    {
-      path: '/',
-      Component: Root,
-      children: [
-        { index: true, Component: Home },
-        // Client billing page. /pay is a shorter alias.
-        { path: 'clients', Component: Clients },
-        { path: 'pay', Component: Clients },
-        { path: 'terms', Component: Terms },
-        { path: 'privacy', Component: Privacy },
-        { path: '*', Component: NotFound },
-      ],
-    },
-  ],
-  { basename },
-)
+// A new page also needs an entry in lib/seo.ts, which the build uses to render it.
+export const routes: RouteObject[] = [
+  {
+    path: '/',
+    Component: Root,
+    children: [
+      { index: true, Component: Home },
+      { path: 'web-design-canada', Component: Canada },
+      { path: 'web-design-toronto', Component: Toronto },
+      { path: 'blog', Component: Blog },
+      { path: 'blog/:slug', Component: Post },
+      // Client billing page. /pay is a shorter alias.
+      { path: 'clients', Component: Clients },
+      { path: 'pay', Component: Clients },
+      { path: 'terms', Component: Terms },
+      { path: 'privacy', Component: Privacy },
+      { path: '*', Component: NotFound },
+    ],
+  },
+]

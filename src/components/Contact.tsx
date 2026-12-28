@@ -1,20 +1,9 @@
 import { useState, type FormEvent } from 'react'
-import { DRAFTS, EMAIL, PLAN, WHATSAPP_DISPLAY, whatsappLink } from '../lib/site'
-import { Container, Eyebrow, Logo, Reveal, SmartLink, StatusDot, WhatsApp } from './ui'
+import { DRAFTS, EMAIL, WHATSAPP_DISPLAY, whatsappLink } from '../lib/site'
+import Footer from './Footer'
+import { Container, Eyebrow, Reveal, StatusDot, WhatsApp } from './ui'
 
 const needs = ['A new website', 'A redesign', 'An online store', 'A bigger project', 'Just a question']
-
-const footerLinks = [
-  { href: '#work', label: 'Work' },
-  { href: '#services', label: 'Services' },
-  { href: '#process', label: 'Process' },
-  { href: '#pricing', label: 'Pricing' },
-  { href: '#faq', label: 'FAQ' },
-  { href: '#contact', label: 'Contact' },
-  { href: '/clients', label: 'Existing Clients' },
-  { href: '/terms', label: 'Terms' },
-  { href: '/privacy', label: 'Privacy' },
-]
 
 const field =
   'w-full border-b border-paper/20 bg-transparent py-3 text-[17px] tracking-[-0.01em] text-paper outline-none transition-colors placeholder:text-paper/30 focus:border-signal'
@@ -181,54 +170,7 @@ export default function Contact() {
           </Reveal>
         </div>
 
-        <footer className="mt-24 border-t border-paper/12 pt-10 sm:mt-32">
-          <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-12">
-            <div className="lg:col-span-5">
-              <Logo tone="light" />
-              <p className="mt-5 max-w-[36ch] text-[15px] leading-relaxed text-paper/50">
-                Premium websites for small businesses at ${PLAN.monthly} a month, and custom software for bigger ones.
-                Built in Canada.
-              </p>
-            </div>
-            <nav aria-label="Footer" className="hidden sm:block lg:col-span-3 lg:col-start-7">
-              <p className={label}>Studio</p>
-              <ul className="mt-4 grid grid-cols-2 gap-x-6 gap-y-2.5">
-                {footerLinks.map((l) => (
-                  <li key={l.href}>
-                    <SmartLink href={l.href} className="text-[15px] text-paper/70 transition-colors hover:text-paper">
-                      {l.label}
-                    </SmartLink>
-                  </li>
-                ))}
-              </ul>
-            </nav>
-            <div className="lg:col-span-3 lg:col-start-10">
-              <p className={label}>Contact</p>
-              <ul className="mt-4 space-y-2.5 text-[15px] text-paper/70">
-                <li>
-                  <a href={whatsappLink(DRAFTS.general)} target="_blank" rel="noopener noreferrer" className="transition-colors hover:text-paper">
-                    WhatsApp {WHATSAPP_DISPLAY}
-                  </a>
-                </li>
-                <li>
-                  <a href={`mailto:${EMAIL}`} className="transition-colors hover:text-paper">
-                    {EMAIL}
-                  </a>
-                </li>
-              </ul>
-            </div>
-          </div>
-
-          <div className="mt-14 flex flex-wrap items-center justify-between gap-4 border-t border-paper/12 pt-6 font-mono text-[11px] uppercase tracking-[0.12em] text-paper/40">
-            <span>© {new Date().getFullYear()} Betaweb · Built in Canada</span>
-            <span className="hidden items-center gap-2.5 sm:inline-flex">
-              <StatusDot /> Taking new clients
-            </span>
-            <a href="#top" className="transition-colors hover:text-paper">
-              Back to top ↑
-            </a>
-          </div>
-        </footer>
+        <Footer />
       </Container>
     </section>
   )

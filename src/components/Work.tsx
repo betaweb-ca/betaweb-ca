@@ -2,9 +2,8 @@ import alphanixDesktop from '../assets/work/alphanix-desktop.webp'
 import alphanixMobile from '../assets/work/alphanix-mobile.webp'
 import ravgunDesktop from '../assets/work/ravgun-desktop.webp'
 import ravgunMobile from '../assets/work/ravgun-mobile.webp'
-import { PLAN } from '../lib/site'
-import { ArrowUpRight, Container, Eyebrow, Lock, Reveal, TextLink } from './ui'
-import SignUpButton from './SignUpButton'
+import { FROM_PRICE } from '../lib/plans'
+import { ArrowUpRight, ButtonLink, Container, Eyebrow, Lock, Reveal, TextLink } from './ui'
 
 type Project = {
   name: string
@@ -153,12 +152,12 @@ export default function Work() {
               Your business could be next.
             </p>
             <p className="mt-2 text-[15.5px] text-paper/55">
-              Custom design, hosting and edits. ${PLAN.monthly} a month, everything included.
+              Design, hosting, domain and minor changes, from ${FROM_PRICE} a month.
             </p>
           </div>
-          <SignUpButton variant="signal" className="shrink-0">
-            Sign up · ${PLAN.monthly}/month
-          </SignUpButton>
+          <ButtonLink href="/#pricing" variant="signal" className="shrink-0">
+            See the plans
+          </ButtonLink>
         </Reveal>
       </Container>
     </section>

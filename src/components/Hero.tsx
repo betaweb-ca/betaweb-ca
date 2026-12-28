@@ -1,15 +1,14 @@
 import { Link } from 'react-router'
 import alphanixMobile from '../assets/work/alphanix-mobile.webp'
 import ravgunDesktop from '../assets/work/ravgun-desktop.webp'
-import { PLAN } from '../lib/site'
-import { Container, Reveal, StatusDot, TextLink } from './ui'
-import SignUpButton from './SignUpButton'
+import { FROM_PRICE } from '../lib/plans'
+import { ButtonLink, Container, Reveal, StatusDot, TextLink } from './ui'
 
 const facts = [
-  { k: `$${PLAN.monthly}/mo`, v: 'Design, hosting, domain and edits included' },
+  { k: `$${FROM_PRICE}/mo`, v: 'Starting price, with hosting, domain and minor changes' },
   { k: '$0', v: 'Setup fee' },
   { k: '2–3 wks', v: 'Typical time from first call to live' },
-  { k: '1 day', v: 'Reply time on every message' },
+  { k: 'Monthly', v: 'No minimum term. Cancel anytime' },
 ]
 
 export default function Hero() {
@@ -26,23 +25,23 @@ export default function Hero() {
 
         <div className="grid gap-12 pt-10 lg:grid-cols-12 lg:items-center lg:gap-10 lg:pt-16">
           <Reveal delay={80} className="lg:col-span-6">
-            <h1 className="max-w-[16ch] text-[clamp(2.1rem,10.6vw,2.5rem)] sm:text-[clamp(2.5rem,4.4vw,3.75rem)] font-medium leading-[1.05] tracking-[-0.035em]">
-              Premium websites for <span className="whitespace-nowrap">${PLAN.monthly} a month.</span>
+            <h1 className="max-w-[18ch] text-[clamp(2.1rem,10.6vw,2.5rem)] sm:text-[clamp(2.5rem,4.4vw,3.75rem)] font-medium leading-[1.05] tracking-[-0.035em]">
+              Small business websites from <span className="whitespace-nowrap">${FROM_PRICE} a month.</span>
             </h1>
             <p className="mt-5 max-w-[46ch] text-[17px] sm:mt-6 leading-[1.6] text-ink/70">
-              We design, build, host and look after custom websites for small businesses. Your domain, security and
-              ongoing changes are included.
+              We design, build, host and look after custom websites for small businesses across Canada. Your domain,
+              hosting and minor changes are included.
             </p>
             <div className="mt-8 flex flex-wrap items-center gap-x-7 gap-y-4">
-              <SignUpButton className="max-sm:w-full max-sm:justify-between max-sm:py-2 max-sm:pl-6 max-sm:pr-2 max-sm:text-[17px]">
-                Sign up · ${PLAN.monthly}/month
-              </SignUpButton>
+              <ButtonLink href="/#pricing" className="max-sm:w-full max-sm:justify-between max-sm:py-2 max-sm:pl-6 max-sm:pr-2 max-sm:text-[17px]">
+                See plans and pricing
+              </ButtonLink>
               <TextLink href="#work" className="max-sm:hidden">
                 See our work
               </TextLink>
             </div>
             <p className="mt-4 text-[14.5px] text-ink/65 max-sm:text-center">
-              Plus tax. {PLAN.minimumMonths}-month minimum.{' '}
+              Plus tax. Month to month, no setup fee.{' '}
               <Link to="/terms" className="underline decoration-ink/25 underline-offset-4 hover:decoration-ink">
                 See the terms
               </Link>

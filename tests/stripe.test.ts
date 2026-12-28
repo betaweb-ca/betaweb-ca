@@ -19,7 +19,6 @@ function makeConfig(overrides: Partial<StripeServerConfig> = {}): StripeServerCo
     webhookSecret: TEST_WEBHOOK_SECRET,
     automaticTax: false,
     taxBehavior: 'exclusive',
-    websitePlanPriceId: null,
     ...overrides,
   }
 }
@@ -84,56 +83,56 @@ describe('src/server/stripe helpers', () => {
       STRIPE_WEBHOOK_SECRET: ' whsec_xyz ',
       STRIPE_AUTOMATIC_TAX: 'TRUE',
       STRIPE_TAX_BEHAVIOR: 'inclusive',
-      STRIPE_WEBSITE_PLAN_PRICE_ID: 'price_123',
     })
     assert.equal(cfg.secretKey, 'sk_test_abc')
     assert.equal(cfg.webhookSecret, 'whsec_xyz')
     assert.equal(cfg.automaticTax, true)
     assert.equal(cfg.taxBehavior, 'inclusive')
-    assert.equal(cfg.websitePlanPriceId, 'price_123')
   })
 })
 
 describe('POST /api/checkout', () => {
-  const request = () => new Request(`${ORIGIN}/api/checkout`, { method: 'POST', headers: { Origin: ORIGIN } })
+  const request = (body?: unknown) =>
+    new Request(`${ORIGIN}/api/checkout`, {
+      method: 'POST',
+      headers: { Origin: ORIGIN },
+      body: body === undefined ? undefined : JSON.stringify(body),
+    })
 
   it('returns 503 when Stripe is not configured', async () => {
     const res = await handleCheckout(request(), { config: makeConfig({ secretKey: null }), stripe: undefined })
     assert.equal(res.status, 503)
   })
 
-  it('starts a plain $59 CAD monthly subscription with no trial and the terms shown', async () => {
-    let params: Stripe.Checkout.SessionCreateParams | undefined
-    const stripe = makeMockStripe({
-      createSession: async (p) => {
-        params = p as Stripe.Checkout.SessionCreateParams
-        return { url: 'https://checkout.stripe.com/c/pay/cs_test_x' }
-      },
+  for (const [plan, cents] of [['basic', 4900], ['premium', 9900]] as const) {
+    it(`starts the ${plan} plan month to month with no trial or minimum term`, async () => {
+      let params: Stripe.Checkout.SessionCreateParams | undefined
+      const stripe = makeMockStripe({
+        createSession: async (p) => {
+          params = p as Stripe.Checkout.SessionCreateParams
+          return { url: 'https://checkout.stripe.com/c/pay/cs_test_x' }
+        },
+      })
+      const res = await handleCheckout(request({ plan }), { stripe, config: makeConfig() })
+      assert.equal(res.status, 200)
+      assert.equal(params?.mode, 'subscription')
+      assert.equal(params?.line_items?.length, 1)
+      const price = params?.line_items?.[0].price_data
+      assert.equal(price?.unit_amount, cents)
+      assert.equal(price?.currency, 'cad')
+      assert.equal(price?.recurring?.interval, 'month')
+      assert.equal(price?.product_data?.tax_code, TAX_CODE_WEBSITE)
+      assert.equal(params?.metadata?.plan, plan)
+      assert.equal(params?.subscription_data?.metadata?.minimum_months, undefined)
+      assert.equal(params?.subscription_data?.trial_end, undefined)
+      assert.match(JSON.stringify(params?.custom_text), /No minimum term.*betaweb\.ca\/terms/)
+      assert.equal('payment_method_types' in (params ?? {}), false)
     })
-    const res = await handleCheckout(request(), { stripe, config: makeConfig() })
-    assert.equal(res.status, 200)
-    assert.equal(params?.mode, 'subscription')
-    assert.equal(params?.line_items?.length, 1)
-    const price = params?.line_items?.[0].price_data
-    assert.equal(price?.unit_amount, 5900)
-    assert.equal(price?.currency, 'cad')
-    assert.equal(price?.recurring?.interval, 'month')
-    assert.equal(price?.product_data?.tax_code, TAX_CODE_WEBSITE)
-    assert.equal(params?.subscription_data?.trial_end, undefined)
-    assert.match(JSON.stringify(params?.custom_text), /6-month minimum term.*\$354 CAD.*betaweb\.ca\/terms/)
-    assert.equal('payment_method_types' in (params ?? {}), false)
-  })
+  }
 
-  it('uses STRIPE_WEBSITE_PLAN_PRICE_ID when configured', async () => {
-    let params: Stripe.Checkout.SessionCreateParams | undefined
-    const stripe = makeMockStripe({
-      createSession: async (p) => {
-        params = p as Stripe.Checkout.SessionCreateParams
-        return { url: 'https://checkout.stripe.com/c/pay/cs_test_x' }
-      },
-    })
-    await handleCheckout(request(), { stripe, config: makeConfig({ websitePlanPriceId: 'price_59' }) })
-    assert.deepEqual(params?.line_items, [{ price: 'price_59', quantity: 1 }])
+  it('rejects an unknown plan', async () => {
+    const res = await handleCheckout(request({ plan: 'free' }), { stripe: makeMockStripe({}), config: makeConfig() })
+    assert.equal(res.status, 400)
   })
 })
 

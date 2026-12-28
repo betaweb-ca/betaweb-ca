@@ -1,0 +1,7 @@
+# Everyone may crawl this site, including AI search crawlers such as OAI-SearchBot,
+# ChatGPT-User, ClaudeBot, Claude-SearchBot, PerplexityBot and Google-Extended.
+User-agent: *
+Allow: /
+Disallow: /api/
+
+Sitemap: https://betaweb.ca/sitemap.xml

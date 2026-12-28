@@ -1,14 +1,8 @@
-// Single source of truth for plan pricing and contact details.
-// Keep PLAN in sync with api/checkout.ts (the server charges these amounts).
-export const PLAN = {
-  monthly: 59,
-  minimumMonths: 6,
-  currency: 'CAD',
-} as const
+// Contact details and pre-written messages. Plan prices live in plans.ts.
 
 // Stripe's no-code customer portal: the customer signs in with a link sent to their email.
 // Set VITE_STRIPE_PORTAL_URL to override it, for example with the sandbox link while testing.
-const portalOverride: string | undefined = import.meta.env.VITE_STRIPE_PORTAL_URL
+const portalOverride: string | undefined = import.meta.env?.VITE_STRIPE_PORTAL_URL
 export const BILLING_PORTAL_URL = portalOverride?.startsWith('https://billing.stripe.com/p/login/')
   ? portalOverride
   : 'https://billing.stripe.com/p/login/3cIeV6g8y5dr7hY3pZfMA00'
@@ -29,12 +23,13 @@ export const DRAFTS = {
 Business name:
 What we do:
 What I need help with: `,
-  planQuestion: `Hi Betaweb! I'm looking at the $${PLAN.monthly}/month website plan and have a question before signing up.
+  planQuestion: `Hi Betaweb! I'm looking at your website plans and have a question before signing up.
 
 Business name:
 My question: `,
-  planSignup: `Hi Betaweb! I'd like to sign up for the $${PLAN.monthly}/month website plan, but the online checkout didn't work for me.
+  planSignup: `Hi Betaweb! I'd like to sign up for a website plan, but the online checkout didn't work for me.
 
+Plan (Basic or Premium):
 Name:
 Business name:
 Email: `,
@@ -69,14 +64,3 @@ Business name:
 Website:
 What I need: `,
 }
-
-export const INCLUDED = [
-  'Custom design, never a template',
-  'Mobile-first, fast-loading build',
-  'Hosting & SSL security',
-  'Domain name, registered & renewed',
-  'Ongoing edits & updates',
-  'SEO-ready setup',
-  'Contact form with instant alerts',
-  'Real human support on WhatsApp',
-]

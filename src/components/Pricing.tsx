@@ -1,39 +1,17 @@
-import { useEffect, useState } from 'react'
 import { Link } from 'react-router'
-import { startCheckout } from '../lib/checkout'
-import { DRAFTS, INCLUDED, PLAN, whatsappLink } from '../lib/site'
-import { ArrowUpRight, Check, Container, Eyebrow, Lock, Reveal, WhatsApp } from './ui'
+import { PLAN_LIST, PLANS } from '../lib/plans'
+import { DRAFTS, whatsappLink } from '../lib/site'
+import SignUpButton from './SignUpButton'
+import { Check, Container, Eyebrow, Reveal, WhatsApp } from './ui'
 
-const upfrontCosts: [string, string][] = [
-  ['Domain name', 'Registered for a full year'],
-  ['Hosting & SSL security', 'Paid annually, upfront'],
-  ['Designer & developer', 'Designing and building from week one'],
-  ['Your support team', 'Making changes whenever you ask'],
+const keeps: [string, string][] = [
+  ['Your domain', 'Registered for your business. We transfer it to you when you ask, once your account is paid up.'],
+  ['Your content', 'Your logo, words and photos are always yours. Ask for a copy within 30 days of leaving.'],
+  ['Your mailbox', 'On Premium, we hand over the email account or help you export your messages.'],
+  ['The website itself', 'The design and code stay with us and the site goes offline, unless you ask for a buyout quote.'],
 ]
 
-type Status = 'idle' | 'loading' | 'error'
-
 export default function Pricing() {
-  const [status, setStatus] = useState<Status>('idle')
-
-  // Reset the button if the visitor comes back from Stripe with the browser's back button.
-  useEffect(() => {
-    const onShow = (e: PageTransitionEvent) => e.persisted && setStatus('idle')
-    window.addEventListener('pageshow', onShow)
-    return () => window.removeEventListener('pageshow', onShow)
-  }, [])
-
-  const onSignUp = async () => {
-    setStatus('loading')
-    try {
-      await startCheckout()
-    } catch {
-      setStatus('error')
-    }
-  }
-
-  const loading = status === 'loading'
-
   return (
     <section id="pricing" className="py-24 sm:py-32">
       <Container>
@@ -41,153 +19,99 @@ export default function Pricing() {
           <Reveal className="lg:col-span-7">
             <Eyebrow>Pricing</Eyebrow>
             <h2 className="mt-3 text-[clamp(2rem,3.6vw,3.125rem)] font-medium leading-[1.05] tracking-[-0.035em]">
-              One plan.{' '}
-              Everything included.
+              Two plans. Month to month.
             </h2>
           </Reveal>
           <Reveal delay={120} className="lg:col-span-4 lg:col-start-9">
             <p className="max-w-[40ch] text-[17px] leading-relaxed text-ink/60">
-              No setup fee. Designed for your business, never a template. When you message us, a real person replies
-              within one business day.
+              No setup fee and no minimum term. The price you see is the price you pay, plus tax.
             </p>
           </Reveal>
         </div>
 
-        <div className="mt-12 grid gap-3 sm:mt-16 lg:grid-cols-12">
-          <Reveal className="lg:col-span-7">
-            <article className="grain flex h-full flex-col rounded-[28px] bg-ink p-6 text-paper sm:p-10">
-              <header className="flex flex-wrap items-center justify-between gap-3 font-mono text-[11.5px] uppercase tracking-[0.14em]">
-                <span className="text-paper/60">The Website Plan</span>
-              </header>
-
-              <p className="mt-10 flex items-end gap-3">
-                <span className="text-[clamp(5rem,11vw,9rem)] font-medium leading-[0.8] tracking-[-0.065em]">
-                  ${PLAN.monthly}
-                </span>
-                <span className="pb-1.5">
-                  <span className="block text-[20px] tracking-[-0.02em]">/month</span>
-                  <span className="block font-mono text-[11px] uppercase tracking-[0.14em] text-paper/45">
-                    {PLAN.currency} + tax
-                  </span>
-                </span>
-              </p>
-              <p className="mt-6 max-w-[40ch] text-[17px] leading-relaxed text-paper/65 sm:text-[18px]">
-                Everything your website needs, for one simple price.
-              </p>
-
-              <ul className="mt-8 grid gap-x-8 gap-y-3 border-t border-paper/10 pt-8 sm:grid-cols-2">
-                {INCLUDED.map((item) => (
-                  <li key={item} className="flex items-start gap-3 text-[15.5px] tracking-[-0.01em]">
-                    <span className="mt-[3px] grid size-[18px] shrink-0 place-items-center rounded-full bg-signal text-ink">
-                      <Check className="size-3" />
-                    </span>
-                    {item}
-                  </li>
-                ))}
-              </ul>
-
-              <div className="mt-8 grid overflow-hidden rounded-2xl ring-1 ring-paper/10 sm:grid-cols-2">
-                <div className="bg-paper/[0.05] p-5">
-                  <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-paper/45">Due today</p>
-                  <p className="mt-2 text-[32px] font-medium leading-none tracking-[-0.04em]">${PLAN.monthly}</p>
-                  <p className="mt-2 text-[14px] text-paper/55">Your first month, plus tax</p>
-                </div>
-                <div className="border-t border-paper/10 p-5 sm:border-l sm:border-t-0">
-                  <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-paper/45">Minimum term</p>
-                  <p className="mt-2 text-[32px] font-medium leading-none tracking-[-0.04em]">{PLAN.minimumMonths} months</p>
-                  <p className="mt-2 text-[14px] text-paper/55">
-                    Then cancel anytime. <Link to="/terms" className="underline underline-offset-4 hover:text-paper">Terms</Link>
-                  </p>
-                </div>
-              </div>
-
-              <div className="mt-8 lg:mt-auto lg:pt-8">
-                <button
-                  type="button"
-                  onClick={onSignUp}
-                  disabled={loading}
-                  className="group flex w-full items-center justify-between rounded-full bg-signal py-2 pl-6 pr-2 text-left text-[16px] font-medium text-ink transition-colors hover:bg-[#e2ff73] disabled:cursor-wait disabled:opacity-80"
+        <div className="mt-12 grid gap-3 sm:mt-16 lg:grid-cols-2">
+          {PLAN_LIST.map((plan, i) => {
+            const dark = plan.id === 'premium'
+            return (
+              <Reveal key={plan.id} delay={i * 120}>
+                <article
+                  className={`flex h-full flex-col rounded-[28px] p-6 sm:p-10 ${dark ? 'grain bg-ink text-paper' : 'bg-bone'}`}
                 >
-                  <span className="flex items-center gap-2.5">
-                    <Lock className="size-4 shrink-0" />
-                    {loading ? 'Opening secure checkout…' : `Sign up · $${PLAN.monthly}/month`}
-                  </span>
-                  <span className="grid size-10 shrink-0 place-items-center rounded-full bg-ink text-signal">
-                    {loading ? (
-                      <span className="size-4 animate-spin rounded-full border-2 border-signal/30 border-t-signal" />
-                    ) : (
-                      <ArrowUpRight className="size-4 transition-transform duration-500 ease-expo group-hover:rotate-45" />
-                    )}
-                  </span>
-                </button>
-                <div className="mt-4 flex flex-wrap items-center justify-between gap-3 font-mono text-[11px] uppercase tracking-[0.12em] text-paper/40">
-                  <span>Secure checkout by Stripe · Prices in CAD</span>
-                  <a
-                    href={whatsappLink(DRAFTS.planQuestion)}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 text-paper/70 transition-colors hover:text-paper"
-                  >
-                    <WhatsApp className="size-3.5" /> Questions first?
-                  </a>
-                </div>
-                {status === 'error' && (
-                  <p role="alert" className="mt-5 rounded-xl bg-paper/[0.07] p-4 text-[14.5px] leading-relaxed text-paper/80">
-                    Online sign-up isn’t available right now.{' '}
-                    <a
-                      href={whatsappLink(DRAFTS.planSignup)}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="text-signal underline underline-offset-4"
-                    >
-                      Message us on WhatsApp
-                    </a>{' '}
-                    and we’ll get you set up.
+                  <h3 className="text-[26px] font-medium tracking-[-0.035em]">{plan.name}</h3>
+                  <p className={`mt-3 max-w-[40ch] text-[16.5px] leading-relaxed ${dark ? 'text-paper/65' : 'text-ink/65'}`}>
+                    {plan.summary}
                   </p>
-                )}
-              </div>
-            </article>
-          </Reveal>
+                  <p className="mt-8 flex items-end gap-3">
+                    <span className="text-[clamp(4rem,8vw,6.5rem)] font-medium leading-[0.8] tracking-[-0.065em]">
+                      ${plan.monthly}
+                    </span>
+                    <span className="text-[17px] leading-tight tracking-[-0.02em]">
+                      a month
+                      <span className={`block text-[14px] ${dark ? 'text-paper/55' : 'text-ink/60'}`}>CAD, plus tax</span>
+                    </span>
+                  </p>
 
-          <Reveal delay={120} className="lg:col-span-5">
-            <aside className="flex h-full flex-col rounded-[28px] bg-bone p-6 sm:p-10">
-              <p className="font-mono text-[11.5px] uppercase tracking-[0.14em] text-ink/55">
-                Why a {PLAN.minimumMonths}-month minimum?
-              </p>
-              <h3 className="mt-6 text-[clamp(1.75rem,2.6vw,2.4rem)] font-medium leading-[1.05] tracking-[-0.04em]">
-                Some costs start{' '}
-                on day one.
-              </h3>
-              <p className="mt-5 text-[16.5px] leading-[1.6] text-ink/65">
-                Your domain name and hosting are paid for a full year at a time, and a real designer, developer and the
-                team that makes your changes start working on your site from day one. A six-month minimum lets us spread
-                those costs out, with nothing big to pay upfront.
-              </p>
-              <ul className="mt-7 border-t border-ink/12">
-                {upfrontCosts.map(([label, detail]) => (
-                  <li key={label} className="flex items-baseline justify-between gap-4 border-b border-ink/12 py-3.5">
-                    <span className="text-[16px] font-medium tracking-[-0.015em]">{label}</span>
-                    <span className="text-right text-[13.5px] text-ink/55">{detail}</span>
-                  </li>
-                ))}
-              </ul>
+                  <div className={`mt-9 border-t pt-7 ${dark ? 'border-paper/12' : 'border-ink/12'}`}>
+                    {dark && <p className="mb-4 text-[15.5px] font-medium">Everything in {PLANS.basic.name}, plus:</p>}
+                    <ul className="grid gap-3">
+                      {plan.features.map((item) => (
+                        <li key={item} className="flex items-start gap-3 text-[15.5px] tracking-[-0.01em]">
+                          <span
+                            className={`mt-[3px] grid size-[18px] shrink-0 place-items-center rounded-full ${dark ? 'bg-signal text-ink' : 'bg-ink text-signal'}`}
+                          >
+                            <Check className="size-3" />
+                          </span>
+                          {item}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
 
-              <div className="mt-8 lg:mt-auto lg:pt-8">
-                <div className="flex gap-1.5" aria-label={`Months 1 to ${PLAN.minimumMonths}: minimum term. After that, cancel anytime.`}>
-                  <div className="flex-[6] rounded-l-2xl rounded-r-md bg-ink px-4 py-3 text-paper">
-                    <p className="font-mono text-[10.5px] uppercase tracking-[0.14em] text-paper/50">Months 1–6</p>
-                    <p className="mt-1 text-[15px] font-medium tracking-[-0.01em]">${PLAN.monthly}/mo</p>
+                  <div className="mt-9 lg:mt-auto lg:pt-9">
+                    <SignUpButton
+                      plan={plan.id}
+                      variant={dark ? 'signal' : 'ink'}
+                      className="w-full justify-between !py-2 !pl-6 !pr-2 !text-[16px]"
+                    >
+                      Choose {plan.name}
+                    </SignUpButton>
                   </div>
-                  <div className="flex-[4] rounded-l-md rounded-r-2xl bg-signal px-4 py-3 text-ink">
-                    <p className="font-mono text-[10.5px] uppercase tracking-[0.14em] text-ink/55">Month 7 →</p>
-                    <p className="mt-1 text-[15px] font-medium tracking-[-0.01em]">Cancel anytime</p>
-                  </div>
-                </div>
-                <p className="mt-3 text-[13.5px] text-ink/55">Same price the whole way. Stay as long as you like.</p>
-              </div>
-            </aside>
-          </Reveal>
+                </article>
+              </Reveal>
+            )
+          })}
         </div>
+
+        <div className="mt-5 flex flex-wrap items-center justify-between gap-x-8 gap-y-3 text-[14.5px] text-ink/65">
+          <p>
+            Secure checkout by Stripe. Cancel any time and your plan ends after the month you’ve paid for.{' '}
+            <Link to="/terms" className="underline decoration-ink/30 underline-offset-4 hover:decoration-ink">
+              Terms
+            </Link>
+          </p>
+          <a
+            href={whatsappLink(DRAFTS.planQuestion)}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 font-medium text-ink"
+          >
+            <WhatsApp className="size-4" /> Ask a question first
+          </a>
+        </div>
+
+        <Reveal className="mt-20 grid gap-8 border-t border-ink/15 pt-12 sm:mt-24 lg:grid-cols-12">
+          <h3 className="max-w-[16ch] text-[clamp(1.75rem,2.6vw,2.4rem)] font-medium leading-[1.05] tracking-[-0.04em] lg:col-span-4">
+            What you keep if you leave
+          </h3>
+          <dl className="grid gap-x-10 gap-y-8 sm:grid-cols-2 lg:col-span-8">
+            {keeps.map(([k, v]) => (
+              <div key={k}>
+                <dt className="text-[17px] font-medium tracking-[-0.02em]">{k}</dt>
+                <dd className="mt-2 max-w-[44ch] text-[15.5px] leading-relaxed text-ink/65">{v}</dd>
+              </div>
+            ))}
+          </dl>
+        </Reveal>
       </Container>
     </section>
   )

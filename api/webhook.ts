@@ -76,7 +76,7 @@ export async function processStripeEvent(stripe: Stripe, event: Stripe.Event, lo
       // Retrieve fresh subscription state from Stripe so out-of-order events never leave stale state.
       const subId = (event.data.object as Stripe.Subscription).id
       const sub = await stripe.subscriptions.retrieve(subId)
-      // Early cancellations run to the end of the minimum term. A failure here makes Stripe retry.
+      // Plans sold before 2026-12-28 only: early cancellations run to the end of the minimum term. A failure here makes Stripe retry.
       const cancelAt = correctedCancelAt(sub)
       if (cancelAt) {
         await stripe.subscriptions.update(sub.id, { cancel_at: cancelAt, proration_behavior: 'none' })

@@ -1,6 +1,6 @@
 # Betaweb.ca
 
-Marketing site and client payment portal for [Betaweb](https://betaweb.ca) — premium websites for small businesses at **$59/month CAD**, plus custom e-commerce and software builds.
+Marketing site and client payment portal for [Betaweb](https://betaweb.ca) — websites for small businesses from **$49/month CAD**, plus custom e-commerce and software builds.
 
 Built with **React 19**, **TypeScript**, **Vite**, **Tailwind CSS v4**, and **Stripe** (Payments, Invoicing, Customer Portal, Webhooks, and Stripe Tax).
 
@@ -25,7 +25,6 @@ Configure your Stripe credentials in `.env` (server-side only; never prefix with
   ```
 - `STRIPE_AUTOMATIC_TAX` — set to `true` **only after** setting your head office address and active Canada GST/HST registration in **Stripe Dashboard → Tax**.
 - `STRIPE_TAX_BEHAVIOR` — `exclusive` (adds GST/HST at checkout, default) or `inclusive`.
-- `STRIPE_WEBSITE_PLAN_PRICE_ID` — optional catalog Price ID (`price_...`) for the `$59/mo` Website Plan.
 - `VITE_STRIPE_PORTAL_URL` — public customer portal login link; defaults to the live link.
 
 Without `STRIPE_SECRET_KEY`, the site still runs and builds cleanly — clicking checkout shows a WhatsApp fallback message.
@@ -51,10 +50,17 @@ npm run preview
 
 ## Payments
 
-- **Website Plan**: `$59 CAD` a month from sign-up, 6-month minimum (see `/terms`). `POST /api/checkout` creates the hosted Stripe Checkout session.
+- **Website plans**: Basic and Premium, month to month. Prices and features live in `src/lib/plans.ts`, which the site and `POST /api/checkout` both read.
 - **Custom work**: not paid through this site. Send a Stripe Invoice or Payment Link from the Dashboard.
-- **Billing management**: Stripe's customer portal login link. Customers can cancel there (at period end). The webhook moves cancellations made in the first 6 months to the end of month 6. To let a client leave early, cancel immediately in Stripe or set `minimum_waived=true` in the subscription metadata.
+- **Billing management**: Stripe's customer portal login link. Customers can cancel there (at period end). Subscriptions made before December 28, 2026 agreed to a 6-month minimum, so the webhook moves their early cancellations to the end of month 6. To let one of those clients leave early, cancel immediately in Stripe or set `minimum_waived=true` in the subscription metadata.
 - **`POST /api/webhook`**: verifies Stripe signatures and logs events. It does not notify anyone; turn on payment emails in Stripe.
+
+## Search
+
+`npm run build` renders every page to HTML so search engines and AI tools can read it without running JavaScript.
+
+- **Add a blog post**: add an entry to `src/content/posts.tsx`. Its page, tags, sitemap entry and llms.txt line are generated.
+- **Add a page**: add it to `src/routes.ts` and `src/lib/seo.ts`.
 
 ## Project structure
 
@@ -67,7 +73,12 @@ src/
   components/              # Section and UI components
   lib/
     checkout.ts            # Client helper for /api/checkout
-    site.ts                # Central plan pricing and contact details
+    site.ts                # Contact details and pre-written messages
+    plans.ts               # Plan prices and features (shared with the server)
+    seo.ts                 # Title, description, tags and structured data for every page
+  content/
+    faqs.ts                # Homepage questions and answers
+    posts.tsx              # Blog posts
   pages/
     Home.tsx               # Main landing page (/)
     Clients.tsx            # Existing Clients page (/clients, /pay)
@@ -80,14 +91,15 @@ src/
   index.css                # Design tokens, fonts, animations
 tests/
   stripe.test.ts           # Unit tests for checkout and webhook handlers
+scripts/prerender.mjs      # Writes real HTML per page, plus sitemap.xml, llms.txt and 404.html
 vite-plugin-api-dev.ts     # Serves /api/*.ts during `vite dev`
-vercel.json                # Vercel SPA rewrite, security headers (CSP), + build settings
+vercel.json                # Clean URLs, security headers (CSP), + build settings
 ```
 
 ## Deploy to Vercel
 
 1. Import the GitHub repo at [vercel.com](https://vercel.com)
-2. `vercel.json` configures the Vite build, security headers, and SPA routing automatically
+2. `vercel.json` configures the Vite build, security headers and clean URLs automatically
 3. Add `STRIPE_SECRET_KEY` and `STRIPE_WEBHOOK_SECRET` under **Project Settings → Environment Variables** (mark as **Sensitive**)
 4. Add your production webhook endpoint (`https://betaweb.ca/api/webhook`) in **Stripe Dashboard → Developers → Webhooks**
 5. Deploy

@@ -16,7 +16,7 @@ const sections: [string, string[]][] = [
     'We rely on your consent, which you give by providing the information for these purposes. You can withdraw it at any time, though we may then be unable to provide the service, and we must still keep some records by law.',
   ]],
   ['Who we share it with', [
-    'We share information only with companies that help us run our business, and only what they need: Stripe for payments, billing and fraud prevention; Vercel for hosting this website; Meta for WhatsApp messages; Google for email and the fonts on this website; and domain and hosting providers for client websites.',
+    'We share information only with companies that help us run our business, and only what they need: Stripe for payments, billing and fraud prevention; Vercel for hosting this website; Meta for WhatsApp messages; Google for email and the fonts on this website; and domain, hosting and email providers for client websites.',
     'We may also share it with our professional advisers, when the law requires it, or with a buyer if our business is sold, who would have to protect it in the same way.',
   ]],
   ['Where it is kept', [
@@ -45,5 +45,5 @@ const sections: [string, string[]][] = [
 ]
 
 export default function Privacy() {
-  return <LegalPage title="Privacy Policy" updated="December 22, 2026" sections={sections} />
+  return <LegalPage title="Privacy Policy" updated="December 28, 2026" sections={sections} />
 }

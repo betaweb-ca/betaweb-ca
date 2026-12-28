@@ -1,5 +1,6 @@
 import { useRef, useState, type KeyboardEvent, type ReactNode } from 'react'
-import { DRAFTS, PLAN, whatsappLink } from '../lib/site'
+import { FROM_PRICE } from '../lib/plans'
+import { DRAFTS, whatsappLink } from '../lib/site'
 import { ButtonLink, Container, Eyebrow, Reveal } from './ui'
 
 type Audience = {
@@ -17,7 +18,7 @@ type Audience = {
 const audiences: Audience[] = [
   {
     id: 'small-business',
-    tag: `$${PLAN.monthly}/mo plan`,
+    tag: `From $${FROM_PRICE}/mo`,
     title: 'Small businesses',
     hint: 'Your first or next website',
     pain: (
@@ -27,15 +28,15 @@ const audiences: Audience[] = [
     ),
     body: 'A custom-designed, fast, mobile-first website for your business, then hosted, secured and kept up to date for one simple monthly price. You run the business; we look after the website.',
     facts: [
-      ['Price', `$${PLAN.monthly}/month, all-in`],
+      ['Price', `From $${FROM_PRICE}/month`],
       ['Launch', 'Typically 2–3 weeks'],
     ],
-    cta: { label: 'See the plan', href: '#pricing' },
+    cta: { label: 'See the plans', href: '#pricing' },
     items: [
       'Custom design for your brand',
       'Mobile-first, fast-loading build',
       'Hosting, domain & SSL included',
-      'Ongoing edits & updates',
+      'Minor changes included',
       'SEO-ready from day one',
     ],
   },

@@ -1,4 +1,3 @@
-import { useEffect } from 'react'
 import CheckoutNotice from '../components/CheckoutNotice'
 import Contact from '../components/Contact'
 import FAQ from '../components/FAQ'
@@ -10,10 +9,6 @@ import Services from '../components/Services'
 import Work from '../components/Work'
 
 export default function Home() {
-  useEffect(() => {
-    document.title = 'Betaweb | Premium websites for small businesses, $59/month'
-  }, [])
-
   return (
     <>
       <Nav />
