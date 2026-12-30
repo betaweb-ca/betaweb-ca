@@ -26,7 +26,7 @@ export default function SignUpButton({
   }, [])
 
   const ink = variant === 'ink'
-  const style = `group inline-flex items-center gap-3 whitespace-nowrap rounded-full py-1.5 pl-5 pr-1.5 text-[15px] font-medium tracking-[-0.01em] transition-colors duration-300 ${
+  const style = `group inline-flex items-center gap-3 rounded-full py-1.5 pl-5 pr-1.5 text-[15px] font-medium tracking-[-0.01em] transition-colors duration-300 ${
     ink ? 'bg-ink text-paper hover:bg-ink-3' : 'bg-signal text-ink hover:bg-[#e2ff73]'
   } ${className}`
   const knob = (

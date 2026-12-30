@@ -1,8 +1,7 @@
 import { Link } from 'react-router'
 import { PLAN_LIST, PLANS } from '../lib/plans'
 import { DRAFTS, whatsappLink } from '../lib/site'
-import SignUpButton from './SignUpButton'
-import { Check, Container, Eyebrow, Reveal, WhatsApp } from './ui'
+import { ButtonLink, Check, Container, Eyebrow, Reveal, WhatsApp } from './ui'
 
 const keeps: [string, string][] = [
   ['Your domain', 'Registered for your business. We transfer it to you when you ask, once your account is paid up.'],
@@ -19,12 +18,12 @@ export default function Pricing() {
           <Reveal className="lg:col-span-7">
             <Eyebrow>Pricing</Eyebrow>
             <h2 className="mt-3 text-[clamp(2rem,3.6vw,3.125rem)] font-medium leading-[1.05] tracking-[-0.035em]">
-              Two plans. Month to month.
+              A whole website, all in.
             </h2>
           </Reveal>
           <Reveal delay={120} className="lg:col-span-4 lg:col-start-9">
             <p className="max-w-[40ch] text-[17px] leading-relaxed text-ink/60">
-              No setup fee and no minimum term. The price you see is the price you pay, plus tax.
+              Hosting isn’t extra. Neither is your domain or a small change. One monthly price, no setup fee and no minimum term.
             </p>
           </Reveal>
         </div>
@@ -68,13 +67,13 @@ export default function Pricing() {
                   </div>
 
                   <div className="mt-9 lg:mt-auto lg:pt-9">
-                    <SignUpButton
-                      plan={plan.id}
+                    <ButtonLink
+                      href={`/get-started?plan=${plan.id}`}
                       variant={dark ? 'signal' : 'ink'}
                       className="w-full justify-between !py-2 !pl-6 !pr-2 !text-[16px]"
                     >
-                      Choose {plan.name}
-                    </SignUpButton>
+                      Get started with {plan.name}
+                    </ButtonLink>
                   </div>
                 </article>
               </Reveal>
@@ -84,7 +83,7 @@ export default function Pricing() {
 
         <div className="mt-5 flex flex-wrap items-center justify-between gap-x-8 gap-y-3 text-[14.5px] text-ink/65">
           <p>
-            Secure checkout by Stripe. Cancel any time and your plan ends after the month you’ve paid for.{' '}
+            Tell us about your business and we’ll call you today. You pay only when you’re ready to go ahead.{' '}
             <Link to="/terms" className="underline decoration-ink/30 underline-offset-4 hover:decoration-ink">
               Terms
             </Link>

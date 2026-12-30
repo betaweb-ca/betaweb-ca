@@ -7,7 +7,8 @@ const sections: [string, string[]][] = [
   ]],
   ['What we collect', [
     'When you subscribe or pay an invoice: your name, email, phone number, business name, billing address, tax number if you give one, and your payment history. Stripe collects your card details directly. We never see or store your full card number.',
-    'When you contact us: whatever you send by WhatsApp or email. The contact form on this website does not save anything. It opens WhatsApp with your message filled in, and nothing is sent until you press send there.',
+    'When you fill in our Get started form: your name, phone number, type of business, what you need the website for, the plan you are considering and, if you give them, your business name and email. It is emailed to us so we can call you.',
+    'When you contact us: whatever you send by WhatsApp or email. The contact form on our homepage does not save anything. It opens WhatsApp with your message filled in, and nothing is sent until you press send there.',
     'While we build and support your website: the content, access details and other materials you give us.',
     'When you visit this website: our hosting company records basic technical information, such as your IP address, browser and the pages requested, to run and protect the site.',
   ]],
@@ -16,7 +17,7 @@ const sections: [string, string[]][] = [
     'We rely on your consent, which you give by providing the information for these purposes. You can withdraw it at any time, though we may then be unable to provide the service, and we must still keep some records by law.',
   ]],
   ['Who we share it with', [
-    'We share information only with companies that help us run our business, and only what they need: Stripe for payments, billing and fraud prevention; Vercel for hosting this website; Meta for WhatsApp messages; Google for email and the fonts on this website; and domain, hosting and email providers for client websites.',
+    'We share information only with companies that help us run our business, and only what they need: Stripe for payments, billing and fraud prevention; Vercel for hosting this website; Resend for emailing Get started forms to us; Meta for WhatsApp messages; Google for email and the fonts on this website; and domain, hosting and email providers for client websites.',
     'We may also share it with our professional advisers, when the law requires it, or with a buyer if our business is sold, who would have to protect it in the same way.',
   ]],
   ['Where it is kept', [
@@ -45,5 +46,5 @@ const sections: [string, string[]][] = [
 ]
 
 export default function Privacy() {
-  return <LegalPage title="Privacy Policy" updated="December 28, 2026" sections={sections} />
+  return <LegalPage title="Privacy Policy" updated="December 29, 2026" sections={sections} />
 }

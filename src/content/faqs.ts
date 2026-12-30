@@ -5,6 +5,10 @@ const { basic, premium } = PLANS
 /** Homepage questions. Also published as structured data and in llms.txt. */
 export const faqs: { q: string; a: string }[] = [
   {
+    q: 'How do I get started?',
+    a: 'Fill in the short form on our Get started page. We call you the same business day, or the next one if it is after 6 p.m. or a weekend. You don’t pay anything until you are ready to go ahead.',
+  },
+  {
     q: 'How much does a website cost with Betaweb?',
     a: `The Basic plan is $${basic.monthly} a month for up to ${basic.pages} pages. The Premium plan is $${premium.monthly} a month for up to ${premium.pages} pages. There is no setup fee. Prices are in Canadian dollars, plus GST/HST.`,
   },
@@ -66,6 +70,6 @@ export const faqs: { q: string; a: string }[] = [
   },
   {
     q: 'How do I pay?',
-    a: 'Securely through Stripe, once a month, starting the day you sign up. For custom work we send you an invoice or payment link.',
+    a: 'After we have talked and you are ready to go ahead, you pay your first month securely through Stripe. It then renews monthly. For custom work we send you an invoice or payment link.',
   },
 ]

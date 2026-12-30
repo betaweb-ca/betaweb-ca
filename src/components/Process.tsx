@@ -5,7 +5,7 @@ const steps: { when: string; title: string; body: string }[] = [
   {
     when: 'Day 1',
     title: 'Discovery call',
-    body: 'A quick 30-minute call to learn about your business, your customers and your brand. No pressure, no jargon.',
+    body: 'Fill in our short form and we call you the same business day. We take about 30 minutes to learn about your business, your customers and your brand. No pressure, no jargon.',
   },
   {
     when: 'Week 1',

@@ -42,10 +42,10 @@ export default function ArticlePage({
             Need a website for your business?
           </h2>
           <p className="mt-5 max-w-[46ch] text-[17px] leading-relaxed text-paper/60">
-            Plans start at ${FROM_PRICE} a month plus tax, month to month, with your domain, hosting and minor changes included.
+            Sign up and we’ll call you today. From ${FROM_PRICE} a month plus tax, with your domain, hosting and minor changes included.
           </p>
-          <ButtonLink href="/#pricing" variant="signal" className="mt-8">
-            See the plans
+          <ButtonLink href="/get-started" variant="signal" className="mt-8">
+            Get started today
           </ButtonLink>
           <Footer />
         </Container>

@@ -72,6 +72,11 @@ export const pages: PageMeta[] = [
     ],
   },
   {
+    path: '/get-started',
+    title: 'Get your small business website started today | Betaweb',
+    description: `Tell us about your business and we’ll call you today to start your website. From $${FROM_PRICE} a month, all in. No payment needed to talk to us.`,
+  },
+  {
     path: '/web-design-canada',
     title: 'Web design for small businesses across Canada | Betaweb',
     description: `Betaweb builds websites for small businesses in every province, from Toronto and Ottawa to Calgary, Vancouver and Halifax. From $${FROM_PRICE} a month.`,

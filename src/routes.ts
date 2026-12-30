@@ -2,6 +2,7 @@ import type { RouteObject } from 'react-router'
 import { Canada, Toronto } from './pages/Areas'
 import Blog from './pages/Blog'
 import Clients from './pages/Clients'
+import GetStarted from './pages/GetStarted'
 import Home from './pages/Home'
 import NotFound from './pages/NotFound'
 import Post from './pages/Post'
@@ -16,6 +17,7 @@ export const routes: RouteObject[] = [
     Component: Root,
     children: [
       { index: true, Component: Home },
+      { path: 'get-started', Component: GetStarted },
       { path: 'web-design-canada', Component: Canada },
       { path: 'web-design-toronto', Component: Toronto },
       { path: 'blog', Component: Blog },

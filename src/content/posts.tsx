@@ -30,7 +30,7 @@ export const posts: Post[] = [
     description:
       'What Canadian small businesses pay for a website in 2026: one-time builds, monthly plans, and the yearly costs that quotes often leave out.',
     published: '2026-12-28',
-    updated: '2026-12-28',
+    updated: '2026-12-29',
     body: (
       <>
         <p>
@@ -59,14 +59,16 @@ export const posts: Post[] = [
         <p>
           A <Ext href="https://bildz.com/website-cost/">comparison of designers in and around Kelowna</Ext> found plans with
           no upfront fee at $59 to $299 a month. Our own plans are {money(basic.monthly)} for up to {basic.pages} pages and{' '}
-          {money(premium.monthly)} for up to {premium.pages}. When you compare plans, check three things: how many pages you
+          {money(premium.monthly)} for up to {premium.pages}. Some plans with a
+          12-month minimum start at <Ext href="https://www.brianbusiness.com/websites">$89</Ext> or{' '}
+          <Ext href="https://www.itspaul.ca/subscription-websites">$150</Ext> a month for up to four or five pages. When you compare plans, check three things: how many pages you
           get, whether changes are included, and how long you are committed.
         </p>
         <h2>Costs that quotes leave out</h2>
         <ul>
           <li><strong>Domain name:</strong> about $10 to $30 a year.</li>
           <li><strong>Hosting:</strong> often $15 to $25 a month if you paid for the build separately.</li>
-          <li><strong>Maintenance:</strong> commonly $70 to $200 a month for updates, backups and small changes.</li>
+          <li><strong>Maintenance:</strong> commonly <Ext href="https://webtacular.ca/guides/how-much-does-a-website-cost-in-canada/">$70 to $200 a month</Ext>. That often covers hosting, security, backups and light upkeep, but not the website itself.</li>
           <li><strong>Business email:</strong> around $9 to $11 per person a month for Google Workspace.</li>
           <li><strong>Tax:</strong> most prices you see are before GST/HST.</li>
         </ul>

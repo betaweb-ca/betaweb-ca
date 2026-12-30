@@ -6,6 +6,7 @@ import Nav from '../components/Nav'
 import Pricing from '../components/Pricing'
 import Process from '../components/Process'
 import Services from '../components/Services'
+import Value from '../components/Value'
 import Work from '../components/Work'
 
 export default function Home() {
@@ -14,6 +15,7 @@ export default function Home() {
       <Nav />
       <main id="main">
         <Hero />
+        <Value />
         <Work />
         <Services />
         <Process />

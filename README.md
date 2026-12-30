@@ -48,6 +48,14 @@ Output is written to `dist/`. Preview the production build:
 npm run preview
 ```
 
+## Leads
+
+Every "Get started" button opens `/get-started`. `POST /api/lead` emails the form to `LEADS_TO` through Resend. Leads are not stored anywhere else.
+
+1. Create a Resend account with the address that should receive leads.
+2. Set `RESEND_API_KEY` and `LEADS_TO` in Vercel, then redeploy.
+3. Send a test lead and check your inbox and spam folder.
+
 ## Payments
 
 - **Website plans**: Basic and Premium, month to month. Prices and features live in `src/lib/plans.ts`, which the site and `POST /api/checkout` both read.

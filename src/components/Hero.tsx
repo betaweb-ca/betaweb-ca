@@ -5,10 +5,10 @@ import { FROM_PRICE } from '../lib/plans'
 import { ButtonLink, Container, Reveal, StatusDot, TextLink } from './ui'
 
 const facts = [
-  { k: `$${FROM_PRICE}/mo`, v: 'Starting price, with hosting, domain and minor changes' },
+  { k: `$${FROM_PRICE}/mo`, v: 'Website, hosting, domain and minor changes, all in' },
   { k: '$0', v: 'Setup fee' },
   { k: '2–3 wks', v: 'Typical time from first call to live' },
-  { k: 'Monthly', v: 'No minimum term. Cancel anytime' },
+  { k: 'Today', v: 'Sign up and we call you the same business day' },
 ]
 
 export default function Hero() {
@@ -26,22 +26,22 @@ export default function Hero() {
         <div className="grid gap-12 pt-10 lg:grid-cols-12 lg:items-center lg:gap-10 lg:pt-16">
           <Reveal delay={80} className="lg:col-span-6">
             <h1 className="max-w-[18ch] text-[clamp(2.1rem,10.6vw,2.5rem)] sm:text-[clamp(2.5rem,4.4vw,3.75rem)] font-medium leading-[1.05] tracking-[-0.035em]">
-              Small business websites from <span className="whitespace-nowrap">${FROM_PRICE} a month.</span>
+              Your small business website, all in for <span className="whitespace-nowrap">${FROM_PRICE} a month.</span>
             </h1>
             <p className="mt-5 max-w-[46ch] text-[17px] sm:mt-6 leading-[1.6] text-ink/70">
-              We design, build, host and look after custom websites for small businesses across Canada. Your domain,
-              hosting and minor changes are included.
+              Some companies charge up to $200 a month just to host and maintain a website you already paid for. We design it,
+              build it, host it and keep it updated for ${FROM_PRICE}.
             </p>
             <div className="mt-8 flex flex-wrap items-center gap-x-7 gap-y-4">
-              <ButtonLink href="/#pricing" className="max-sm:w-full max-sm:justify-between max-sm:py-2 max-sm:pl-6 max-sm:pr-2 max-sm:text-[17px]">
-                See plans and pricing
+              <ButtonLink href="/get-started" className="max-sm:w-full max-sm:justify-between max-sm:py-2 max-sm:pl-6 max-sm:pr-2 max-sm:text-[17px]">
+                Get started today
               </ButtonLink>
-              <TextLink href="#work" className="max-sm:hidden">
-                See our work
+              <TextLink href="/#pricing" className="max-sm:hidden">
+                See the plans
               </TextLink>
             </div>
             <p className="mt-4 text-[14.5px] text-ink/65 max-sm:text-center">
-              Plus tax. Month to month, no setup fee.{' '}
+              Sign up and we’ll call you today. Plus tax, no setup fee, cancel anytime.{' '}
               <Link to="/terms" className="underline decoration-ink/25 underline-offset-4 hover:decoration-ink">
                 See the terms
               </Link>

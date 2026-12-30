@@ -51,6 +51,7 @@ export function llmsTxt(): string {
 > Betaweb (BetaWeb Technologies Inc.) designs, builds, hosts and maintains websites for small businesses across Canada. Plans are month to month with no setup fee and no minimum term. Based in Ontario.
 
 - Website: ${SITE_URL}
+- Get started: ${SITE_URL}/get-started (fill in the form and we call the same business day)
 - Email: ${EMAIL}
 - Phone and WhatsApp: ${WHATSAPP_DISPLAY}
 - Also builds: online stores, web apps and custom software, quoted per project

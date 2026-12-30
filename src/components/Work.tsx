@@ -152,11 +152,11 @@ export default function Work() {
               Your business could be next.
             </p>
             <p className="mt-2 text-[15.5px] text-paper/55">
-              Design, hosting, domain and minor changes, from ${FROM_PRICE} a month.
+              Sign up and we’ll call you today. All in, from ${FROM_PRICE} a month.
             </p>
           </div>
-          <ButtonLink href="/#pricing" variant="signal" className="shrink-0">
-            See the plans
+          <ButtonLink href="/get-started" variant="signal" className="shrink-0">
+            Get started today
           </ButtonLink>
         </Reveal>
       </Container>

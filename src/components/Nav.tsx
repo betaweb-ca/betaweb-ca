@@ -64,8 +64,8 @@ export default function Nav() {
           </nav>
 
           <div className="flex items-center gap-2 sm:gap-5">
-            <ButtonLink href="/#pricing" onClick={() => setOpen(false)} className="max-sm:h-10 max-sm:px-4 max-sm:text-[14px] max-sm:[&>span:last-child]:hidden">
-              <span>Plans<span className="hidden sm:inline"> from ${FROM_PRICE}/mo</span></span>
+            <ButtonLink href="/get-started" onClick={() => setOpen(false)} className="max-sm:h-10 max-sm:px-4 max-sm:text-[14px] max-sm:[&>span:last-child]:hidden">
+              <span>Get started</span>
             </ButtonLink>
             <button
               type="button"
@@ -108,8 +108,8 @@ export default function Nav() {
             ))}
           </ul>
           <div className="mt-auto pt-10">
-            <ButtonLink href="/#pricing" onClick={() => setOpen(false)} className="w-full justify-between !py-3 !pl-6 !pr-3 !text-[18px]">
-              Plans from ${FROM_PRICE}/mo
+            <ButtonLink href="/get-started" onClick={() => setOpen(false)} className="w-full justify-between !py-3 !pl-6 !pr-3 !text-[18px]">
+              Get started from ${FROM_PRICE}/mo
             </ButtonLink>
             <a
               href={whatsappLink(DRAFTS.general)}
