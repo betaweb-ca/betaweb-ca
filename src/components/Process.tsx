@@ -1,36 +1,42 @@
 import { useEffect, useRef, useState } from 'react'
 import { Container, Eyebrow, Reveal } from './ui'
 
-const steps: { when: string; title: string; body: string }[] = [
+const steps: { when: string; title: string; body: string; you: string }[] = [
   {
     when: 'Day 1',
     title: 'Discovery call',
     body: 'Fill in our short form and we call you the same business day. We take about 30 minutes to learn about your business, your customers and your brand. No pressure, no jargon.',
+    you: 'A short form and a 30-minute call',
   },
   {
     when: 'Week 1',
     title: 'Custom design',
     body: 'We design a custom mockup for your brand, not a template anyone else can buy. You see it before we build a thing.',
+    you: 'Send us your logo and photos, if you have them',
   },
   {
     when: 'Weeks 1–2',
     title: 'Revisions',
     body: 'Two rounds of revisions to make sure everything looks and feels exactly right.',
+    you: 'Tell us what to change',
   },
   {
     when: 'Week 2',
     title: 'Build',
     body: 'We build it fast, mobile-first and SEO-ready, with your contact form and instant enquiry alerts wired in.',
+    you: 'Nothing',
   },
   {
     when: 'Weeks 2–3',
     title: 'Launch',
     body: 'We handle the domain, DNS and go-live checklist. You just say go.',
+    you: 'Say go',
   },
   {
     when: 'Every month after',
     title: 'Ongoing care',
     body: 'Hosting, security, domain renewal and minor changes, all part of your monthly plan. Just message us.',
+    you: 'Message us when something changes',
   },
 ]
 
@@ -108,6 +114,9 @@ export default function Process() {
                   {s.title}
                 </h3>
                 <p className="mt-3 max-w-[52ch] text-[16.5px] leading-[1.6] text-paper/60">{s.body}</p>
+                <p className="mt-4 text-[15.5px] text-paper/60">
+                  Your part: <span className="font-medium text-paper">{s.you}</span>
+                </p>
               </li>
             )
           })}

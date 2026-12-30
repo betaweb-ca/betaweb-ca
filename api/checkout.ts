@@ -66,7 +66,7 @@ function planParams(plan: Plan, config: StripeServerConfig, origin: string, chec
     phone_number_collection: { enabled: true },
     allow_promotion_codes: true,
     success_url: `${origin}/?checkout=success`,
-    cancel_url: `${origin}/?checkout=cancelled`,
+    cancel_url: `${origin}/join/${plan.id}?checkout=cancelled`,
   }
 }
 

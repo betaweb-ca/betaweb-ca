@@ -29,8 +29,8 @@ export default function Hero() {
               Your small business website, all in for <span className="whitespace-nowrap">${FROM_PRICE} a month.</span>
             </h1>
             <p className="mt-5 max-w-[46ch] text-[17px] sm:mt-6 leading-[1.6] text-ink/70">
-              Some companies charge up to $200 a month just to host and maintain a website you already paid for. We design it,
-              build it, host it and keep it updated for ${FROM_PRICE}.
+              Designed by real people for your business, with your input. No AI slop. Others charge up to $200 a month for upkeep alone. We
+              design it, build it, host it and keep it updated for ${FROM_PRICE}.
             </p>
             <div className="mt-8 flex flex-wrap items-center gap-x-7 gap-y-4">
               <ButtonLink href="/get-started" className="max-sm:w-full max-sm:justify-between max-sm:py-2 max-sm:pl-6 max-sm:pr-2 max-sm:text-[17px]">

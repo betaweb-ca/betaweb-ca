@@ -9,8 +9,20 @@ export const faqs: { q: string; a: string }[] = [
     a: 'Fill in the short form on our Get started page. We call you the same business day, or the next one if it is after 6 p.m. or a weekend. You don’t pay anything until you are ready to go ahead.',
   },
   {
+    q: 'Will you keep calling me?',
+    a: 'No. You get one discovery call, where we explain what we do and hear what you need. If it is not for you, we won’t keep calling.',
+  },
+  {
     q: 'How much does a website cost with Betaweb?',
     a: `The Basic plan is $${basic.monthly} a month for up to ${basic.pages} pages. The Premium plan is $${premium.monthly} a month for up to ${premium.pages} pages. There is no setup fee. Prices are in Canadian dollars, plus GST/HST.`,
+  },
+  {
+    q: 'Why is it so affordable?',
+    a: 'We keep the plans small and charge monthly instead of asking for thousands upfront. In return, the design and code stay with us, and the website goes offline if you cancel. Bigger extras are quoted separately.',
+  },
+  {
+    q: 'What do you need from me?',
+    a: 'A short form, a call of about 30 minutes, and your logo and photos if you have them. After that, you look at the design, tell us what to change and say when to go live.',
   },
   {
     q: 'What is the difference between Basic and Premium?',

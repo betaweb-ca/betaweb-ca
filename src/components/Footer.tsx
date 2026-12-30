@@ -14,6 +14,7 @@ const footerLinks = [
   { href: '/clients', label: 'Existing Clients' },
   { href: '/terms', label: 'Terms' },
   { href: '/privacy', label: 'Privacy' },
+  { href: '/sitemap', label: 'Sitemap' },
 ]
 
 const label = 'font-mono text-[11px] uppercase tracking-[0.14em] text-paper/50'

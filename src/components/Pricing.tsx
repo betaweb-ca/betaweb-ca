@@ -10,6 +10,13 @@ const keeps: [string, string][] = [
   ['The website itself', 'The design and code stay with us and the site goes offline, unless you ask for a buyout quote.'],
 ]
 
+const catches: [string, string][] = [
+  ['You rent the website', 'We skip the big upfront bill, so the design and code stay ours. If you cancel, the site goes offline.'],
+  ['The plans are small on purpose', `${PLANS.basic.name} is up to ${PLANS.basic.pages} pages and ${PLANS.premium.name} is up to ${PLANS.premium.pages}. That suits most local businesses.`],
+  ['Bigger extras cost more', 'New pages, new features and redesigns get a quote first. You decide before we start.'],
+  ['We have to keep earning it', 'You can leave any month, so we only do well if your website keeps working for you.'],
+]
+
 export default function Pricing() {
   return (
     <section id="pricing" className="py-24 sm:py-32">
@@ -99,6 +106,20 @@ export default function Pricing() {
         </div>
 
         <Reveal className="mt-20 grid gap-8 border-t border-ink/15 pt-12 sm:mt-24 lg:grid-cols-12">
+          <h3 className="max-w-[16ch] text-[clamp(1.75rem,2.6vw,2.4rem)] font-medium leading-[1.05] tracking-[-0.04em] lg:col-span-4">
+            What’s the catch? <span className="whitespace-nowrap">Here it is.</span>
+          </h3>
+          <dl className="grid gap-x-10 gap-y-8 sm:grid-cols-2 lg:col-span-8">
+            {catches.map(([k, v]) => (
+              <div key={k}>
+                <dt className="text-[17px] font-medium tracking-[-0.02em]">{k}</dt>
+                <dd className="mt-2 max-w-[44ch] text-[15.5px] leading-relaxed text-ink/65">{v}</dd>
+              </div>
+            ))}
+          </dl>
+        </Reveal>
+
+        <Reveal className="mt-14 grid gap-8 border-t border-ink/15 pt-12 lg:grid-cols-12">
           <h3 className="max-w-[16ch] text-[clamp(1.75rem,2.6vw,2.4rem)] font-medium leading-[1.05] tracking-[-0.04em] lg:col-span-4">
             What you keep if you leave
           </h3>

@@ -1,6 +1,9 @@
+import Checks from '../components/Checks'
 import CheckoutNotice from '../components/CheckoutNotice'
 import Contact from '../components/Contact'
+import Designed from '../components/Designed'
 import FAQ from '../components/FAQ'
+import Familiar from '../components/Familiar'
 import Hero from '../components/Hero'
 import Nav from '../components/Nav'
 import Pricing from '../components/Pricing'
@@ -16,9 +19,12 @@ export default function Home() {
       <main id="main">
         <Hero />
         <Value />
+        <Designed />
         <Work />
+        <Familiar />
         <Services />
         <Process />
+        <Checks />
         <Pricing />
         <FAQ />
         <Contact />

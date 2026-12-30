@@ -56,6 +56,16 @@ Every "Get started" button opens `/get-started`. `POST /api/lead` emails the for
 2. Set `RESEND_API_KEY` and `LEADS_TO` in Vercel, then redeploy.
 3. Send a test lead and check your inbox and spam folder.
 
+## Sign-up links
+
+Send these to customers who are ready to pay. They skip the form and go to Stripe:
+
+- `https://betaweb.ca/join/basic`
+- `https://betaweb.ca/join/premium`
+- `https://betaweb.ca/join` to let them choose
+
+They are hidden from search engines.
+
 ## Payments
 
 - **Website plans**: Basic and Premium, month to month. Prices and features live in `src/lib/plans.ts`, which the site and `POST /api/checkout` both read.

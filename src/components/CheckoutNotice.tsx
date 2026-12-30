@@ -36,7 +36,7 @@ export default function CheckoutNotice() {
           </p>
           <p className="mt-1 text-[14.5px] leading-relaxed text-paper/60">
             {success
-              ? 'Payment received. We’ll message you within one business day to book your discovery call.'
+              ? 'Payment received. We’ll message you within one business day with the next step.'
               : 'Have a question before signing up? We’re happy to help.'}{' '}
             <a
               href={whatsappLink(success ? DRAFTS.justSignedUp : DRAFTS.signupCancelled)}

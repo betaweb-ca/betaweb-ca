@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict'
+import { readFileSync } from 'node:fs'
 import { it } from 'node:test'
 import { headTags, metaFor, pages } from '../src/lib/seo.ts'
 
@@ -13,4 +14,19 @@ it('gives every indexed page a unique title, a sensible description and a canoni
 
 it('keeps the client page and unknown addresses out of search', () => {
   for (const path of ['/clients', '/pay', '/nope']) assert.equal(metaFor(path).noindex, true)
+})
+
+it('sign-up links stay out of search but keep a link preview', () => {
+  for (const path of ['/join', '/join/basic', '/join/premium']) {
+    const tags = JSON.stringify(headTags(metaFor(path)))
+    assert.match(tags, /noindex/)
+    assert.match(tags, /og:title/)
+  }
+})
+
+it('the sitemap page links to every indexed page', () => {
+  const source = readFileSync('src/pages/Sitemap.tsx', 'utf8')
+  for (const { path } of pages.filter((p) => !p.noindex && p.path !== '/sitemap' && !p.path.startsWith('/blog/'))) {
+    assert.ok(source.includes(`['${path}',`), `${path} is missing from src/pages/Sitemap.tsx`)
+  }
 })

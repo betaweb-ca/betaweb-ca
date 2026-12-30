@@ -12,6 +12,8 @@ export type PageMeta = {
   title: string
   description: string
   noindex?: boolean
+  /** Keep the link preview on a noindex page, because we send its link to people. */
+  preview?: boolean
   article?: { published: string; updated: string }
   jsonLd?: object[]
 }
@@ -119,6 +121,21 @@ export const pages: PageMeta[] = [
   })),
   { path: '/terms', title: 'Website Plan Terms | Betaweb', description: 'The terms for Betaweb’s month-to-month website plans: price, cancelling, ownership and support.' },
   { path: '/privacy', title: 'Privacy Policy | Betaweb', description: 'What personal information Betaweb collects, why we use it, and the choices you have.' },
+  { path: '/sitemap', title: 'Sitemap | Betaweb', description: 'Every page on the Betaweb website: plans and pricing, areas we serve, website advice and policies.' },
+  {
+    path: '/join',
+    title: 'Choose your website plan | Betaweb',
+    description: 'Pick a plan, pay your first month and we’ll start on your website. No setup fee, no contract.',
+    noindex: true,
+    preview: true,
+  },
+  ...PLAN_LIST.map((p): PageMeta => ({
+    path: `/join/${p.id}`,
+    title: `Start your ${p.name} website | Betaweb`,
+    description: `$${p.monthly} CAD a month plus tax, for a website of up to ${p.pages} pages. No setup fee, no contract.`,
+    noindex: true,
+    preview: true,
+  })),
   { path: '/clients', title: 'Existing Clients | Betaweb', description: 'Manage your Betaweb plan, update your card or ask for help.', noindex: true },
 ]
 
@@ -136,7 +153,8 @@ export function headTags(m: PageMeta): HeadTag[] {
   const url = SITE_URL + m.path
   const meta = (key: 'name' | 'property', name: string, content: string): HeadTag => ({ tag: 'meta', attrs: { [key]: name, content } })
   const tags: HeadTag[] = [{ tag: 'title', attrs: {}, text: m.title }, meta('name', 'description', m.description)]
-  if (m.noindex) return [...tags, meta('name', 'robots', 'noindex')]
+  if (m.noindex) tags.push(meta('name', 'robots', 'noindex'))
+  if (m.noindex && !m.preview) return tags
   tags.push(
     { tag: 'link', attrs: { rel: 'canonical', href: url } },
     meta('property', 'og:type', m.article ? 'article' : 'website'),
