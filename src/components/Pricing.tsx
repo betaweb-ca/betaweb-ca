@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { Link } from 'react-router'
 import { PLAN_LIST, PLANS, type PlanId } from '../lib/plans'
 import { DRAFTS, whatsappLink } from '../lib/site'
-import { ButtonLink, Check, Container, Eyebrow, Reveal, WhatsApp } from './ui'
+import { ButtonLink, Check, Container, Eyebrow, Reveal, TextLink, WhatsApp } from './ui'
 
 const catches: [string, string][] = [
   ['You rent the website', 'We skip the big upfront bill, so the design and code stay ours. If you cancel, the site goes offline.'],
@@ -108,14 +108,23 @@ export default function Pricing() {
               Terms
             </Link>
           </p>
-          <a
-            href={whatsappLink(DRAFTS.planQuestion)}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 font-medium text-ink"
-          >
-            <WhatsApp className="size-4" /> Ask a question first
-          </a>
+          <div className="flex flex-wrap items-center gap-x-7 gap-y-3">
+            <a
+              href={whatsappLink(DRAFTS.planQuestion)}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 font-medium text-ink"
+            >
+              <WhatsApp className="size-4" /> Ask a question first
+            </a>
+            {/* Straight to payment, no form. Below lg we know which plan is showing; on desktop they pick one on /join. */}
+            <TextLink href={`/join/${shown}`} className="text-ink lg:hidden">
+              Sign up now
+            </TextLink>
+            <TextLink href="/join" className="text-ink max-lg:hidden">
+              Sign up now
+            </TextLink>
+          </div>
         </div>
 
         <Reveal className="mt-14 grid gap-8 border-t border-ink/15 pt-12 sm:mt-24 lg:grid-cols-12">
