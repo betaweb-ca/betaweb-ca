@@ -2,10 +2,14 @@ import { PLANS } from '../lib/plans'
 
 const { basic, premium } = PLANS
 
-/** Homepage questions. Also published as structured data and in llms.txt. */
-export const faqs: { q: string; a: string }[] = [
+/** `top` questions also show on the homepage. */
+export type Faq = { q: string; a: string; top?: boolean }
+
+/** Questions on /faq. Also published there as structured data, and in llms.txt. */
+export const faqs: Faq[] = [
   {
     q: 'How do I get started?',
+    top: true,
     a: 'Fill in the short form on our Get started page. We call you the same business day, or the next one if it is after 6 p.m. or a weekend. You don’t pay anything until you are ready to go ahead.',
   },
   {
@@ -14,6 +18,7 @@ export const faqs: { q: string; a: string }[] = [
   },
   {
     q: 'How much does a website cost with Betaweb?',
+    top: true,
     a: `The Basic plan is $${basic.monthly} a month for up to ${basic.pages} pages. The Premium plan is $${premium.monthly} a month for up to ${premium.pages} pages. There is no setup fee. Prices are in Canadian dollars, plus GST/HST.`,
   },
   {
@@ -30,10 +35,12 @@ export const faqs: { q: string; a: string }[] = [
   },
   {
     q: 'Is there a contract or minimum term?',
+    top: true,
     a: 'No. Both plans are month to month. You can cancel online at any time, and your plan ends at the end of the month you have paid for. There is no exit fee.',
   },
   {
     q: 'What happens to my website if I cancel?',
+    top: true,
     a: 'It goes offline at the end of your paid month. You keep your domain name, logo, text and photos. The design and code stay with us, but you can ask for a quote to buy the website and keep it.',
   },
   {

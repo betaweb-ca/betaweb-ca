@@ -67,16 +67,30 @@ export const pages: PageMeta[] = [
     jsonLd: [
       { '@type': 'WebSite', name: 'Betaweb', url: `${SITE_URL}/`, publisher: { '@id': ORG_ID } },
       service,
-      {
-        '@type': 'FAQPage',
-        mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
-      },
     ],
   },
   {
     path: '/get-started',
     title: 'Get your small business website started today | Betaweb',
     description: `Tell us about your business and we’ll call you today to start your website. From $${FROM_PRICE} a month, all in. No payment needed to talk to us.`,
+  },
+  {
+    path: '/how-it-works',
+    title: 'How it works: from first call to live website | Betaweb',
+    description: 'See each step of building your small business website, from the first call to launch in 2–3 weeks, and what we check before it goes live.',
+    jsonLd: [breadcrumbs(['Home', '/'], ['How it works', '/how-it-works'])],
+  },
+  {
+    path: '/faq',
+    title: 'Website plan questions: price, cancelling, ownership | Betaweb',
+    description: 'Straight answers about our website plans for Canadian small businesses: what they cost, what’s included, how to cancel and what you keep.',
+    jsonLd: [
+      breadcrumbs(['Home', '/'], ['Questions', '/faq']),
+      {
+        '@type': 'FAQPage',
+        mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+      },
+    ],
   },
   {
     path: '/web-design-canada',

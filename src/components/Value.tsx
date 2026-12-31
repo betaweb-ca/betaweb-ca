@@ -4,35 +4,26 @@ import { ButtonLink, Container, Reveal } from './ui'
 
 // Prices published by Canadian web companies, December 2026. The sources are in the cost article:
 // src/content/posts.tsx, small-business-website-cost-canada. Update both together.
-const money = (n: number) => `$${n.toLocaleString('en-CA')}`
-const rows: { who: string; upfront: string; monthly: string; covers: string; year: string; us?: boolean }[] = [
+// Every card leads with prices as they are charged, so they compare fairly. No yearly totals.
+const rows: { who: string; price: string; terms: string; covers: string; us?: boolean }[] = [
   {
-    who: 'Typical agency',
-    upfront: '$3,000 to $7,000',
-    monthly: '$70 to $200',
-    covers: 'Hosting and upkeep only',
-    year: `${money(3000 + 70 * 12)} to ${money(7000 + 200 * 12)}`,
-  },
-  {
-    who: '12-month website plans',
-    upfront: '$0',
-    monthly: '$89 to $150',
-    covers: 'Website, hosting and edits',
-    year: `${money(89 * 12)} to ${money(150 * 12)}`,
+    who: 'Other agencies',
+    price: '$3,000 to $7,000',
+    terms: 'to start, then $70 to $200 a month',
+    covers: 'hosting and upkeep only',
   },
   {
     who: 'Betaweb Basic',
-    upfront: '$0',
-    monthly: money(FROM_PRICE),
-    covers: 'Website, hosting, domain and minor changes',
-    year: money(FROM_PRICE * 12),
+    price: `$${FROM_PRICE}`,
+    terms: 'a month, $0 to start, cancel any time',
+    covers: 'website, hosting, domain and minor changes',
     us: true,
   },
 ]
 
 export default function Value() {
   return (
-    <section id="value" className="py-20 sm:py-28">
+    <section id="value" className="py-14 sm:py-28">
       <Container>
         <Reveal className="grid gap-6 lg:grid-cols-12 lg:items-end">
           <h2 className="max-w-[20ch] text-[clamp(2rem,4vw,3.5rem)] font-medium leading-[1.05] tracking-[-0.04em] lg:col-span-8">
@@ -43,25 +34,16 @@ export default function Value() {
           </p>
         </Reveal>
 
-        <Reveal delay={100} className="mt-12">
-          <ul className="grid gap-3 lg:grid-cols-3">
+        <Reveal delay={100} className="mt-8 sm:mt-12">
+          <ul className="grid gap-3 sm:grid-cols-2">
             {rows.map((r) => (
-              <li key={r.who} className={`rounded-[24px] p-6 sm:p-8 ${r.us ? 'bg-signal' : 'bg-bone'}`}>
+              <li key={r.who} className={`rounded-[24px] p-5 sm:p-8 ${r.us ? 'bg-signal' : 'bg-bone'}`}>
                 <h3 className="text-[19px] font-medium tracking-[-0.025em]">{r.who}</h3>
-                <p className="mt-6 text-[clamp(1.75rem,2.7vw,2.4rem)] font-medium leading-none tracking-[-0.045em]">{r.year}</p>
-                <p className={`mt-2 text-[15px] ${r.us ? 'text-ink/75' : 'text-ink/60'}`}>in your first year</p>
-                <dl className="mt-7 text-[15.5px]">
-                  {[
-                    ['To start', r.upfront],
-                    ['Each month', r.monthly],
-                    ['Monthly fee covers', r.covers],
-                  ].map(([k, v]) => (
-                    <div key={k} className="flex items-baseline justify-between gap-6 border-t border-ink/15 py-3">
-                      <dt className={`shrink-0 ${r.us ? 'text-ink/75' : 'text-ink/60'}`}>{k}</dt>
-                      <dd className="text-right font-medium">{v}</dd>
-                    </div>
-                  ))}
-                </dl>
+                <p className="mt-3 text-[clamp(1.75rem,2.7vw,2.4rem)] font-medium leading-none tracking-[-0.045em] sm:mt-6">{r.price}</p>
+                <p className={`mt-2 text-[15px] ${r.us ? 'text-ink/75' : 'text-ink/60'}`}>{r.terms}</p>
+                <p className="mt-4 border-t border-ink/15 pt-4 text-[15.5px] leading-snug sm:mt-7">
+                  <span className={r.us ? 'text-ink/75' : 'text-ink/60'}>Monthly fee covers</span> {r.covers}
+                </p>
               </li>
             ))}
           </ul>

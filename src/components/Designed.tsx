@@ -9,7 +9,7 @@ const rows: [string, string][] = [
 
 export default function Designed() {
   return (
-    <section id="designed" className="pb-20 sm:pb-28">
+    <section id="designed" className="pb-14 sm:pb-28">
       <Container>
         <Reveal className="grid gap-6 lg:grid-cols-12 lg:items-end">
           <h2 className="max-w-[18ch] text-[clamp(2rem,4vw,3.5rem)] font-medium leading-[1.05] tracking-[-0.04em] lg:col-span-7">

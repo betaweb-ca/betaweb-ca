@@ -22,7 +22,7 @@ const problems: { problem: string; answer: string }[] = [
 
 export default function Familiar() {
   return (
-    <section id="familiar" className="pt-24 sm:pt-32">
+    <section id="familiar" className="pt-16 sm:pt-32">
       <Container>
         <Reveal>
           <h2 className="max-w-[20ch] text-[clamp(2rem,3.6vw,3.125rem)] font-medium leading-[1.05] tracking-[-0.035em]">
@@ -30,9 +30,9 @@ export default function Familiar() {
           </h2>
         </Reveal>
         <Reveal delay={100} className="mt-10 sm:mt-14">
-          <ul className="border-b border-ink/15">
+          <ul className="swipe sm:border-b sm:border-ink/15">
             {problems.map((p) => (
-              <li key={p.problem} className="grid gap-3 border-t border-ink/15 py-7 sm:py-8 lg:grid-cols-12 lg:gap-10">
+              <li key={p.problem} className="grid content-start gap-3 max-sm:rounded-[24px] max-sm:bg-bone max-sm:p-6 sm:border-t sm:border-ink/15 sm:py-8 lg:grid-cols-12 lg:gap-10">
                 <h3 className="max-w-[30ch] text-[clamp(1.3rem,2vw,1.65rem)] font-medium leading-[1.2] tracking-[-0.03em] lg:col-span-6">
                   {p.problem}
                 </h3>

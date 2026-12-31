@@ -86,6 +86,33 @@
     transform: none;
   }
 
+  /* Phones only: a row you swipe, with the next card peeking in. Pair with sm: layout classes. */
+  @media (width < 40rem) {
+    .swipe {
+      display: flex;
+      gap: 12px;
+      margin-inline: -20px;
+      padding-inline: 20px;
+      scroll-padding-inline: 20px;
+      overflow-x: auto;
+      overscroll-behavior-x: contain;
+      scroll-snap-type: x mandatory;
+      scrollbar-width: none;
+    }
+    .swipe::-webkit-scrollbar {
+      display: none;
+    }
+    .swipe > * {
+      flex: 0 0 86%;
+      scroll-snap-align: start;
+    }
+    /* The peeking card must be visible before it is swiped into view. */
+    .swipe [data-reveal] {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
   /* Long-form text: blog posts and location pages. */
   .prose {
     max-width: 68ch;

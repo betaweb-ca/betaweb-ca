@@ -90,7 +90,7 @@ function Showcase({ p }: { p: Project }) {
 
 export default function Work() {
   return (
-    <section id="work" className="grain mx-2 rounded-[24px] bg-ink py-20 text-paper sm:mx-3 sm:rounded-[32px] sm:py-28">
+    <section id="work" className="grain mx-2 rounded-[24px] bg-ink py-14 text-paper sm:mx-3 sm:rounded-[32px] sm:py-28">
       <Container>
         <div className="grid gap-8 lg:grid-cols-12 lg:items-end">
           <Reveal className="lg:col-span-7">
@@ -107,27 +107,27 @@ export default function Work() {
           </Reveal>
         </div>
 
-        <div className="mt-14 space-y-20 sm:mt-20 sm:space-y-32">
+        <div className="swipe mt-10 sm:mt-20 sm:space-y-32">
           {projects.map((p, i) => {
             const flip = i % 2 === 1
             return (
-              <article key={p.name} className="grid gap-10 lg:grid-cols-12 lg:items-center lg:gap-12">
+              <article key={p.name} className="grid content-start gap-6 sm:gap-10 lg:grid-cols-12 lg:items-center lg:gap-12">
                 <Reveal className={`lg:col-span-8 ${flip ? 'lg:order-2' : ''}`}>
                   <Showcase p={p} />
                 </Reveal>
                 <Reveal delay={120} className={`sm:pt-6 lg:col-span-4 lg:pt-0 ${flip ? 'lg:order-1' : ''}`}>
-                  <p className="font-mono text-[11.5px] uppercase tracking-[0.14em] text-paper/45">
+                  <p className="font-mono text-[11.5px] uppercase tracking-[0.14em] text-paper/45 max-sm:truncate">
                     {p.kind}
                   </p>
-                  <h3 className="mt-4 text-[clamp(2.2rem,3.6vw,3.25rem)] font-medium leading-none tracking-[-0.05em]">
+                  <h3 className="mt-3 text-[clamp(2.2rem,3.6vw,3.25rem)] font-medium leading-none tracking-[-0.05em]">
                     {p.name}
                   </h3>
                   <p className="mt-2 font-mono text-[11.5px] uppercase tracking-[0.14em] text-paper/45">{p.location}</p>
-                  <p className="mt-6 text-[clamp(1.2rem,1.6vw,1.45rem)] leading-[1.3] tracking-[-0.025em] text-paper/90">
+                  <p className="mt-4 text-[clamp(1.2rem,1.6vw,1.45rem)] leading-[1.3] tracking-[-0.025em] text-paper/90">
                     {p.title}
                   </p>
                   <p className="mt-4 hidden text-[16px] leading-[1.6] text-paper/55 sm:block">{p.body}</p>
-                  <ul className="mt-6 flex flex-wrap gap-2">
+                  <ul className="mt-6 hidden flex-wrap gap-2 sm:flex">
                     {p.scope.map((s) => (
                       <li
                         key={s}
@@ -137,7 +137,7 @@ export default function Work() {
                       </li>
                     ))}
                   </ul>
-                  <TextLink href={p.url} external className="mt-8 text-paper">
+                  <TextLink href={p.url} external className="mt-5 text-paper sm:mt-8">
                     Visit {p.domain}
                   </TextLink>
                 </Reveal>
@@ -146,7 +146,7 @@ export default function Work() {
           })}
         </div>
 
-        <Reveal className="mt-24 flex flex-col items-start justify-between gap-6 rounded-[24px] border border-paper/12 p-7 sm:mt-32 sm:flex-row sm:items-center sm:p-9">
+        <Reveal className="mt-32 hidden items-center justify-between gap-6 rounded-[24px] border border-paper/12 p-9 sm:flex">
           <div>
             <p className="text-[clamp(1.6rem,2.6vw,2.25rem)] font-medium leading-tight tracking-[-0.04em]">
               Your business could be next.

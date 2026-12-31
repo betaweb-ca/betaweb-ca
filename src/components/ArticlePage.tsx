@@ -4,6 +4,26 @@ import Footer from './Footer'
 import Nav from './Nav'
 import { ButtonLink, Container, SmartLink } from './ui'
 
+/** Sign-up prompt and footer that end every page except the homepage. */
+export function PageEnd() {
+  return (
+    <section className="grain mx-2 mb-2 rounded-[24px] bg-ink text-paper sm:mx-3 sm:mb-3 sm:rounded-[32px]">
+      <Container className="pb-10 pt-16 sm:pt-20">
+        <h2 className="max-w-[20ch] text-[clamp(2rem,3.6vw,3.125rem)] font-medium leading-[1.05] tracking-[-0.035em]">
+          Need a website for your business?
+        </h2>
+        <p className="mt-5 max-w-[46ch] text-[17px] leading-relaxed text-paper/60">
+          Sign up and we’ll call you today. From ${FROM_PRICE} a month plus tax, with your domain, hosting and minor changes included.
+        </p>
+        <ButtonLink href="/get-started" variant="signal" className="mt-8">
+          Get started today
+        </ButtonLink>
+        <Footer />
+      </Container>
+    </section>
+  )
+}
+
 /** Shared layout for blog posts and location pages. */
 export default function ArticlePage({
   title,
@@ -36,20 +56,7 @@ export default function ArticlePage({
           {after}
         </Container>
       </main>
-      <section className="grain mx-2 mb-2 rounded-[24px] bg-ink text-paper sm:mx-3 sm:mb-3 sm:rounded-[32px]">
-        <Container className="pb-10 pt-16 sm:pt-20">
-          <h2 className="max-w-[20ch] text-[clamp(2rem,3.6vw,3.125rem)] font-medium leading-[1.05] tracking-[-0.035em]">
-            Need a website for your business?
-          </h2>
-          <p className="mt-5 max-w-[46ch] text-[17px] leading-relaxed text-paper/60">
-            Sign up and we’ll call you today. From ${FROM_PRICE} a month plus tax, with your domain, hosting and minor changes included.
-          </p>
-          <ButtonLink href="/get-started" variant="signal" className="mt-8">
-            Get started today
-          </ButtonLink>
-          <Footer />
-        </Container>
-      </section>
+      <PageEnd />
     </>
   )
 }

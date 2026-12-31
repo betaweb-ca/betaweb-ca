@@ -71,6 +71,8 @@ ${posts.map((p) => `- [${p.title}](${SITE_URL}/blog/${p.slug}): ${p.description}
 
 ## Other pages
 
+- [How it works](${SITE_URL}/how-it-works)
+- [Questions and answers](${SITE_URL}/faq)
 - [Areas we serve](${SITE_URL}/web-design-canada)
 - [Toronto web design](${SITE_URL}/web-design-toronto)
 - [Website Plan Terms](${SITE_URL}/terms)

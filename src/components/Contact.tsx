@@ -1,7 +1,7 @@
 import { useState, type FormEvent } from 'react'
-import { DRAFTS, EMAIL, WHATSAPP_DISPLAY, whatsappLink } from '../lib/site'
+import { DRAFTS, EMAIL, WHATSAPP_DISPLAY, WHATSAPP_NUMBER, whatsappLink } from '../lib/site'
 import Footer from './Footer'
-import { Container, Eyebrow, Reveal, StatusDot, WhatsApp } from './ui'
+import { ButtonLink, Container, Eyebrow, Reveal, StatusDot, WhatsApp } from './ui'
 
 const needs = ['A new website', 'A redesign', 'An online store', 'A bigger project', 'Just a question']
 
@@ -29,7 +29,7 @@ export default function Contact() {
 
   return (
     <section id="contact" className="grain mx-2 mb-2 rounded-[24px] bg-ink text-paper sm:mx-3 sm:mb-3 sm:rounded-[32px]">
-      <Container className="pb-10 pt-20 sm:pt-28">
+      <Container className="pb-10 pt-14 sm:pt-28">
         <div className="grid gap-14 lg:grid-cols-12 lg:gap-10">
           <div className="lg:col-span-6">
             <Reveal>
@@ -38,13 +38,34 @@ export default function Contact() {
                 Bring us the problem.{' '}
                 We’ll bring the plan.
               </h2>
-              <p className="mt-8 max-w-[42ch] text-[17px] leading-relaxed text-paper/60">
+              <div className="lg:hidden">
+                <p className="mt-5 max-w-[42ch] text-[17px] leading-relaxed text-paper/60">
+                  Fill in our short form and we’ll call you the same business day. Or reach us right now.
+                </p>
+                <ButtonLink href="/get-started" variant="signal" className="mt-7 w-full justify-between !py-2 !pl-6 !pr-2 !text-[16px]">
+                  Get started today
+                </ButtonLink>
+                <div className="mt-3 grid grid-cols-2 gap-3 text-[16px] font-medium">
+                  <a href={`tel:+${WHATSAPP_NUMBER}`} className="rounded-full border border-paper/20 py-3.5 text-center">
+                    Call us
+                  </a>
+                  <a
+                    href={whatsappLink(DRAFTS.general)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center justify-center gap-2 rounded-full border border-paper/20 py-3.5"
+                  >
+                    <WhatsApp className="size-4" /> WhatsApp
+                  </a>
+                </div>
+              </div>
+              <p className="mt-8 hidden max-w-[42ch] text-[17px] leading-relaxed text-paper/60 lg:block">
                 Tell us about your business and what you need. It goes straight to our WhatsApp, and a real person
                 replies within one business day.
               </p>
             </Reveal>
 
-            <Reveal delay={120}>
+            <Reveal delay={120} className="hidden lg:block">
               <dl className="mt-12 grid max-w-[520px] grid-cols-2 border-t border-paper/12">
                 <div className="col-span-2 border-b border-paper/12 py-5">
                   <dt className={label}>WhatsApp</dt>
@@ -81,7 +102,7 @@ export default function Contact() {
             </Reveal>
           </div>
 
-          <Reveal delay={160} className="lg:col-span-6 lg:col-start-7 xl:col-span-5 xl:col-start-8">
+          <Reveal delay={160} className="hidden lg:col-span-6 lg:block lg:col-start-7 xl:col-span-5 xl:col-start-8">
             <div className="rounded-[24px] bg-ink-2 p-6 ring-1 ring-paper/[0.08] sm:p-9">
               {sent ? (
                 <div className="flex min-h-[420px] flex-col justify-center" role="status">

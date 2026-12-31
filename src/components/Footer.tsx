@@ -6,7 +6,8 @@ const footerLinks = [
   { href: '/#work', label: 'Work' },
   { href: '/#services', label: 'Services' },
   { href: '/#pricing', label: 'Pricing' },
-  { href: '/#faq', label: 'FAQ' },
+  { href: '/how-it-works', label: 'How it works' },
+  { href: '/faq', label: 'FAQ' },
   { href: '/blog', label: 'Blog' },
   { href: '/#contact', label: 'Contact' },
   { href: '/web-design-canada', label: 'Areas we serve' },
@@ -22,7 +23,7 @@ const label = 'font-mono text-[11px] uppercase tracking-[0.14em] text-paper/50'
 /** Site footer. Sits on an ink surface, at the end of the contact section or of an article page. */
 export default function Footer() {
   return (
-    <footer className="mt-24 border-t border-paper/12 pt-10 sm:mt-32">
+    <footer className="mt-14 border-t border-paper/12 pt-10 sm:mt-32">
       <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-12">
         <div className="lg:col-span-5">
           <Logo tone="light" />

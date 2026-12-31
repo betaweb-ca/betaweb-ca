@@ -1,4 +1,3 @@
-import Checks from '../components/Checks'
 import CheckoutNotice from '../components/CheckoutNotice'
 import Contact from '../components/Contact'
 import Designed from '../components/Designed'
@@ -7,7 +6,7 @@ import Familiar from '../components/Familiar'
 import Hero from '../components/Hero'
 import Nav from '../components/Nav'
 import Pricing from '../components/Pricing'
-import Process from '../components/Process'
+import { ProcessSummary } from '../components/Process'
 import Services from '../components/Services'
 import Value from '../components/Value'
 import Work from '../components/Work'
@@ -23,8 +22,7 @@ export default function Home() {
         <Work />
         <Familiar />
         <Services />
-        <Process />
-        <Checks />
+        <ProcessSummary />
         <Pricing />
         <FAQ />
         <Contact />

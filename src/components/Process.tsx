@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { Container, Eyebrow, Reveal } from './ui'
+import { ButtonLink, Container, Eyebrow, Reveal } from './ui'
 
 const steps: { when: string; title: string; body: string; you: string }[] = [
   {
@@ -40,6 +40,40 @@ const steps: { when: string; title: string; body: string; you: string }[] = [
   },
 ]
 
+/** Homepage section: the steps at a glance. The full version is on /how-it-works. */
+export function ProcessSummary() {
+  return (
+    <section id="process" className="grain mx-2 rounded-[24px] bg-ink py-14 text-paper sm:mx-3 sm:rounded-[32px] sm:py-28">
+      <Container className="grid gap-10 lg:grid-cols-12">
+        <Reveal className="lg:col-span-5">
+          <Eyebrow tone="light">Process</Eyebrow>
+          <h2 className="mt-3 text-[clamp(2rem,3.6vw,3.125rem)] font-medium leading-[1.05] tracking-[-0.035em]">
+            From first call <br />
+            to live.
+          </h2>
+          <p className="mt-6 max-w-[40ch] text-[17px] leading-relaxed text-paper/60">
+            Most websites go live within 2–3 weeks of our first call. You see the design before we build.
+          </p>
+        </Reveal>
+        <Reveal delay={100} className="lg:col-span-6 lg:col-start-7">
+          <ol className="border-b border-paper/12">
+            {steps.map((s) => (
+              <li key={s.when} className="flex items-baseline justify-between gap-6 border-t border-paper/12 py-4">
+                <h3 className="text-[19px] font-medium tracking-[-0.025em] sm:text-[22px]">{s.title}</h3>
+                <p className="text-right text-[15px] text-paper/60">{s.when}</p>
+              </li>
+            ))}
+          </ol>
+          <ButtonLink href="/how-it-works" variant="signal" className="mt-8">
+            See how it works
+          </ButtonLink>
+        </Reveal>
+      </Container>
+    </section>
+  )
+}
+
+/** Every step in full, for /how-it-works. */
 export default function Process() {
   const listRef = useRef<HTMLOListElement>(null)
   const itemRefs = useRef<(HTMLLIElement | null)[]>([])
