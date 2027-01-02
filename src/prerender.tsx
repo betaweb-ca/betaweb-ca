@@ -48,7 +48,7 @@ export function llmsTxt(): string {
   ).join('\n\n')
   return `# Betaweb
 
-> Betaweb (BetaWeb Technologies Inc.) designs, builds, hosts and maintains websites for small businesses across Canada. Plans are month to month. The $${SETUP_FEE} setup fee is waived (see the Website Plan Terms). Based in Ontario.
+> Betaweb (BetaWeb Technologies Inc.) designs, builds, hosts and maintains websites for small businesses across Canada. Plans are billed monthly. The $${SETUP_FEE} setup fee is waived. Based in Ontario.
 
 - Website: ${SITE_URL}
 - Get started: ${SITE_URL}/get-started (fill in the form and we call the same business day)

@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { PLAN_LIST, PLANS, type PlanId } from '../lib/plans'
 import { DRAFTS, whatsappLink } from '../lib/site'
-import { SetupNote, SetupPrice } from './SetupOffer'
+import { SetupPrice } from './SetupOffer'
 import { ButtonLink, Check, Container, Eyebrow, Reveal, TextLink, WhatsApp } from './ui'
 
 export default function Pricing() {
@@ -98,9 +98,7 @@ export default function Pricing() {
         </Reveal>
 
         <div className="mt-5 flex flex-wrap items-center justify-between gap-x-8 gap-y-3 text-[14.5px] text-ink/65">
-          <p>
-            <SetupNote />
-          </p>
+          <p>We’ll call you the same business day. You pay only when you’re ready.</p>
           <div className="flex flex-wrap items-center gap-x-7 gap-y-3">
             <a
               href={whatsappLink(DRAFTS.planQuestion)}

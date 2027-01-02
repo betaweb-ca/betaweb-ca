@@ -35,7 +35,7 @@ export function Canada() {
         <h2>What it costs</h2>
         <p>
           ${PLANS.basic.monthly} a month for up to {PLANS.basic.pages} pages, or ${PLANS.premium.monthly} a month for up to{' '}
-          {PLANS.premium.pages} pages with a custom mailbox. Both are in Canadian dollars plus tax. The ${SETUP_FEE} setup fee is waived, and <Link to="/terms">terms apply</Link>.{' '}
+          {PLANS.premium.pages} pages with a custom mailbox. Both are in Canadian dollars plus tax. The ${SETUP_FEE} setup fee is waived.{' '}
           <Link to="/#pricing">Compare the plans</Link>.
         </p>
       </article>
@@ -68,7 +68,7 @@ export function Toronto() {
         <h2>What it costs</h2>
         <p>
           ${PLANS.basic.monthly} a month for up to {PLANS.basic.pages} pages, or ${PLANS.premium.monthly} a month for up to{' '}
-          {PLANS.premium.pages}, plus HST. The ${SETUP_FEE} setup fee is waived, and <Link to="/terms">terms apply</Link>. <Link to="/#pricing">Compare the plans</Link>, or
+          {PLANS.premium.pages}, plus HST. The ${SETUP_FEE} setup fee is waived. <Link to="/#pricing">Compare the plans</Link>, or
           read <Link to="/blog/small-business-website-cost-canada">what other Canadian companies charge</Link>.
         </p>
       </article>

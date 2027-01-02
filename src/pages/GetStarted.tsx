@@ -2,7 +2,6 @@ import { useEffect, useState, type FormEvent, type ReactNode } from 'react'
 import { Link } from 'react-router'
 import Footer from '../components/Footer'
 import Nav from '../components/Nav'
-import { SetupNote } from '../components/SetupOffer'
 import SignUpButton from '../components/SignUpButton'
 import { Check, Container, WhatsApp } from '../components/ui'
 import { checkLead, leadSummary, type Lead, type LeadErrors } from '../lib/lead'
@@ -109,9 +108,6 @@ export default function GetStarted() {
                   <h2 className="text-[20px] font-medium tracking-[-0.025em]">Already decided?</h2>
                   <p className="mt-2 text-[16px] leading-relaxed text-ink/70">
                     You can pay your first month now and we’ll start sooner. It’s optional, and we’ll call you either way.
-                  </p>
-                  <p className="mt-2 text-[14.5px] text-ink/65">
-                    <SetupNote />
                   </p>
                   <SignUpButton plan={chosen.id} className="mt-5">
                     Start {chosen.name} · ${chosen.monthly}/month

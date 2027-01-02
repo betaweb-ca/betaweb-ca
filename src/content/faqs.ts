@@ -19,11 +19,11 @@ export const faqs: Faq[] = [
   {
     q: 'How much does a website cost with Betaweb?',
     top: true,
-    a: `The Basic plan is $${basic.monthly} a month for up to ${basic.pages} pages. The Premium plan is $${premium.monthly} a month for up to ${premium.pages} pages. The $${SETUP_FEE} setup fee is waived (terms apply). Prices are in Canadian dollars, plus GST/HST.`,
+    a: `The Basic plan is $${basic.monthly} a month for up to ${basic.pages} pages. The Premium plan is $${premium.monthly} a month for up to ${premium.pages} pages. The $${SETUP_FEE} setup fee is waived. Prices are in Canadian dollars, plus GST/HST.`,
   },
   {
     q: 'Why is the setup free?',
-    a: `We would rather build a long relationship than ask for a big payment on day one. So we design and build your website and cover the first year of your domain, and you pay for hosting and maintenance. The offer is covered in our Website Plan Terms.`,
+    a: `We would rather build a long relationship than ask for a big payment on day one. So we design and build your website and cover the first year of your domain, and you pay for hosting and maintenance.`,
   },
   {
     q: 'What do you need from me?',
@@ -34,16 +34,8 @@ export const faqs: Faq[] = [
     a: `Both include design, hosting, your domain name, SSL security, minor changes and a basic SEO setup. Premium adds two more pages, a custom mailbox such as info@yourbusiness.ca, and a fuller setup for Google, ChatGPT and other AI tools.`,
   },
   {
-    q: 'Is there a long-term contract?',
-    a: `Plans are month to month and you can cancel online. Free setup has its own conditions, which are in our Website Plan Terms and shown again before you pay.`,
-  },
-  {
-    q: 'What happens to my website if I cancel?',
-    a: 'It stays online until the end of the month you have paid for. Your logo, text and photos are always yours. Our Website Plan Terms explain how domains, mailboxes and the website itself are handled.',
-  },
-  {
     q: 'Do you look after my domain name?',
-    a: 'Yes. We register it for your business, cover the first year as part of setup, and renew it while you are on a plan. If you already own a domain, it stays in your account and we connect it. Our Website Plan Terms explain transfers.',
+    a: 'Yes. We register it for your business, cover the first year as part of setup, and renew it while you are on a plan. If you already own a domain, it stays in your account and we connect it.',
   },
   {
     q: 'What counts as a minor change?',

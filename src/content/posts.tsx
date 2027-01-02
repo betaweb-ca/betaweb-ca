@@ -59,7 +59,7 @@ export const posts: Post[] = [
         <p>
           A <Ext href="https://bildz.com/website-cost/">comparison of designers in and around Kelowna</Ext> found plans with
           no upfront fee at $59 to $299 a month. Our own plans are {money(basic.monthly)} for up to {basic.pages} pages and{' '}
-          {money(premium.monthly)} for up to {premium.pages}, with the {money(SETUP_FEE)} setup fee waived (<Link to="/terms">terms apply</Link>). Some plans with a
+          {money(premium.monthly)} for up to {premium.pages}, with the {money(SETUP_FEE)} setup fee waived. Some plans with a
           12-month minimum start at <Ext href="https://www.brianbusiness.com/websites">$89</Ext> or{' '}
           <Ext href="https://www.itspaul.ca/subscription-websites">$150</Ext> a month for up to four or five pages. When you compare plans, check three things: how many pages you
           get, whether changes are included, and how long you are committed.
@@ -133,9 +133,7 @@ export const posts: Post[] = [
         <h2>The catch to check on any monthly plan</h2>
         <p>
           On most monthly plans, ours included, the website goes offline when you stop paying. Ask what
-          you keep, and look for a minimum term. Twelve months is common. <Link to="/#pricing">Our plans</Link> are month to
-          month. The conditions of our free setup offer are in{' '}
-          <Link to="/terms">our terms</Link>.
+          you keep, and look for a minimum term. Twelve months is common.
         </p>
       </>
     ),
@@ -184,13 +182,6 @@ export const posts: Post[] = [
           In Canada, advertising a price that people can’t actually get because of mandatory fees is known as{' '}
           <Ext href="https://competition-bureau.canada.ca/en/node/662">drip pricing</Ext>, and the Competition Bureau warns
           businesses against it.
-        </p>
-        <h2>How we answer them</h2>
-        <p>
-          We set your website up for free, and you pay {money(basic.monthly)} or {money(premium.monthly)} a month plus tax for
-          hosting and maintenance. That monthly fee is how we get paid.
-          The conditions of the free setup offer, domains and ownership are covered in{' '}
-          <Link to="/terms">our terms</Link>.
         </p>
       </>
     ),

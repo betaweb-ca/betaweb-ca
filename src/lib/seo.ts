@@ -63,7 +63,7 @@ export const pages: PageMeta[] = [
   {
     path: '/',
     title: `Betaweb | Small business web design in Canada, from $${FROM_PRICE}/month`,
-    description: `Betaweb designs, builds and hosts websites for small businesses across Canada. Free setup, then from $${FROM_PRICE} a month. Terms apply.`,
+    description: `Betaweb designs, builds and hosts websites for small businesses across Canada. Free setup, then from $${FROM_PRICE} a month.`,
     jsonLd: [
       { '@type': 'WebSite', name: 'Betaweb', url: `${SITE_URL}/`, publisher: { '@id': ORG_ID } },
       service,
@@ -139,14 +139,14 @@ export const pages: PageMeta[] = [
   {
     path: '/join',
     title: 'Choose your website plan | Betaweb',
-    description: `Pick a plan and we’ll start on your website. The $${SETUP_FEE} setup fee is waived. Terms apply.`,
+    description: `Pick a plan and we’ll start on your website. The $${SETUP_FEE} setup fee is waived.`,
     noindex: true,
     preview: true,
   },
   ...PLAN_LIST.map((p): PageMeta => ({
     path: `/join/${p.id}`,
     title: `Start your ${p.name} website | Betaweb`,
-    description: `$${p.monthly} CAD a month plus tax, for a website of up to ${p.pages} pages. Setup fee waived. Terms apply.`,
+    description: `$${p.monthly} CAD a month plus tax, for a website of up to ${p.pages} pages. Setup fee waived.`,
     noindex: true,
     preview: true,
   })),

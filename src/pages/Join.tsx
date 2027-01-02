@@ -1,6 +1,6 @@
 import { Link, useParams } from 'react-router'
 import CheckoutNotice from '../components/CheckoutNotice'
-import { SetupNote, SetupPrice } from '../components/SetupOffer'
+import { SetupPrice } from '../components/SetupOffer'
 import SignUpButton from '../components/SignUpButton'
 import { Check, Container, Logo, TextLink, WhatsApp } from '../components/ui'
 import { PLAN_LIST, PLANS, SETUP_FEE, isPlanId, type Plan } from '../lib/plans'
@@ -36,9 +36,6 @@ function PlanCard({ plan, single }: { plan: Plan; single: boolean }) {
         <SignUpButton plan={plan.id} className="w-full justify-between !py-2 !pl-6 !pr-2 !text-[17px]">
           {single ? 'Continue with free setup' : `Choose ${plan.name}, free setup`}
         </SignUpButton>
-        <p className="mt-3 text-[14.5px] leading-relaxed text-ink/65">
-          <SetupNote />
-        </p>
         <p className="mt-6 text-[15px]">Prefer to pay for setup and have no minimum stay?</p>
         <SignUpButton plan={plan.id} setup="paid" variant="line" className="mt-2 w-full justify-between">
           Pay ${SETUP_FEE} setup instead

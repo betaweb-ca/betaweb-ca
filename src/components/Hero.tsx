@@ -1,7 +1,7 @@
 import alphanixMobile from '../assets/work/alphanix-mobile.webp'
 import ravgunDesktop from '../assets/work/ravgun-desktop.webp'
 import { FROM_PRICE } from '../lib/plans'
-import { SetupNote, SetupPrice } from './SetupOffer'
+import { SetupPrice } from './SetupOffer'
 import { ButtonLink, Container, Reveal, StatusDot, TextLink } from './ui'
 
 const facts = [
@@ -42,9 +42,6 @@ export default function Hero() {
                 See the plans
               </TextLink>
             </div>
-            <p className="mt-4 text-[14.5px] text-ink/65 max-sm:text-center">
-              <SetupNote />
-            </p>
           </Reveal>
 
           <a href="#work" aria-label="See our work" className="group relative -mt-2 block pb-8 lg:col-span-6 lg:mt-0">

@@ -1,7 +1,6 @@
-import { Link } from 'react-router'
 import { SETUP_FEE } from '../lib/plans'
 
-/** The setup price. Show SetupNote near it: the offer's condition is in the terms and in the checkout agreement. */
+/** The setup price. Its condition is shown where people pay (/join and Stripe checkout) and in the terms. */
 export function SetupPrice() {
   return (
     <>
@@ -9,17 +8,6 @@ export function SetupPrice() {
       <span aria-hidden>
         Website setup <s className="opacity-55">${SETUP_FEE}</s> $0
       </span>
-    </>
-  )
-}
-
-export function SetupNote() {
-  return (
-    <>
-      Month to month, plus tax.{' '}
-      <Link to="/terms" className="underline decoration-current/40 underline-offset-4 hover:decoration-current">
-        Terms apply
-      </Link>
     </>
   )
 }
