@@ -1,19 +1,18 @@
-import { Link } from 'react-router'
 import alphanixMobile from '../assets/work/alphanix-mobile.webp'
 import ravgunDesktop from '../assets/work/ravgun-desktop.webp'
 import { FROM_PRICE } from '../lib/plans'
+import { SetupNote, SetupPrice } from './SetupOffer'
 import { ButtonLink, Container, Reveal, StatusDot, TextLink } from './ui'
 
 const facts = [
-  { k: `$${FROM_PRICE}/mo`, v: 'Website, hosting, domain and minor changes, all in' },
-  { k: '$0', v: 'Setup fee' },
-  { k: '2–3 wks', v: 'Typical time from first call to live' },
-  { k: 'Today', v: 'Sign up and we call you the same business day' },
+  { k: `$${FROM_PRICE}/mo`, v: 'Hosting, maintenance and minor changes, plus tax' },
+  { k: '3 days', v: 'Your website preview, live within 3 business days' },
+  { k: '1 team', v: 'For your design, domain, hosting and updates' },
 ]
 
 export default function Hero() {
   return (
-    <section id="top" className="relative overflow-hidden pt-[72px] sm:pt-[136px]">
+    <section id="top" className="relative overflow-hidden pb-10 pt-[72px] sm:pb-16 sm:pt-[136px]">
       <Container>
         <Reveal className="hidden items-center justify-between gap-x-8 sm:flex border-b border-ink/15 pb-4 font-mono text-[11.5px] uppercase tracking-[0.16em] text-ink/55">
           <span className="inline-flex items-center gap-2.5 text-ink">
@@ -26,13 +25,16 @@ export default function Hero() {
         <div className="grid gap-12 pt-10 lg:grid-cols-12 lg:items-center lg:gap-10 lg:pt-16">
           <Reveal delay={80} className="lg:col-span-6">
             <h1 className="max-w-[18ch] text-[clamp(2.1rem,10.6vw,2.5rem)] sm:text-[clamp(2.5rem,4.4vw,3.75rem)] font-medium leading-[1.05] tracking-[-0.035em]">
-              Your small business website, all in for <span className="whitespace-nowrap">${FROM_PRICE} a month.</span>
+              Your business website, <span className="whitespace-nowrap">set up free.</span>
             </h1>
             <p className="mt-5 max-w-[46ch] text-[17px] sm:mt-6 leading-[1.6] text-ink/70">
-              Designed by real people for your business, with your input. No AI slop. Others charge up to $200 a month for upkeep alone. We
-              design it, build it, host it and keep it updated for ${FROM_PRICE}.
+              We design it, build it, host it and keep it updated. Your domain is included too, so there’s one company to call for everything.
             </p>
-            <div className="mt-8 flex flex-wrap items-center gap-x-7 gap-y-4">
+            <p className="mt-6 text-[19px] font-medium leading-snug tracking-[-0.02em]">
+              <SetupPrice />
+              <span className="block">Then from ${FROM_PRICE} a month plus tax</span>
+            </p>
+            <div className="mt-7 flex flex-wrap items-center gap-x-7 gap-y-4">
               <ButtonLink href="/get-started" className="max-sm:w-full max-sm:justify-between max-sm:py-2 max-sm:pl-6 max-sm:pr-2 max-sm:text-[17px]">
                 Get started today
               </ButtonLink>
@@ -41,16 +43,7 @@ export default function Hero() {
               </TextLink>
             </div>
             <p className="mt-4 text-[14.5px] text-ink/65 max-sm:text-center">
-              Sign up and we’ll call you today. Plus tax, no setup fee, cancel anytime.{' '}
-              <Link to="/terms" className="underline decoration-ink/25 underline-offset-4 hover:decoration-ink">
-                See the terms
-              </Link>
-            </p>
-            <p className="mt-6 hidden text-[14.5px] text-ink/55 sm:block">
-              Bigger project?{' '}
-              <a href="#services" className="text-ink underline decoration-ink/25 underline-offset-4 hover:decoration-ink">
-                We build online stores and custom software too.
-              </a>
+              <SetupNote />
             </p>
           </Reveal>
 
@@ -69,14 +62,12 @@ export default function Hero() {
 
         </div>
 
-        <dl className="mt-10 border-t border-ink/15 sm:mt-16 sm:grid sm:grid-cols-2 lg:mt-24 lg:grid-cols-4">
+        <dl className="mt-10 border-t border-ink/15 sm:mt-16 sm:grid sm:grid-cols-3 lg:mt-24">
           {facts.map((f, i) => (
             <div
               key={f.k}
               className={`items-baseline justify-between gap-6 border-ink/15 py-4 max-sm:border-b sm:block sm:py-8 sm:pr-4 ${
-                i === 0 ? 'hidden' : 'flex'
-              } ${i % 2 === 1 ? 'sm:border-l sm:pl-6' : ''} ${i > 0 ? 'lg:border-l lg:pl-6' : ''} ${
-                i > 1 ? 'sm:border-t lg:border-t-0' : ''
+                i === 0 ? 'hidden' : 'flex sm:border-l sm:pl-6'
               }`}
             >
               <dt className="text-[15px] leading-snug text-ink/65 sm:hidden">{f.v}</dt>

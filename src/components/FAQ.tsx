@@ -53,7 +53,7 @@ export function FaqList({ items }: { items: Faq[] }) {
 export default function FAQ() {
   return (
     <section id="faq" className="pb-16 sm:pb-32">
-      <Container className="grid gap-9 border-t border-ink/15 pt-14 sm:pt-28 lg:grid-cols-12 lg:gap-10">
+      <Container className="grid gap-9 pt-16 sm:pt-28 lg:grid-cols-12 lg:gap-10">
         <div className="lg:col-span-4">
           <Reveal className="lg:sticky lg:top-32">
             <Eyebrow>FAQ</Eyebrow>

@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
 import { Link } from 'react-router'
-import { PLANS } from '../lib/plans'
+import { PLANS, SETUP_FEE } from '../lib/plans'
 
 export type Post = {
   slug: string
@@ -30,7 +30,7 @@ export const posts: Post[] = [
     description:
       'What Canadian small businesses pay for a website in 2026: one-time builds, monthly plans, and the yearly costs that quotes often leave out.',
     published: '2026-12-28',
-    updated: '2026-12-29',
+    updated: '2027-01-02',
     body: (
       <>
         <p>
@@ -59,7 +59,7 @@ export const posts: Post[] = [
         <p>
           A <Ext href="https://bildz.com/website-cost/">comparison of designers in and around Kelowna</Ext> found plans with
           no upfront fee at $59 to $299 a month. Our own plans are {money(basic.monthly)} for up to {basic.pages} pages and{' '}
-          {money(premium.monthly)} for up to {premium.pages}. Some plans with a
+          {money(premium.monthly)} for up to {premium.pages}, with the {money(SETUP_FEE)} setup fee waived (<Link to="/terms">terms apply</Link>). Some plans with a
           12-month minimum start at <Ext href="https://www.brianbusiness.com/websites">$89</Ext> or{' '}
           <Ext href="https://www.itspaul.ca/subscription-websites">$150</Ext> a month for up to four or five pages. When you compare plans, check three things: how many pages you
           get, whether changes are included, and how long you are committed.
@@ -95,7 +95,7 @@ export const posts: Post[] = [
     description:
       'A plain comparison of a monthly website plan and a one-time build over three years, including when paying upfront is the better deal.',
     published: '2026-12-28',
-    updated: '2026-12-28',
+    updated: '2027-01-02',
     body: (
       <>
         <p>
@@ -115,7 +115,7 @@ export const posts: Post[] = [
           </tbody>
         </table>
         <p>
-          Before tax. The one-time examples assume a $2,500 build and a $20-a-year domain, plus either $20 a month for
+          Before tax. Our figures use our free setup offer. The one-time examples assume a $2,500 build and a $20-a-year domain, plus either $20 a month for
           hosting or a $100-a-month care plan that includes hosting. Put your own quotes in their place.
         </p>
         <h2>When paying upfront is better</h2>
@@ -132,9 +132,10 @@ export const posts: Post[] = [
         </ul>
         <h2>The catch to check on any monthly plan</h2>
         <p>
-          On most monthly plans, ours included, the website goes offline when you stop paying. What matters is what you
-          keep. With us, that is your domain, logo, text and photos, and you can ask for a quote to buy the website itself.
-          Also look for a minimum term. Twelve months is common. <Link to="/#pricing">Our plans</Link> are month to month.
+          On most monthly plans, ours included, the website goes offline when you stop paying. Ask what
+          you keep, and look for a minimum term. Twelve months is common. <Link to="/#pricing">Our plans</Link> are month to
+          month. The conditions of our free setup offer are in{' '}
+          <Link to="/terms">our terms</Link>.
         </p>
       </>
     ),
@@ -145,7 +146,7 @@ export const posts: Post[] = [
     description:
       'Free website offers usually earn their money from hosting, commissions or upgrades. Here is how each kind works and seven questions to ask first.',
     published: '2026-12-28',
-    updated: '2026-12-28',
+    updated: '2027-01-02',
     body: (
       <>
         <p>
@@ -186,9 +187,10 @@ export const posts: Post[] = [
         </p>
         <h2>How we answer them</h2>
         <p>
-          We don’t call our websites free. There is no setup fee, and you pay {money(basic.monthly)} or{' '}
-          {money(premium.monthly)} a month plus tax, month to month. The domain is registered for your business and goes with
-          you. The design and code stay with us unless you buy them. The details are in <Link to="/terms">our terms</Link>.
+          We set your website up for free, and you pay {money(basic.monthly)} or {money(premium.monthly)} a month plus tax for
+          hosting and maintenance. That monthly fee is how we get paid.
+          The conditions of the free setup offer, domains and ownership are covered in{' '}
+          <Link to="/terms">our terms</Link>.
         </p>
       </>
     ),

@@ -3,7 +3,7 @@ import { renderToString } from 'react-dom/server'
 import { StaticRouterProvider, createStaticHandler, createStaticRouter } from 'react-router'
 import { faqs } from './content/faqs'
 import { posts } from './content/posts'
-import { PLAN_LIST } from './lib/plans'
+import { PLAN_LIST, SETUP_FEE } from './lib/plans'
 import { SITE_URL, headTags, metaFor, pages } from './lib/seo'
 import { EMAIL, WHATSAPP_DISPLAY } from './lib/site'
 import { routes } from './routes'
@@ -48,7 +48,7 @@ export function llmsTxt(): string {
   ).join('\n\n')
   return `# Betaweb
 
-> Betaweb (BetaWeb Technologies Inc.) designs, builds, hosts and maintains websites for small businesses across Canada. Plans are month to month with no setup fee and no minimum term. Based in Ontario.
+> Betaweb (BetaWeb Technologies Inc.) designs, builds, hosts and maintains websites for small businesses across Canada. Plans are month to month. The $${SETUP_FEE} setup fee is waived (see the Website Plan Terms). Based in Ontario.
 
 - Website: ${SITE_URL}
 - Get started: ${SITE_URL}/get-started (fill in the form and we call the same business day)

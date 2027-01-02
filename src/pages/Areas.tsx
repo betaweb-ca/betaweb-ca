@@ -1,7 +1,7 @@
 import { Link } from 'react-router'
 import ArticlePage from '../components/ArticlePage'
 import { areas } from '../content/areas'
-import { PLANS } from '../lib/plans'
+import { PLANS, SETUP_FEE } from '../lib/plans'
 
 export function Canada() {
   return (
@@ -22,8 +22,8 @@ export function Canada() {
         <h2>How it works from a distance</h2>
         <ol>
           <li>We talk for 30 minutes about your business and your customers.</li>
-          <li>You see a custom design before we build it, with two rounds of revisions.</li>
-          <li>We build the site, connect your domain and launch, usually within 2–3 weeks.</li>
+          <li>Your custom website preview is live within 3 business days, with two rounds of revisions.</li>
+          <li>We connect your domain and launch once you approve it.</li>
           <li>You message us when something needs changing.</li>
         </ol>
         <h2>Set up for local customers</h2>
@@ -35,7 +35,7 @@ export function Canada() {
         <h2>What it costs</h2>
         <p>
           ${PLANS.basic.monthly} a month for up to {PLANS.basic.pages} pages, or ${PLANS.premium.monthly} a month for up to{' '}
-          {PLANS.premium.pages} pages with a custom mailbox. Both are in Canadian dollars plus tax, month to month.{' '}
+          {PLANS.premium.pages} pages with a custom mailbox. Both are in Canadian dollars plus tax. The ${SETUP_FEE} setup fee is waived, and <Link to="/terms">terms apply</Link>.{' '}
           <Link to="/#pricing">Compare the plans</Link>.
         </p>
       </article>
@@ -68,7 +68,7 @@ export function Toronto() {
         <h2>What it costs</h2>
         <p>
           ${PLANS.basic.monthly} a month for up to {PLANS.basic.pages} pages, or ${PLANS.premium.monthly} a month for up to{' '}
-          {PLANS.premium.pages}, plus HST. There is no setup fee or minimum term. <Link to="/#pricing">Compare the plans</Link>, or
+          {PLANS.premium.pages}, plus HST. The ${SETUP_FEE} setup fee is waived, and <Link to="/terms">terms apply</Link>. <Link to="/#pricing">Compare the plans</Link>, or
           read <Link to="/blog/small-business-website-cost-canada">what other Canadian companies charge</Link>.
         </p>
       </article>

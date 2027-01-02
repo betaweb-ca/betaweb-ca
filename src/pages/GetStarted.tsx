@@ -2,6 +2,7 @@ import { useEffect, useState, type FormEvent, type ReactNode } from 'react'
 import { Link } from 'react-router'
 import Footer from '../components/Footer'
 import Nav from '../components/Nav'
+import { SetupNote } from '../components/SetupOffer'
 import SignUpButton from '../components/SignUpButton'
 import { Check, Container, WhatsApp } from '../components/ui'
 import { checkLead, leadSummary, type Lead, type LeadErrors } from '../lib/lead'
@@ -10,7 +11,7 @@ import { WHATSAPP_DISPLAY, whatsappLink } from '../lib/site'
 
 const steps: [string, string][] = [
   ['Tell us about your business', 'It takes about a minute. You don’t need a card.'],
-  ['We call you once, today', 'One discovery call to explain what we do and hear what you need. No repeat calls, promise.'],
+  ['We call you the same business day', 'One discovery call to explain what we do and hear what you need. No repeat calls, promise.'],
   ['We get to work', 'Once you’re happy to go ahead, you pay your first month and we start your design.'],
 ]
 
@@ -109,6 +110,9 @@ export default function GetStarted() {
                   <p className="mt-2 text-[16px] leading-relaxed text-ink/70">
                     You can pay your first month now and we’ll start sooner. It’s optional, and we’ll call you either way.
                   </p>
+                  <p className="mt-2 text-[14.5px] text-ink/65">
+                    <SetupNote />
+                  </p>
                   <SignUpButton plan={chosen.id} className="mt-5">
                     Start {chosen.name} · ${chosen.monthly}/month
                   </SignUpButton>
@@ -119,10 +123,10 @@ export default function GetStarted() {
             <div className="grid gap-12 lg:grid-cols-12 lg:gap-10">
               <div className="lg:col-span-5">
                 <h1 className="max-w-[14ch] text-[clamp(2.1rem,4.4vw,3.75rem)] font-medium leading-[1.05] tracking-[-0.04em]">
-                  Sign up and we’ll call you today.
+                  Tell us about your business.
                 </h1>
                 <p className="mt-5 max-w-[44ch] text-[17px] leading-[1.6] text-ink/70">
-                  Tell us what you need and we’ll get your website started. No payment now.
+                  We’ll call you the same business day and get your website started. No payment now.
                 </p>
                 <ol className="mt-10 hidden max-w-[44ch] space-y-6 lg:block">
                   {steps.map(([title, body], i) => (

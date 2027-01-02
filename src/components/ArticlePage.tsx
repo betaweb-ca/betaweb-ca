@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react'
 import { FROM_PRICE } from '../lib/plans'
+import { SetupNote } from './SetupOffer'
 import Footer from './Footer'
 import Nav from './Nav'
 import { ButtonLink, Container, SmartLink } from './ui'
@@ -13,7 +14,10 @@ export function PageEnd() {
           Need a website for your business?
         </h2>
         <p className="mt-5 max-w-[46ch] text-[17px] leading-relaxed text-paper/60">
-          Sign up and we’ll call you today. From ${FROM_PRICE} a month plus tax, with your domain, hosting and minor changes included.
+          We set it up free, then look after it from ${FROM_PRICE} a month plus tax. Get in touch and we’ll call you the same business day.
+        </p>
+        <p className="mt-3 text-[14.5px] text-paper/60">
+          <SetupNote />
         </p>
         <ButtonLink href="/get-started" variant="signal" className="mt-8">
           Get started today

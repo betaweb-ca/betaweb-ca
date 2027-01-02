@@ -1,4 +1,4 @@
-import { PLANS } from '../lib/plans'
+import { PLANS, SETUP_FEE } from '../lib/plans'
 
 const { basic, premium } = PLANS
 
@@ -19,11 +19,11 @@ export const faqs: Faq[] = [
   {
     q: 'How much does a website cost with Betaweb?',
     top: true,
-    a: `The Basic plan is $${basic.monthly} a month for up to ${basic.pages} pages. The Premium plan is $${premium.monthly} a month for up to ${premium.pages} pages. There is no setup fee. Prices are in Canadian dollars, plus GST/HST.`,
+    a: `The Basic plan is $${basic.monthly} a month for up to ${basic.pages} pages. The Premium plan is $${premium.monthly} a month for up to ${premium.pages} pages. The $${SETUP_FEE} setup fee is waived (terms apply). Prices are in Canadian dollars, plus GST/HST.`,
   },
   {
-    q: 'Why is it so affordable?',
-    a: 'We keep the plans small and charge monthly instead of asking for thousands upfront. In return, the design and code stay with us, and the website goes offline if you cancel. Bigger extras are quoted separately.',
+    q: 'Why is the setup free?',
+    a: `We would rather build a long relationship than ask for a big payment on day one. So we design and build your website and cover the first year of your domain, and you pay for hosting and maintenance. The offer is covered in our Website Plan Terms.`,
   },
   {
     q: 'What do you need from me?',
@@ -34,18 +34,16 @@ export const faqs: Faq[] = [
     a: `Both include design, hosting, your domain name, SSL security, minor changes and a basic SEO setup. Premium adds two more pages, a custom mailbox such as info@yourbusiness.ca, and a fuller setup for Google, ChatGPT and other AI tools.`,
   },
   {
-    q: 'Is there a contract or minimum term?',
-    top: true,
-    a: 'No. Both plans are month to month. You can cancel online at any time, and your plan ends at the end of the month you have paid for. There is no exit fee.',
+    q: 'Is there a long-term contract?',
+    a: `Plans are month to month and you can cancel online. Free setup has its own conditions, which are in our Website Plan Terms and shown again before you pay.`,
   },
   {
     q: 'What happens to my website if I cancel?',
-    top: true,
-    a: 'It goes offline at the end of your paid month. You keep your domain name, logo, text and photos. The design and code stay with us, but you can ask for a quote to buy the website and keep it.',
+    a: 'It stays online until the end of the month you have paid for. Your logo, text and photos are always yours. Our Website Plan Terms explain how domains, mailboxes and the website itself are handled.',
   },
   {
-    q: 'Who owns the domain name?',
-    a: 'It is registered for your business. Once any amounts owing are paid, we transfer it to you when you ask. If you already own a domain, you can keep it in your own account and we will connect it.',
+    q: 'Do you look after my domain name?',
+    a: 'Yes. We register it for your business, cover the first year as part of setup, and renew it while you are on a plan. If you already own a domain, it stays in your account and we connect it. Our Website Plan Terms explain transfers.',
   },
   {
     q: 'What counts as a minor change?',
@@ -69,7 +67,8 @@ export const faqs: Faq[] = [
   },
   {
     q: 'How long until my website is live?',
-    a: 'Most websites launch within 2–3 weeks of our discovery call. If your project needs more time, we’ll tell you on the call.',
+    top: true,
+    a: 'Your preview is live within 3 business days of signing up and sending us your details. You tell us what to change, and we launch once you approve it.',
   },
   {
     q: 'What if I don’t have content or photos yet?',

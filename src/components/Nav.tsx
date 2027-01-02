@@ -5,7 +5,6 @@ import { ButtonLink, Container, Logo, SmartLink, StatusDot, WhatsApp } from './u
 
 const links = [
   { href: '/#work', label: 'Work' },
-  { href: '/#services', label: 'Services' },
   { href: '/how-it-works', label: 'How it works' },
   { href: '/#pricing', label: 'Pricing' },
   { href: '/faq', label: 'FAQ' },

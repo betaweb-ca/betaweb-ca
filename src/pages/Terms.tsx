@@ -1,16 +1,17 @@
 import LegalPage from '../components/LegalPage'
-import { PLANS } from '../lib/plans'
+import { PLANS, SETUP_FEE, SETUP_MONTHS } from '../lib/plans'
 import { EMAIL, WHATSAPP_DISPLAY } from '../lib/site'
 
 // When these terms change, update this date and TERMS_VERSION in src/lib/plans.ts.
-const UPDATED = 'December 28, 2026'
+const UPDATED = 'January 2, 2027'
 const { basic, premium } = PLANS
 
 const keyTerms: [string, string][] = [
   ['Price', `Basic $${basic.monthly} CAD a month, Premium $${premium.monthly} CAD a month, plus GST/HST`],
-  ['Contract', 'Month to month. No minimum term'],
+  ['Setup fee', `$${SETUP_FEE} CAD plus GST/HST, once. Waived if you stay ${SETUP_MONTHS} months`],
+  ['Contract', 'Month to month'],
   ['Cancelling', 'Any time, online. Your plan ends at the end of the month you have paid for'],
-  ['Exit fee', 'None'],
+  ['Leaving early', `If we waived your setup fee and you leave within ${SETUP_MONTHS} months, the $${SETUP_FEE} is due. Nothing else is`],
 ]
 
 const sections: [string, string[]][] = [
@@ -22,7 +23,7 @@ const sections: [string, string[]][] = [
     `Both plans include a custom website design and build, hosting, SSL security, one domain name, a basic SEO setup, a contact form, minor changes and support. The Basic plan covers up to ${basic.pages} pages and the Premium plan up to ${premium.pages}. The design stage includes two rounds of revisions.`,
     'The Premium plan also includes one mailbox at your domain and the search and AI setup listed on our pricing page. That setup helps search engines and AI tools read your website. It does not guarantee that they will show or recommend it.',
     'Minor changes are small updates to pages you already have, such as text, photos, prices or opening hours. New pages, new features and redesigns are not minor changes.',
-    'Larger work, such as an online store, new features or custom software, is quoted separately and starts only after you approve the price. Launch dates we give are estimates.',
+    'Larger work, such as an online store, new features or custom software, is quoted separately and starts only after you approve the price. Your first preview will be ready within 3 business days of you subscribing and sending us the details we ask for. Launch dates we give are estimates.',
   ]],
   ['What we need from you', [
     'Please send content, feedback and approvals in reasonable time, and keep your contact and payment details current. Waiting on these can delay your launch, but does not pause billing.',
@@ -30,8 +31,14 @@ const sections: [string, string[]][] = [
   ['Payment', [
     `The Basic plan costs $${basic.monthly} CAD a month and the Premium plan $${premium.monthly} CAD a month. You authorize us to charge your payment method through Stripe on the day you subscribe and every month after that until the plan ends. GST/HST and any other tax we must charge are added to that price.`,
   ]],
+  ['Setup fee', [
+    `Setting up your website costs $${SETUP_FEE} CAD plus tax, once. This covers the design, the build and the first year of your domain name. When you subscribe, you choose to pay it then or to have us waive it.`,
+    `We waive it as an offer for clients who stay at least ${SETUP_MONTHS} months from the day they subscribe. You can still cancel at any time. If your plan ends before ${SETUP_MONTHS} months because you cancel, because payments stay unpaid, or because you seriously break these terms, the setup fee becomes due. We will send you an invoice, payable within 14 days.`,
+    'You do not owe a waived setup fee if we end the plan for any other reason, or if you end it because we seriously failed to deliver it, as described under “Refunds”.',
+    'If you subscribed before January 2, 2027, this section does not apply to you.',
+  ]],
   ['Contract length', [
-    'Your plan runs month to month and renews each month until you cancel. There is no minimum term and no exit fee.',
+    'Your plan runs month to month and renews each month until you cancel. If we waived your setup fee, the “Setup fee” section explains what is due if you leave early.',
     'If you subscribed before December 28, 2026, the minimum term you agreed to then still applies unless we tell you otherwise.',
   ]],
   ['Cancelling', [
@@ -40,7 +47,7 @@ const sections: [string, string[]][] = [
   ]],
   ['Refunds', [
     'Payments are not refundable, except as these terms or the law require.',
-    'If we seriously fail to deliver the plan and do not fix it within 30 days of you telling us in writing, you may end the plan straight away. You will owe no further monthly payments, and we will refund the unused part of the month you have paid for.',
+    'If we seriously fail to deliver the plan and do not fix it within 30 days of you telling us in writing, you may end the plan straight away. You will owe no further monthly payments, and we will refund the unused part of the month you have paid for. If we never delivered your website, we will also refund any setup fee you paid.',
   ]],
   ['Late or failed payments', [
     'If a payment fails, Stripe may try it again and we will ask you to update your payment method. If it is still unpaid after at least 7 days’ notice, we may pause your website and our work until it is paid. Pausing does not cancel the plan.',
@@ -51,7 +58,9 @@ const sections: [string, string[]][] = [
   ['Ownership', [
     'Your name, logo, text, images and other materials stay yours. You give us permission to use them to build, host and support your website.',
     'We own the website’s design, code and tools, and you may use them for your website while your plan is active. If you want to keep the website itself after your plan ends, ask us for a buyout quote.',
-    'We register your domain name for your business. Once any amounts owing are paid, we will transfer it to you when you ask. For 30 days after your plan ends you can also ask for a copy of your text and images.',
+    `We register your domain name for your business and renew it while your plan is active. We will transfer it to you when you ask, once you have been on a plan for ${SETUP_MONTHS} months or have paid the setup fee, and any other amounts owing are paid. A domain you already owned always stays yours.`,
+    'If you subscribed before January 2, 2027, we will transfer your domain when you ask, once any amounts owing are paid.',
+    'For 30 days after your plan ends you can also ask for a copy of your text and images.',
     'If your plan includes a mailbox, ask us within the same 30 days to hand over the account or help you export your messages. After a handover, you pay the email provider directly.',
   ]],
   ['Acceptable use', [

@@ -1,6 +1,6 @@
 import { faqs } from '../content/faqs'
 import { posts } from '../content/posts'
-import { FROM_PRICE, PLAN_LIST } from './plans'
+import { FROM_PRICE, PLAN_LIST, SETUP_FEE } from './plans'
 import { EMAIL, WHATSAPP_NUMBER } from './site'
 
 export const SITE_URL = 'https://betaweb.ca'
@@ -63,7 +63,7 @@ export const pages: PageMeta[] = [
   {
     path: '/',
     title: `Betaweb | Small business web design in Canada, from $${FROM_PRICE}/month`,
-    description: `Betaweb designs, builds and hosts websites for small businesses across Canada. From $${FROM_PRICE} a month with domain, hosting and minor changes. No minimum term.`,
+    description: `Betaweb designs, builds and hosts websites for small businesses across Canada. Free setup, then from $${FROM_PRICE} a month. Terms apply.`,
     jsonLd: [
       { '@type': 'WebSite', name: 'Betaweb', url: `${SITE_URL}/`, publisher: { '@id': ORG_ID } },
       service,
@@ -71,19 +71,19 @@ export const pages: PageMeta[] = [
   },
   {
     path: '/get-started',
-    title: 'Get your small business website started today | Betaweb',
-    description: `Tell us about your business and we’ll call you today to start your website. From $${FROM_PRICE} a month, all in. No payment needed to talk to us.`,
+    title: 'Get your small business website started | Betaweb',
+    description: `Tell us about your business and we’ll call you the same business day. From $${FROM_PRICE} a month plus tax. No payment needed to talk to us.`,
   },
   {
     path: '/how-it-works',
     title: 'How it works: from first call to live website | Betaweb',
-    description: 'See each step of building your small business website, from the first call to launch in 2–3 weeks, and what we check before it goes live.',
+    description: 'See each step of building your small business website, from the first call to a live preview within 3 business days, and what we check before it goes live.',
     jsonLd: [breadcrumbs(['Home', '/'], ['How it works', '/how-it-works'])],
   },
   {
     path: '/faq',
-    title: 'Website plan questions: price, cancelling, ownership | Betaweb',
-    description: 'Straight answers about our website plans for Canadian small businesses: what they cost, what’s included, how to cancel and what you keep.',
+    title: 'Website plan questions: price, setup and timing | Betaweb',
+    description: 'Straight answers about our website plans for Canadian small businesses: what they cost, what’s included and how soon you see your website.',
     jsonLd: [
       breadcrumbs(['Home', '/'], ['Questions', '/faq']),
       {
@@ -101,7 +101,7 @@ export const pages: PageMeta[] = [
   {
     path: '/web-design-toronto',
     title: `Toronto web design for small businesses, from $${FROM_PRICE}/month | Betaweb`,
-    description: `Custom websites for Toronto and GTA small businesses. See our Toronto work, what’s included and what it costs. From $${FROM_PRICE} a month, no minimum term.`,
+    description: `Custom websites for Toronto and GTA small businesses. See our Toronto work, what’s included and what it costs. From $${FROM_PRICE} a month plus tax.`,
     jsonLd: [
       { ...service, areaServed: { '@type': 'City', name: 'Toronto' } },
       breadcrumbs(['Home', '/'], ['Areas we serve', '/web-design-canada'], ['Toronto', '/web-design-toronto']),
@@ -139,14 +139,14 @@ export const pages: PageMeta[] = [
   {
     path: '/join',
     title: 'Choose your website plan | Betaweb',
-    description: 'Pick a plan, pay your first month and we’ll start on your website. No setup fee, no contract.',
+    description: `Pick a plan and we’ll start on your website. The $${SETUP_FEE} setup fee is waived. Terms apply.`,
     noindex: true,
     preview: true,
   },
   ...PLAN_LIST.map((p): PageMeta => ({
     path: `/join/${p.id}`,
     title: `Start your ${p.name} website | Betaweb`,
-    description: `$${p.monthly} CAD a month plus tax, for a website of up to ${p.pages} pages. No setup fee, no contract.`,
+    description: `$${p.monthly} CAD a month plus tax, for a website of up to ${p.pages} pages. Setup fee waived. Terms apply.`,
     noindex: true,
     preview: true,
   })),

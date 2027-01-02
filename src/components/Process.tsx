@@ -9,27 +9,21 @@ const steps: { when: string; title: string; body: string; you: string }[] = [
     you: 'A short form and a 30-minute call',
   },
   {
-    when: 'Week 1',
-    title: 'Custom design',
-    body: 'We design a custom mockup for your brand, not a template anyone else can buy. You see it before we build a thing.',
+    when: 'Within 3 business days',
+    title: 'Your live preview',
+    body: 'We design and build your website around your brand, not a template anyone else can buy. Once you have signed up and sent us your details, your preview is live within 3 business days.',
     you: 'Send us your logo and photos, if you have them',
   },
   {
-    when: 'Weeks 1–2',
+    when: 'After your preview',
     title: 'Revisions',
     body: 'Two rounds of revisions to make sure everything looks and feels exactly right.',
     you: 'Tell us what to change',
   },
   {
-    when: 'Week 2',
-    title: 'Build',
-    body: 'We build it fast, mobile-first and SEO-ready, with your contact form and instant enquiry alerts wired in.',
-    you: 'Nothing',
-  },
-  {
-    when: 'Weeks 2–3',
+    when: 'When you approve',
     title: 'Launch',
-    body: 'We handle the domain, DNS and go-live checklist. You just say go.',
+    body: 'We handle the domain, DNS and go-live checklist, and test your contact form and enquiry alerts. You just say go.',
     you: 'Say go',
   },
   {
@@ -52,7 +46,7 @@ export function ProcessSummary() {
             to live.
           </h2>
           <p className="mt-6 max-w-[40ch] text-[17px] leading-relaxed text-paper/60">
-            Most websites go live within 2–3 weeks of our first call. You see the design before we build.
+            Your website preview is live within 3 business days. You tell us what to change, then we launch.
           </p>
         </Reveal>
         <Reveal delay={100} className="lg:col-span-6 lg:col-start-7">
@@ -115,8 +109,8 @@ export default function Process() {
               to live.
             </h2>
             <p className="mt-7 max-w-[40ch] text-[17px] leading-relaxed text-paper/60">
-              Most websites go live within 2–3 weeks of our first call. You see the design before we build, and we
-              handle every technical step.
+              Your website preview is live within 3 business days. You tell us what to change, and we handle every
+              technical step.
             </p>
           </Reveal>
         </div>

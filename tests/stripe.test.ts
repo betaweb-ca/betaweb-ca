@@ -105,7 +105,7 @@ describe('POST /api/checkout', () => {
   })
 
   for (const [plan, cents] of [['basic', 4900], ['premium', 9900]] as const) {
-    it(`starts the ${plan} plan month to month with no trial or minimum term`, async () => {
+    it(`starts the ${plan} plan month to month, with the setup fee waived`, async () => {
       let params: Stripe.Checkout.SessionCreateParams | undefined
       const stripe = makeMockStripe({
         createSession: async (p) => {
@@ -125,10 +125,35 @@ describe('POST /api/checkout', () => {
       assert.equal(params?.metadata?.plan, plan)
       assert.equal(params?.subscription_data?.metadata?.minimum_months, undefined)
       assert.equal(params?.subscription_data?.trial_end, undefined)
-      assert.match(JSON.stringify(params?.custom_text), /No minimum term.*betaweb\.ca\/terms/)
+      assert.equal(params?.subscription_data?.metadata?.setup, 'waived')
+      assert.equal(params?.subscription_data?.metadata?.setup_fee, '249')
+      assert.equal(params?.subscription_data?.metadata?.setup_months, '6')
+      // The condition must be in the text people agree to before paying.
+      assert.match(JSON.stringify(params?.custom_text?.terms_of_service_acceptance), /betaweb\.ca\/terms.*\$249.*6 months/)
       assert.equal('payment_method_types' in (params ?? {}), false)
     })
   }
+
+  it('charges setup once, with no early-exit record, when the customer pays for it', async () => {
+    let params: Stripe.Checkout.SessionCreateParams | undefined
+    const stripe = makeMockStripe({
+      createSession: async (p) => {
+        params = p as Stripe.Checkout.SessionCreateParams
+        return { url: 'https://checkout.stripe.com/c/pay/cs_test_x' }
+      },
+    })
+    await handleCheckout(request({ plan: 'basic', setup: 'paid' }), { stripe, config: makeConfig() })
+    const setup = params?.line_items?.[1].price_data
+    assert.equal(setup?.unit_amount, 24900)
+    assert.equal(setup?.recurring, undefined)
+    assert.equal(params?.subscription_data?.metadata?.setup, 'paid')
+    assert.equal(params?.subscription_data?.metadata?.setup_fee, undefined)
+  })
+
+  it('rejects an unknown setup choice', async () => {
+    const res = await handleCheckout(request({ plan: 'basic', setup: 'none' }), { stripe: makeMockStripe({}), config: makeConfig() })
+    assert.equal(res.status, 400)
+  })
 
   it('rejects an unknown plan', async () => {
     const res = await handleCheckout(request({ plan: 'free' }), { stripe: makeMockStripe({}), config: makeConfig() })

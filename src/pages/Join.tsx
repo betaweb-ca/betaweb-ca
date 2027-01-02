@@ -1,8 +1,9 @@
 import { Link, useParams } from 'react-router'
 import CheckoutNotice from '../components/CheckoutNotice'
+import { SetupNote, SetupPrice } from '../components/SetupOffer'
 import SignUpButton from '../components/SignUpButton'
 import { Check, Container, Logo, TextLink, WhatsApp } from '../components/ui'
-import { PLAN_LIST, PLANS, isPlanId, type Plan } from '../lib/plans'
+import { PLAN_LIST, PLANS, SETUP_FEE, isPlanId, type Plan } from '../lib/plans'
 import { DRAFTS, whatsappLink } from '../lib/site'
 import NotFound from './NotFound'
 
@@ -18,6 +19,9 @@ function PlanCard({ plan, single }: { plan: Plan; single: boolean }) {
           <span className="block text-[14px] text-ink/60">CAD, plus tax</span>
         </span>
       </p>
+      <p className="mt-5 text-[16.5px] font-medium">
+        <SetupPrice />
+      </p>
       <ul className="mt-8 grid gap-3 border-t border-ink/12 pt-6">
         {features.map((f) => (
           <li key={f} className="flex items-start gap-3 text-[15.5px]">
@@ -30,7 +34,14 @@ function PlanCard({ plan, single }: { plan: Plan; single: boolean }) {
       </ul>
       <div className="mt-8 lg:mt-auto lg:pt-8">
         <SignUpButton plan={plan.id} className="w-full justify-between !py-2 !pl-6 !pr-2 !text-[17px]">
-          {single ? 'Continue to payment' : `Choose ${plan.name}`}
+          {single ? 'Continue with free setup' : `Choose ${plan.name}, free setup`}
+        </SignUpButton>
+        <p className="mt-3 text-[14.5px] leading-relaxed text-ink/65">
+          <SetupNote />
+        </p>
+        <p className="mt-6 text-[15px]">Prefer to pay for setup and have no minimum stay?</p>
+        <SignUpButton plan={plan.id} setup="paid" variant="line" className="mt-2 w-full justify-between">
+          Pay ${SETUP_FEE} setup instead
         </SignUpButton>
       </div>
     </section>
@@ -58,7 +69,7 @@ export default function Join() {
               {plan ? `Start your ${plan.name} website.` : 'Choose your plan.'}
             </h1>
             <p className="mt-5 max-w-[44ch] text-[17px] leading-[1.6] text-ink/70">
-              Pay your first month and we’ll start on your website. No setup fee, no contract.
+              Choose how you’d like to start, and your preview is live within 3 business days of sending us your details.
             </p>
             {plan && (
               <p className="mt-5 text-[15.5px]">

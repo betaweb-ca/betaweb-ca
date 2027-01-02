@@ -54,9 +54,21 @@ export const PLANS: Record<PlanId, Plan> = {
 export const PLAN_LIST: Plan[] = [PLANS.basic, PLANS.premium]
 export const FROM_PRICE = PLANS.basic.monthly
 
+/**
+ * One-time setup fee in dollars. Clients choose at checkout: pay it, or have it waived by staying SETUP_MONTHS.
+ * Keep both choices on offer, because the crossed-out price must be one people can really pay.
+ */
+export const SETUP_FEE = 249
+export const SETUP_MONTHS = 6
+export type SetupChoice = 'waived' | 'paid'
+
+export function isSetupChoice(value: unknown): value is SetupChoice {
+  return value === 'waived' || value === 'paid'
+}
+
 export function isPlanId(value: unknown): value is PlanId {
   return value === 'basic' || value === 'premium'
 }
 
 /** Recorded on every subscription. Change it together with the date in src/pages/Terms.tsx. */
-export const TERMS_VERSION = '2026-12-28'
+export const TERMS_VERSION = '2027-01-02'
