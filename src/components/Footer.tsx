@@ -4,6 +4,7 @@ import { Logo, SmartLink, StatusDot } from './ui'
 
 const footerLinks = [
   { href: '/#work', label: 'Work' },
+  { href: '/#services', label: 'Services' },
   { href: '/#pricing', label: 'Pricing' },
   { href: '/how-it-works', label: 'How it works' },
   { href: '/faq', label: 'FAQ' },

@@ -14,7 +14,7 @@ export default function Pricing() {
           <Reveal className="lg:col-span-7">
             <Eyebrow>Pricing</Eyebrow>
             <h2 className="mt-3 text-[clamp(2rem,3.6vw,3.125rem)] font-medium leading-[1.05] tracking-[-0.035em]">
-              One simple monthly price.
+              A whole website, all in.
             </h2>
           </Reveal>
           <Reveal delay={120} className="lg:col-span-4 lg:col-start-9">
@@ -113,18 +113,6 @@ export default function Pricing() {
             </TextLink>
           </div>
         </div>
-
-        <p id="services" className="mt-12 border-t border-ink/15 pt-8 text-[17px] text-ink/70 sm:mt-16">
-          Need an online store or custom software? We build those too.{' '}
-          <a
-            href={whatsappLink(DRAFTS.biggerProject)}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-ink underline decoration-ink/30 underline-offset-4 hover:decoration-ink"
-          >
-            Tell us about your project
-          </a>
-        </p>
       </Container>
     </section>
   )

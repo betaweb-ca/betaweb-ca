@@ -2,7 +2,8 @@ import alphanixDesktop from '../assets/work/alphanix-desktop.webp'
 import alphanixMobile from '../assets/work/alphanix-mobile.webp'
 import ravgunDesktop from '../assets/work/ravgun-desktop.webp'
 import ravgunMobile from '../assets/work/ravgun-mobile.webp'
-import { ArrowUpRight, Container, Eyebrow, Lock, Reveal, TextLink } from './ui'
+import { FROM_PRICE } from '../lib/plans'
+import { ArrowUpRight, ButtonLink, Container, Eyebrow, Lock, Reveal, TextLink } from './ui'
 
 type Project = {
   name: string
@@ -38,7 +39,7 @@ const projects: Project[] = [
     location: 'Canada',
     title: 'A clear, welcoming website for a Canadian CPA firm.',
     body: 'It explains six services in plain words, and makes it easy to book a free consultation or start a WhatsApp chat.',
-    scope: ['Custom design', 'Booking + WhatsApp'],
+    scope: ['Custom design', 'Next.js', 'Booking + WhatsApp'],
     desktop: ravgunDesktop,
     mobile: ravgunMobile,
   },
@@ -95,12 +96,13 @@ export default function Work() {
           <Reveal className="lg:col-span-7">
             <Eyebrow tone="light">Recent work</Eyebrow>
             <h2 className="mt-3 text-[clamp(2rem,3.6vw,3.125rem)] font-medium leading-[1.05] tracking-[-0.035em]">
-              Websites we’ve built.
+              Real sites.{' '}
+              Real clients.
             </h2>
           </Reveal>
           <Reveal delay={120} className="lg:col-span-4 lg:col-start-9">
             <p className="max-w-[40ch] text-[17px] leading-relaxed text-paper/60">
-              Both are live, so have a look around.
+              Designed and built by us, and live right now. Click through and have a look around.
             </p>
           </Reveal>
         </div>
@@ -144,6 +146,19 @@ export default function Work() {
           })}
         </div>
 
+        <Reveal className="mt-32 hidden items-center justify-between gap-6 rounded-[24px] border border-paper/12 p-9 sm:flex">
+          <div>
+            <p className="text-[clamp(1.6rem,2.6vw,2.25rem)] font-medium leading-tight tracking-[-0.04em]">
+              Your business could be next.
+            </p>
+            <p className="mt-2 text-[15.5px] text-paper/55">
+              We build it free. From ${FROM_PRICE} a month plus tax.
+            </p>
+          </div>
+          <ButtonLink href="/get-started" variant="signal" className="shrink-0">
+            Get started
+          </ButtonLink>
+        </Reveal>
       </Container>
     </section>
   )

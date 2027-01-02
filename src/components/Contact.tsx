@@ -35,7 +35,8 @@ export default function Contact() {
             <Reveal>
               <Eyebrow tone="light">Contact</Eyebrow>
               <h2 className="mt-3 text-[clamp(2rem,3.6vw,3.125rem)] font-medium leading-[1.05] tracking-[-0.035em]">
-                Tell us about your business.
+                Bring us the problem.{' '}
+                We’ll bring the plan.
               </h2>
               <div className="lg:hidden">
                 <p className="mt-5 max-w-[42ch] text-[17px] leading-relaxed text-paper/60">
