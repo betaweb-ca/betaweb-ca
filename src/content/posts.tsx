@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
 import { Link } from 'react-router'
-import { PLANS, SETUP_FEE } from '../lib/plans'
+import { PLANS } from '../lib/plans'
 
 export type Post = {
   slug: string
@@ -59,7 +59,7 @@ export const posts: Post[] = [
         <p>
           A <Ext href="https://bildz.com/website-cost/">comparison of designers in and around Kelowna</Ext> found plans with
           no upfront fee at $59 to $299 a month. Our own plans are {money(basic.monthly)} for up to {basic.pages} pages and{' '}
-          {money(premium.monthly)} for up to {premium.pages}, with the {money(SETUP_FEE)} setup fee waived. Some plans with a
+          {money(premium.monthly)} for up to {premium.pages}, with the website built free. Some plans with a
           12-month minimum start at <Ext href="https://www.brianbusiness.com/websites">$89</Ext> or{' '}
           <Ext href="https://www.itspaul.ca/subscription-websites">$150</Ext> a month for up to four or five pages. When you compare plans, check three things: how many pages you
           get, whether changes are included, and how long you are committed.
@@ -118,22 +118,23 @@ export const posts: Post[] = [
           Before tax. Our figures use our free setup offer. The one-time examples assume a $2,500 build and a $20-a-year domain, plus either $20 a month for
           hosting or a $100-a-month care plan that includes hosting. Put your own quotes in their place.
         </p>
-        <h2>When paying upfront is better</h2>
-        <ul>
-          <li>You want to own the design and code from the start.</li>
-          <li>Your content rarely changes, or someone on your team can update the site.</li>
-          <li>You expect to keep the same website for many years.</li>
-        </ul>
         <h2>When a monthly plan is better</h2>
         <ul>
           <li>You are starting out and want to keep your cash.</li>
           <li>You want hosting, security and small changes handled by one company.</li>
           <li>You want to be able to stop if it isn’t working for you.</li>
         </ul>
-        <h2>The catch to check on any monthly plan</h2>
+        <h2>When paying upfront is better</h2>
+        <ul>
+          <li>You want to own the design and code from the start.</li>
+          <li>Your content rarely changes, or someone on your team can update the site.</li>
+          <li>You expect to keep the same website for many years.</li>
+        </ul>
+        <h2>What to ask about any monthly plan</h2>
         <p>
           On most monthly plans, ours included, the website goes offline when you stop paying. Ask what
-          you keep, and look for a minimum term. Twelve months is common.
+          you keep, whether there is a minimum term, and what happens if you leave early. Our answers are in{' '}
+          <Link to="/terms">our terms</Link>.
         </p>
       </>
     ),
@@ -182,6 +183,12 @@ export const posts: Post[] = [
           In Canada, advertising a price that people can’t actually get because of mandatory fees is known as{' '}
           <Ext href="https://competition-bureau.canada.ca/en/node/662">drip pricing</Ext>, and the Competition Bureau warns
           businesses against it.
+        </p>
+        <h2>How ours works</h2>
+        <p>
+          We build your website free, and you pay {money(basic.monthly)} or {money(premium.monthly)} a month plus tax for us to
+          run it and look after it. That monthly plan is how we get paid. The design and code stay with us unless you buy the
+          website, and <Link to="/terms">our terms</Link> cover the rest.
         </p>
       </>
     ),

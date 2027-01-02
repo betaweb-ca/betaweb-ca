@@ -4,7 +4,7 @@ import { formatDate, posts } from '../content/posts'
 
 export default function Blog() {
   return (
-    <ArticlePage title="Website advice for small businesses" intro="Straight answers on cost, ownership, Google and AI search, written for business owners in Canada.">
+    <ArticlePage title="Website advice for small businesses" intro="Plain advice on cost, ownership, Google and AI search, written for business owners in Canada.">
       <ul className="border-t border-ink/15">
         {posts.map((p) => (
           <li key={p.slug} className="border-b border-ink/15">

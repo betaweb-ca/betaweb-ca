@@ -1,4 +1,4 @@
-import { PLANS, SETUP_FEE } from '../lib/plans'
+import { PLANS } from '../lib/plans'
 
 const { basic, premium } = PLANS
 
@@ -13,17 +13,22 @@ export const faqs: Faq[] = [
     a: 'Fill in the short form on our Get started page. We call you the same business day, or the next one if it is after 6 p.m. or a weekend. You don’t pay anything until you are ready to go ahead.',
   },
   {
-    q: 'Will you keep calling me?',
-    a: 'No. You get one discovery call, where we explain what we do and hear what you need. If it is not for you, we won’t keep calling.',
+    q: 'What happens on the call?',
+    a: 'We start with one friendly call to hear what you need. If it’s not for you, that’s completely fine and we’ll leave it there.',
   },
   {
     q: 'How much does a website cost with Betaweb?',
     top: true,
-    a: `The Basic plan is $${basic.monthly} a month for up to ${basic.pages} pages. The Premium plan is $${premium.monthly} a month for up to ${premium.pages} pages. The $${SETUP_FEE} setup fee is waived. Prices are in Canadian dollars, plus GST/HST.`,
+    a: `We build it free, then it’s $${basic.monthly} a month for Basic (up to ${basic.pages} pages) or $${premium.monthly} a month for Premium (up to ${premium.pages} pages). That covers your domain, hosting and small changes. Prices are in Canadian dollars, plus GST/HST.`,
   },
   {
-    q: 'Why is the setup free?',
-    a: `We would rather build a long relationship than ask for a big payment on day one. So we design and build your website and cover the first year of your domain, and you pay for hosting and maintenance.`,
+    q: 'Why do you build it free?',
+    a: 'A big bill upfront stops a lot of small businesses from getting a good website. So we don’t send one. We build it free, and the monthly plan is how we get paid.',
+  },
+  {
+    q: 'Can I cancel any time?',
+    top: true,
+    a: 'Yes. Plans are month to month and you can cancel online. Your website stays up until the end of the month you have paid for, then goes offline. Your logo, text and photos are always yours, and your domain can move with you. The design and code stay with us, and you can ask for a quote to buy the website. The full details are in our Website Plan Terms.',
   },
   {
     q: 'What do you need from me?',
@@ -31,15 +36,15 @@ export const faqs: Faq[] = [
   },
   {
     q: 'What is the difference between Basic and Premium?',
-    a: `Both include design, hosting, your domain name, SSL security, minor changes and a basic SEO setup. Premium adds two more pages, a custom mailbox such as info@yourbusiness.ca, and a fuller setup for Google, ChatGPT and other AI tools.`,
+    a: 'Both include a custom design, your domain, hosting, security and small changes. Premium adds two more pages, your own email address such as info@yourbusiness.ca, and a fuller setup for Google and AI search. That means business details labelled for search engines, a sitemap sent to Google, link previews and a summary file for AI tools.',
   },
   {
     q: 'Do you look after my domain name?',
-    a: 'Yes. We register it for your business, cover the first year as part of setup, and renew it while you are on a plan. If you already own a domain, it stays in your account and we connect it.',
+    a: 'Yes. We register it for your business and renew it while you are on a plan. If you already own a domain, it stays in your account and we connect it.',
   },
   {
-    q: 'What counts as a minor change?',
-    a: 'Small updates to pages you already have, such as text, photos, prices or opening hours. New pages, new features and redesigns are quoted first, so you always know the price before we start.',
+    q: 'What counts as a small change?',
+    a: 'Updates to pages you already have, such as text, photos, prices or opening hours. For new pages, new features or a redesign, we give you a price first and you decide.',
   },
   {
     q: 'Do I get a business email address?',
@@ -51,16 +56,16 @@ export const faqs: Faq[] = [
   },
   {
     q: 'Will my website show up on Google?',
-    a: 'We build every page so Google can read it, with clear titles, headings and fast loading. Nobody can honestly promise a ranking. Your competition, your reviews and your Google Business Profile matter too.',
+    a: 'We build every page so Google can read it, with clear titles, headings and fast loading. Where you rank also depends on your competition, your reviews and your Google Business Profile, so we can’t promise a position. We do give you a strong start.',
   },
   {
     q: 'Can ChatGPT and other AI tools find my business?',
-    a: 'On Premium, we let AI search crawlers in, mark up your business details and add an llms.txt file that summarizes your business. This makes your website easier for AI tools to read. It does not guarantee they will mention you.',
+    a: 'We can make it much easier for them. On Premium, we let AI search tools read your website, label your business details and add a short summary file written for them. Whether they mention you is up to them.',
   },
   {
-    q: 'How long until my website is live?',
+    q: 'How soon will I see my website?',
     top: true,
-    a: 'Your preview is live within 3 business days of signing up and sending us your details. You tell us what to change, and we launch once you approve it.',
+    a: 'You see your website within 3 business days of signing up and sending us your details. You tell us what to change, and we launch once you’re happy.',
   },
   {
     q: 'What if I don’t have content or photos yet?',

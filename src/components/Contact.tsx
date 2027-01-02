@@ -35,15 +35,14 @@ export default function Contact() {
             <Reveal>
               <Eyebrow tone="light">Contact</Eyebrow>
               <h2 className="mt-3 text-[clamp(2rem,3.6vw,3.125rem)] font-medium leading-[1.05] tracking-[-0.035em]">
-                Bring us the problem.{' '}
-                We’ll bring the plan.
+                Tell us about your business.
               </h2>
               <div className="lg:hidden">
                 <p className="mt-5 max-w-[42ch] text-[17px] leading-relaxed text-paper/60">
                   Fill in our short form and we’ll call you the same business day. Or reach us right now.
                 </p>
                 <ButtonLink href="/get-started" variant="signal" className="mt-7 w-full justify-between !py-2 !pl-6 !pr-2 !text-[16px]">
-                  Get started today
+                  Get started
                 </ButtonLink>
                 <div className="mt-3 grid grid-cols-2 gap-3 text-[16px] font-medium">
                   <a href={`tel:+${WHATSAPP_NUMBER}`} className="rounded-full border border-paper/20 py-3.5 text-center">
@@ -60,8 +59,7 @@ export default function Contact() {
                 </div>
               </div>
               <p className="mt-8 hidden max-w-[42ch] text-[17px] leading-relaxed text-paper/60 lg:block">
-                Tell us about your business and what you need. It goes straight to our WhatsApp, and a real person
-                replies within one business day.
+                Your message goes straight to our WhatsApp, and a real person replies within one business day.
               </p>
             </Reveal>
 

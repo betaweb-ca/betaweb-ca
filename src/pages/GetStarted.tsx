@@ -10,8 +10,8 @@ import { WHATSAPP_DISPLAY, whatsappLink } from '../lib/site'
 
 const steps: [string, string][] = [
   ['Tell us about your business', 'It takes about a minute. You don’t need a card.'],
-  ['We call you the same business day', 'One discovery call to explain what we do and hear what you need. No repeat calls, promise.'],
-  ['We get to work', 'Once you’re happy to go ahead, you pay your first month and we start your design.'],
+  ['We call you the same business day', 'One friendly call to hear what you need and answer your questions.'],
+  ['We get to work', 'Once you’re happy to go ahead, you pay your first month and we build your website free.'],
 ]
 
 const inputStyle =
@@ -188,8 +188,7 @@ export default function GetStarted() {
                       {status === 'sending' ? 'Sending…' : 'Call me today'}
                     </button>
                     <p className="mt-4 text-[16px] leading-relaxed">
-                      <span className="font-medium">One call, that’s a promise.</span> We call to explain what we do and hear what you
-                      need. If it’s not for you, we won’t keep calling.
+                      One friendly call, no pressure. If it’s not for you, that’s completely fine.
                     </p>
                     <p className="mt-3 text-[14px] leading-relaxed text-ink/60">
                       We use these details only to talk to you about your website.{' '}

@@ -58,7 +58,7 @@ export default function FAQ() {
           <Reveal className="lg:sticky lg:top-32">
             <Eyebrow>FAQ</Eyebrow>
             <h2 className="mt-3 text-[clamp(2rem,3.6vw,3.125rem)] font-medium leading-[1.05] tracking-[-0.035em]">
-              Straight answers.
+              Good questions.
             </h2>
             <p className="mt-6 max-w-[34ch] text-[17px] leading-relaxed text-ink/60">
               Something we didn’t cover?{' '}

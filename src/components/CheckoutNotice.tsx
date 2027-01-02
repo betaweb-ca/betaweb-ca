@@ -32,12 +32,12 @@ export default function CheckoutNotice() {
         </span>
         <div className="min-w-0 flex-1">
           <p className="text-[17px] font-medium tracking-[-0.02em]">
-            {success ? 'You’re in. Welcome to Betaweb!' : 'Checkout cancelled. No charge was made.'}
+            {success ? 'You’re in. Welcome to Betaweb!' : 'No problem. You haven’t been charged.'}
           </p>
           <p className="mt-1 text-[14.5px] leading-relaxed text-paper/60">
             {success
               ? 'Payment received. We’ll message you within one business day with the next step.'
-              : 'Have a question before signing up? We’re happy to help.'}{' '}
+              : 'Have a question first? We’re happy to help.'}{' '}
             <a
               href={whatsappLink(success ? DRAFTS.justSignedUp : DRAFTS.signupCancelled)}
               target="_blank"

@@ -5,7 +5,7 @@ const steps: { when: string; title: string; body: string; you: string }[] = [
   {
     when: 'Day 1',
     title: 'Discovery call',
-    body: 'Fill in our short form and we call you the same business day. We take about 30 minutes to learn about your business, your customers and your brand. No pressure, no jargon.',
+    body: 'Fill in our short form and we call you the same business day. We take about 30 minutes to learn about your business, your customers and your brand. ',
     you: 'A short form and a 30-minute call',
   },
   {
@@ -29,9 +29,15 @@ const steps: { when: string; title: string; body: string; you: string }[] = [
   {
     when: 'Every month after',
     title: 'Ongoing care',
-    body: 'Hosting, security, domain renewal and minor changes, all part of your monthly plan. Just message us.',
+    body: 'Hosting, security, domain renewal and small changes, all part of your monthly plan. Just message us.',
     you: 'Message us when something changes',
   },
+]
+
+const summary: [string, string][] = [
+  ['Talk', 'Tell us about your business in a short form. We call you the same business day.'],
+  ['See it', 'Your website is ready to review within 3 business days of signing up and sending us your details.'],
+  ['Go live', 'Tell us what to change. When you’re happy, we launch it and look after it.'],
 ]
 
 /** Homepage section: the steps at a glance. The full version is on /how-it-works. */
@@ -42,19 +48,18 @@ export function ProcessSummary() {
         <Reveal className="lg:col-span-5">
           <Eyebrow tone="light">Process</Eyebrow>
           <h2 className="mt-3 text-[clamp(2rem,3.6vw,3.125rem)] font-medium leading-[1.05] tracking-[-0.035em]">
-            From first call <br />
-            to live.
+            Three easy steps.
           </h2>
           <p className="mt-6 max-w-[40ch] text-[17px] leading-relaxed text-paper/60">
-            Your website preview is live within 3 business days. You tell us what to change, then we launch.
+            A short form and one call from you. We do the rest.
           </p>
         </Reveal>
         <Reveal delay={100} className="lg:col-span-6 lg:col-start-7">
           <ol className="border-b border-paper/12">
-            {steps.map((s) => (
-              <li key={s.when} className="flex items-baseline justify-between gap-6 border-t border-paper/12 py-4">
-                <h3 className="text-[19px] font-medium tracking-[-0.025em] sm:text-[22px]">{s.title}</h3>
-                <p className="text-right text-[15px] text-paper/60">{s.when}</p>
+            {summary.map(([title, body]) => (
+              <li key={title} className="grid gap-x-8 gap-y-1.5 border-t border-paper/12 py-6 sm:grid-cols-[9rem_1fr]">
+                <h3 className="text-[22px] font-medium tracking-[-0.025em]">{title}</h3>
+                <p className="max-w-[44ch] text-[16.5px] leading-relaxed text-paper/65">{body}</p>
               </li>
             ))}
           </ol>
@@ -109,7 +114,7 @@ export default function Process() {
               to live.
             </h2>
             <p className="mt-7 max-w-[40ch] text-[17px] leading-relaxed text-paper/60">
-              Your website preview is live within 3 business days. You tell us what to change, and we handle every
+              You see your website within 3 business days of signing up and sending us your details. We handle every
               technical step.
             </p>
           </Reveal>

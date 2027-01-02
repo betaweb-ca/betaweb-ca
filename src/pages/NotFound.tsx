@@ -15,12 +15,12 @@ export default function NotFound() {
           This page is still in beta.
         </h1>
         <p className="mt-6 max-w-[40ch] text-[17px] leading-relaxed text-ink/60">
-          We couldn’t find what you were looking for. Head back home, or visit the existing clients page.
+          We couldn’t find what you were looking for. Head back home, or take a look at our plans.
         </p>
         <div className="mt-10 flex flex-wrap items-center gap-x-7 gap-y-4">
           <ButtonLink href="/">Back to home</ButtonLink>
-          <Link to="/clients" className="text-[15px] font-medium underline decoration-ink/30 underline-offset-4">
-            Existing Clients
+          <Link to="/#pricing" className="text-[15px] font-medium underline decoration-ink/30 underline-offset-4">
+            See our plans
           </Link>
         </div>
       </Container>

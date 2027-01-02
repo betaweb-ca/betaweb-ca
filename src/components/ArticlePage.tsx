@@ -13,10 +13,10 @@ export function PageEnd() {
           Need a website for your business?
         </h2>
         <p className="mt-5 max-w-[46ch] text-[17px] leading-relaxed text-paper/60">
-          We set it up free, then look after it from ${FROM_PRICE} a month plus tax. Get in touch and we’ll call you the same business day.
+          We build it free, then look after it from ${FROM_PRICE} a month plus tax. Cancel any time.
         </p>
         <ButtonLink href="/get-started" variant="signal" className="mt-8">
-          Get started today
+          Get started
         </ButtonLink>
         <Footer />
       </Container>

@@ -1,6 +1,6 @@
 import { faqs } from '../content/faqs'
 import { posts } from '../content/posts'
-import { FROM_PRICE, PLAN_LIST, SETUP_FEE } from './plans'
+import { FROM_PRICE, PLAN_LIST } from './plans'
 import { EMAIL, WHATSAPP_NUMBER } from './site'
 
 export const SITE_URL = 'https://betaweb.ca'
@@ -63,7 +63,7 @@ export const pages: PageMeta[] = [
   {
     path: '/',
     title: `Betaweb | Small business web design in Canada, from $${FROM_PRICE}/month`,
-    description: `Betaweb designs, builds and hosts websites for small businesses across Canada. Free setup, then from $${FROM_PRICE} a month.`,
+    description: `Betaweb designs, builds and hosts websites for small businesses across Canada. We build it free, then from $${FROM_PRICE} a month. Cancel any time.`,
     jsonLd: [
       { '@type': 'WebSite', name: 'Betaweb', url: `${SITE_URL}/`, publisher: { '@id': ORG_ID } },
       service,
@@ -83,7 +83,7 @@ export const pages: PageMeta[] = [
   {
     path: '/faq',
     title: 'Website plan questions: price, setup and timing | Betaweb',
-    description: 'Straight answers about our website plans for Canadian small businesses: what they cost, what’s included and how soon you see your website.',
+    description: 'Clear answers about our website plans for Canadian small businesses: what they cost, what’s included and how soon you see your website.',
     jsonLd: [
       breadcrumbs(['Home', '/'], ['Questions', '/faq']),
       {
@@ -110,7 +110,7 @@ export const pages: PageMeta[] = [
   {
     path: '/blog',
     title: 'Website advice for small businesses in Canada | Betaweb',
-    description: 'Straight answers for Canadian business owners on website costs, monthly plans, ownership, local Google rankings and AI search.',
+    description: 'Plain advice for Canadian business owners on website costs, monthly plans, ownership, local Google rankings and AI search.',
     jsonLd: [breadcrumbs(['Home', '/'], ['Blog', '/blog'])],
   },
   ...posts.map((p): PageMeta => ({
@@ -139,14 +139,14 @@ export const pages: PageMeta[] = [
   {
     path: '/join',
     title: 'Choose your website plan | Betaweb',
-    description: `Pick a plan and we’ll start on your website. The $${SETUP_FEE} setup fee is waived.`,
+    description: `Pick a plan and we’ll start on your website. We build it free, and you can cancel any time.`,
     noindex: true,
     preview: true,
   },
   ...PLAN_LIST.map((p): PageMeta => ({
     path: `/join/${p.id}`,
     title: `Start your ${p.name} website | Betaweb`,
-    description: `$${p.monthly} CAD a month plus tax, for a website of up to ${p.pages} pages. Setup fee waived.`,
+    description: `$${p.monthly} CAD a month plus tax, for a website of up to ${p.pages} pages. We build it free.`,
     noindex: true,
     preview: true,
   })),

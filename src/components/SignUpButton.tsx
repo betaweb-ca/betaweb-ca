@@ -1,21 +1,19 @@
 import { useEffect, useState, type ReactNode } from 'react'
 import { startCheckout } from '../lib/checkout'
-import type { PlanId, SetupChoice } from '../lib/plans'
+import type { PlanId } from '../lib/plans'
 import { DRAFTS, whatsappLink } from '../lib/site'
 import { ArrowUpRight } from './ui'
 
 /** Pill button that goes straight to Stripe checkout for one plan. Falls back to WhatsApp if checkout is unavailable. */
 export default function SignUpButton({
   plan,
-  setup = 'waived',
   children,
   variant = 'ink',
   className = '',
 }: {
   plan: PlanId
-  setup?: SetupChoice
   children: ReactNode
-  variant?: 'ink' | 'signal' | 'line'
+  variant?: 'ink' | 'signal'
   className?: string
 }) {
   const [status, setStatus] = useState<'idle' | 'loading' | 'error'>('idle')
@@ -29,7 +27,7 @@ export default function SignUpButton({
 
   const ink = variant === 'ink'
   const style = `group inline-flex items-center gap-3 rounded-full py-1.5 pl-5 pr-1.5 text-[15px] font-medium tracking-[-0.01em] transition-colors duration-300 ${
-    variant === 'line' ? 'border border-ink/25 hover:border-ink' : ink ? 'bg-ink text-paper hover:bg-ink-3' : 'bg-signal text-ink hover:bg-[#e2ff73]'
+    ink ? 'bg-ink text-paper hover:bg-ink-3' : 'bg-signal text-ink hover:bg-[#e2ff73]'
   } ${className}`
   const knob = (
     <span className={`grid size-8 shrink-0 place-items-center rounded-full ${ink ? 'bg-signal text-ink' : 'bg-ink text-signal'}`}>
@@ -57,7 +55,7 @@ export default function SignUpButton({
       onClick={async () => {
         setStatus('loading')
         try {
-          await startCheckout(plan, setup)
+          await startCheckout(plan)
         } catch {
           setStatus('error')
         }

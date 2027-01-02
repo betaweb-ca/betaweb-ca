@@ -1,7 +1,6 @@
 import { useState } from 'react'
 import { PLAN_LIST, PLANS, type PlanId } from '../lib/plans'
 import { DRAFTS, whatsappLink } from '../lib/site'
-import { SetupPrice } from './SetupOffer'
 import { ButtonLink, Check, Container, Eyebrow, Reveal, TextLink, WhatsApp } from './ui'
 
 export default function Pricing() {
@@ -15,12 +14,12 @@ export default function Pricing() {
           <Reveal className="lg:col-span-7">
             <Eyebrow>Pricing</Eyebrow>
             <h2 className="mt-3 text-[clamp(2rem,3.6vw,3.125rem)] font-medium leading-[1.05] tracking-[-0.035em]">
-              Free setup. One simple monthly price.
+              One simple monthly price.
             </h2>
           </Reveal>
           <Reveal delay={120} className="lg:col-span-4 lg:col-start-9">
             <p className="max-w-[40ch] text-[17px] leading-relaxed text-ink/60">
-              We design and build your website and set up your domain for free. You pay for hosting and maintenance.
+              We build your website free. You pay monthly for us to run it and look after it, and you can cancel any time.
             </p>
           </Reveal>
         </div>
@@ -63,9 +62,6 @@ export default function Pricing() {
                     <span className={`block text-[14px] ${dark ? 'text-paper/55' : 'text-ink/60'}`}>CAD, plus tax</span>
                   </span>
                 </p>
-                <p className={`mt-6 text-[16.5px] font-medium ${dark ? 'text-signal' : ''}`}>
-                  <SetupPrice />
-                </p>
 
                 <div className={`mt-7 border-t pt-7 ${dark ? 'border-paper/12' : 'border-ink/12'}`}>
                   {dark && <p className="mb-4 text-[15.5px] font-medium">Everything in {PLANS.basic.name}, plus:</p>}
@@ -98,7 +94,7 @@ export default function Pricing() {
         </Reveal>
 
         <div className="mt-5 flex flex-wrap items-center justify-between gap-x-8 gap-y-3 text-[14.5px] text-ink/65">
-          <p>We’ll call you the same business day. You pay only when you’re ready.</p>
+          <p>We’ll call you the same business day. You pay nothing until you’re ready to go ahead.</p>
           <div className="flex flex-wrap items-center gap-x-7 gap-y-3">
             <a
               href={whatsappLink(DRAFTS.planQuestion)}

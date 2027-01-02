@@ -1,42 +1,26 @@
 import alphanixMobile from '../assets/work/alphanix-mobile.webp'
 import ravgunDesktop from '../assets/work/ravgun-desktop.webp'
 import { FROM_PRICE } from '../lib/plans'
-import { SetupPrice } from './SetupOffer'
-import { ButtonLink, Container, Reveal, StatusDot, TextLink } from './ui'
-
-const facts = [
-  { k: `$${FROM_PRICE}/mo`, v: 'Hosting, maintenance and minor changes, plus tax' },
-  { k: '3 days', v: 'Your website preview, live within 3 business days' },
-  { k: '1 team', v: 'For your design, domain, hosting and updates' },
-]
+import { ButtonLink, Container, Reveal, TextLink } from './ui'
 
 export default function Hero() {
   return (
     <section id="top" className="relative overflow-hidden pb-10 pt-[72px] sm:pb-16 sm:pt-[136px]">
       <Container>
-        <Reveal className="hidden items-center justify-between gap-x-8 sm:flex border-b border-ink/15 pb-4 font-mono text-[11.5px] uppercase tracking-[0.16em] text-ink/55">
-          <span className="inline-flex items-center gap-2.5 text-ink">
-            <StatusDot /> Taking new clients
-          </span>
-          <span className="hidden md:inline">Websites for small businesses</span>
-          <span className="hidden sm:inline">Built in Canada</span>
-        </Reveal>
-
-        <div className="grid gap-12 pt-10 lg:grid-cols-12 lg:items-center lg:gap-10 lg:pt-16">
+        <div className="grid gap-12 pt-10 sm:pt-0 lg:grid-cols-12 lg:items-center lg:gap-10 lg:pt-6">
           <Reveal delay={80} className="lg:col-span-6">
             <h1 className="max-w-[18ch] text-[clamp(2.1rem,10.6vw,2.5rem)] sm:text-[clamp(2.5rem,4.4vw,3.75rem)] font-medium leading-[1.05] tracking-[-0.035em]">
-              Your business website, <span className="whitespace-nowrap">set up free.</span>
+              Your business website, <span className="whitespace-nowrap">built free.</span>
             </h1>
             <p className="mt-5 max-w-[46ch] text-[17px] sm:mt-6 leading-[1.6] text-ink/70">
-              We design it, build it, host it and keep it updated. Your domain is included too, so there’s one company to call for everything.
+              We design it, build it and look after it. Your domain and hosting are included, so there’s one company to call for everything.
             </p>
             <p className="mt-6 text-[19px] font-medium leading-snug tracking-[-0.02em]">
-              <SetupPrice />
-              <span className="block">Then from ${FROM_PRICE} a month plus tax</span>
+              From ${FROM_PRICE} a month plus tax. Cancel any time.
             </p>
             <div className="mt-7 flex flex-wrap items-center gap-x-7 gap-y-4">
               <ButtonLink href="/get-started" className="max-sm:w-full max-sm:justify-between max-sm:py-2 max-sm:pl-6 max-sm:pr-2 max-sm:text-[17px]">
-                Get started today
+                Get started
               </ButtonLink>
               <TextLink href="/#pricing" className="max-sm:hidden">
                 See the plans
@@ -58,25 +42,6 @@ export default function Hero() {
           </a>
 
         </div>
-
-        <dl className="mt-10 border-t border-ink/15 sm:mt-16 sm:grid sm:grid-cols-3 lg:mt-24">
-          {facts.map((f, i) => (
-            <div
-              key={f.k}
-              className={`items-baseline justify-between gap-6 border-ink/15 py-4 max-sm:border-b sm:block sm:py-8 sm:pr-4 ${
-                i === 0 ? 'hidden' : 'flex sm:border-l sm:pl-6'
-              }`}
-            >
-              <dt className="text-[15px] leading-snug text-ink/65 sm:hidden">{f.v}</dt>
-              <dd className="shrink-0">
-                <span className="block text-[20px] font-medium leading-none tracking-[-0.03em] sm:text-[clamp(1.9rem,3.4vw,3.1rem)] sm:tracking-[-0.045em]">
-                  {f.k}
-                </span>
-                <span className="mt-3 hidden max-w-[24ch] text-[14px] leading-snug text-ink/55 sm:block">{f.v}</span>
-              </dd>
-            </div>
-          ))}
-        </dl>
       </Container>
     </section>
   )

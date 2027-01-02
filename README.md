@@ -69,7 +69,7 @@ They are hidden from search engines.
 ## Payments
 
 - **Website plans**: Basic and Premium, month to month. Prices and features live in `src/lib/plans.ts`, which the site and `POST /api/checkout` both read.
-- **Setup fee**: $249, set in `src/lib/plans.ts`. Customers pay it at checkout or have it waived by staying 6 months. If a plan with waived setup ends early, the webhook drafts a $249 invoice in Stripe and emails `LEADS_TO`. Nothing goes to the client until you send the draft. To skip the fee, set `setup_forgiven=true` in the subscription metadata before the plan ends. Plans sold before January 2, 2027 are never charged it. The webhook endpoint must receive `customer.subscription.deleted`.
+- **Leaving early**: the website is built free. If a plan ends within 6 months, the webhook emails `LEADS_TO` so you can decide whether to send an invoice (see "Leaving in your first 6 months" in the terms). Nothing is charged automatically. Plans sold before January 2, 2027 are never flagged. The webhook endpoint must receive `customer.subscription.deleted`.
 - **Custom work**: not paid through this site. Send a Stripe Invoice or Payment Link from the Dashboard.
 - **Billing management**: Stripe's customer portal login link. Customers can cancel there (at period end). Subscriptions made before December 28, 2026 agreed to a 6-month minimum, so the webhook moves their early cancellations to the end of month 6. To let one of those clients leave early, cancel immediately in Stripe or set `minimum_waived=true` in the subscription metadata.
 - **`POST /api/webhook`**: verifies Stripe signatures and logs events. It only emails you about early cancellations; turn on payment emails in Stripe.

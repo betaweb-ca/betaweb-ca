@@ -2,8 +2,7 @@ import alphanixDesktop from '../assets/work/alphanix-desktop.webp'
 import alphanixMobile from '../assets/work/alphanix-mobile.webp'
 import ravgunDesktop from '../assets/work/ravgun-desktop.webp'
 import ravgunMobile from '../assets/work/ravgun-mobile.webp'
-import { FROM_PRICE } from '../lib/plans'
-import { ArrowUpRight, ButtonLink, Container, Eyebrow, Lock, Reveal, TextLink } from './ui'
+import { ArrowUpRight, Container, Eyebrow, Lock, Reveal, TextLink } from './ui'
 
 type Project = {
   name: string
@@ -26,7 +25,7 @@ const projects: Project[] = [
     kind: 'E-commerce · Apparel',
     location: 'Toronto, ON',
     title: 'A complete online store for a Toronto apparel brand.',
-    body: 'Premium heavyweight tees, designed in Toronto. We built the full storefront: shop-by-fit collections, best sellers, CAD and USD pricing, and a shopping experience designed for phones first.',
+    body: 'Customers can shop by fit, see the best sellers and pay in Canadian or US dollars. Designed for phones first.',
     scope: ['Shopify storefront', 'Brand-led design', 'Mobile-first'],
     desktop: alphanixDesktop,
     mobile: alphanixMobile,
@@ -34,12 +33,12 @@ const projects: Project[] = [
   {
     name: 'RavGun CPA',
     url: 'https://rav-gun-cpa.vercel.app/',
-    domain: 'rav-gun-cpa.vercel.app',
+    domain: 'RavGun CPA',
     kind: 'Accounting · Professional services',
     location: 'Canada',
-    title: 'A CPA firm website that turns tax questions into booked calls.',
-    body: 'Big4-trained CPAs serving individuals and businesses across Canada. We designed and built a site that explains six service lines clearly and makes booking a free consultation, or starting a WhatsApp chat, effortless.',
-    scope: ['Custom design', 'Next.js on Vercel', 'Booking + WhatsApp'],
+    title: 'A clear, welcoming website for a Canadian CPA firm.',
+    body: 'It explains six services in plain words, and makes it easy to book a free consultation or start a WhatsApp chat.',
+    scope: ['Custom design', 'Booking + WhatsApp'],
     desktop: ravgunDesktop,
     mobile: ravgunMobile,
   },
@@ -51,7 +50,7 @@ function Showcase({ p }: { p: Project }) {
       href={p.url}
       target="_blank"
       rel="noopener noreferrer"
-      aria-label={`Visit ${p.name} at ${p.domain} (opens in a new tab)`}
+      aria-label={`Visit ${p.name} (opens in a new tab)`}
       className="group relative block"
     >
       <div className="overflow-hidden rounded-[18px] bg-ink-2 shadow-[0_50px_100px_-50px_rgba(0,0,0,0.9)] ring-1 ring-paper/10">
@@ -96,13 +95,12 @@ export default function Work() {
           <Reveal className="lg:col-span-7">
             <Eyebrow tone="light">Recent work</Eyebrow>
             <h2 className="mt-3 text-[clamp(2rem,3.6vw,3.125rem)] font-medium leading-[1.05] tracking-[-0.035em]">
-              Real sites.{' '}
-              Real clients.
+              Websites we’ve built.
             </h2>
           </Reveal>
           <Reveal delay={120} className="lg:col-span-4 lg:col-start-9">
             <p className="max-w-[40ch] text-[17px] leading-relaxed text-paper/60">
-              Designed and built in-house, and live right now. Click through and explore them yourself.
+              Both are live, so have a look around.
             </p>
           </Reveal>
         </div>
@@ -138,7 +136,7 @@ export default function Work() {
                     ))}
                   </ul>
                   <TextLink href={p.url} external className="mt-5 text-paper sm:mt-8">
-                    Visit {p.domain}
+                    Visit {p.name}
                   </TextLink>
                 </Reveal>
               </article>
@@ -146,19 +144,6 @@ export default function Work() {
           })}
         </div>
 
-        <Reveal className="mt-32 hidden items-center justify-between gap-6 rounded-[24px] border border-paper/12 p-9 sm:flex">
-          <div>
-            <p className="text-[clamp(1.6rem,2.6vw,2.25rem)] font-medium leading-tight tracking-[-0.04em]">
-              Your business could be next.
-            </p>
-            <p className="mt-2 text-[15.5px] text-paper/55">
-              Sign up and we’ll call you today. All in, from ${FROM_PRICE} a month.
-            </p>
-          </div>
-          <ButtonLink href="/get-started" variant="signal" className="shrink-0">
-            Get started today
-          </ButtonLink>
-        </Reveal>
       </Container>
     </section>
   )

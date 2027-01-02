@@ -1,7 +1,7 @@
 import type Stripe from 'stripe'
 import { emailOwner } from '../src/server/leads.js'
 import { correctedCancelAt } from '../src/server/minimum-term.js'
-import { draftSetupInvoice, setupFeeDue } from '../src/server/setup-fee.js'
+import { leftEarly } from '../src/server/early-leave.js'
 import { getStripeClient, getStripeConfig, type StripeServerConfig } from '../src/server/stripe.js'
 
 /**
@@ -12,7 +12,7 @@ import { getStripeClient, getStripeConfig, type StripeServerConfig } from '../sr
  * (disputes, refunds, early fraud warnings).
  *
  * Required env vars:
- *   STRIPE_SECRET_KEY      (or rk_... that can read events' objects and write subscriptions, invoices and invoice items)
+ *   STRIPE_SECRET_KEY      (or rk_... that can read events' objects and write subscriptions)
  *   STRIPE_WEBHOOK_SECRET  (whsec_... from Stripe Dashboard or `stripe listen`)
  */
 
@@ -87,25 +87,13 @@ export async function processStripeEvent(stripe: Stripe, event: Stripe.Event, lo
           cancelAt,
         })
       }
-      const fee = setupFeeDue(sub)
-      if (fee) {
-        const invoiceId = await draftSetupInvoice(stripe, sub, fee, getStripeConfig()).catch(async (error: unknown) => {
-          // Most likely the Stripe key cannot write invoices. Tell us, or let Stripe retry if we can't be told.
-          log.error('[stripe:webhook] Could not draft the setup fee invoice', error)
-          const told = await emailOwner(
-            'Plan ended early: setup fee invoice not created',
-            `A client with free setup left early, but the draft invoice for the $${fee} setup fee could not be created. Create it in Stripe if you want to charge it:\nhttps://dashboard.stripe.com/subscriptions/${sub.id}`,
-          ).catch(() => false)
-          if (!told) throw error
-          return null
-        })
-        if (!invoiceId) return
-        log.warn('[stripe:webhook] Plan ended early: setup fee invoice drafted for review', { subscriptionId: sub.id, invoiceId })
-        // The draft is saved, so a failed email must not make Stripe retry.
+      // We decide whether to charge and how much, so this only tells us. A failed email makes Stripe retry.
+      if (event.type === 'customer.subscription.deleted' && leftEarly(sub)) {
+        log.warn('[stripe:webhook] Plan ended early', { subscriptionId: sub.id })
         await emailOwner(
-          'Plan ended early: review the setup fee invoice',
-          `A client with free setup left early. A draft invoice for the $${fee} setup fee is waiting in Stripe. Nothing has been sent to the client.\n\nSend it, or delete it if the fee should not apply:\nhttps://dashboard.stripe.com/invoices/${invoiceId}`,
-        ).catch((error: unknown) => log.error('[stripe:webhook] Could not email us about the setup fee invoice', error))
+          'A client left early: decide whether to charge',
+          `A plan ended in its first months. Nothing has been charged or sent to the client.\n\nIf a charge is fair, send an invoice from Stripe (the terms say usually $100 to $200 plus tax, payable within 14 days):\nhttps://dashboard.stripe.com/subscriptions/${sub.id}`,
+        )
       }
       log.info('[stripe:webhook] Subscription state synced', {
         event: event.type,

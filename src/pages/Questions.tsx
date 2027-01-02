@@ -7,10 +7,10 @@ import { DRAFTS, whatsappLink } from '../lib/site'
 export default function Questions() {
   return (
     <ArticlePage
-      title="Questions and straight answers"
+      title="Your questions, answered"
       intro={
         <>
-          Prices, setup, timing and how it all works. Can’t find yours?{' '}
+          Prices, timing and how it all works. Can’t find yours?{' '}
           <SmartLink href={whatsappLink(DRAFTS.general)} external className="text-ink underline decoration-ink/30 underline-offset-4 hover:decoration-ink">
             Message us on WhatsApp
           </SmartLink>
